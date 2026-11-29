@@ -3352,6 +3352,11 @@
 			},
 			{
 				"backtrace" : 196,
+				"fragment" : "/usr/lib/x86_64-linux-gnu/libpcap.so",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 196,
 				"fragment" : "/usr/lib/x86_64-linux-gnu/libpng.so",
 				"role" : "libraries"
 			},

@@ -1,1 +1,1 @@
-sensor_msgs;libpcl-all-dev;pcl_ros;geometry_msgs;std_msgs;tf2;tf2_ros;laser_geometry;rclcpp;rclcpp_action;rclcpp_lifecycle;libvtk-qt;rosidl_default_runtime;eigen3;pcl
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/ira_laser_tools

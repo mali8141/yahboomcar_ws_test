@@ -414,6 +414,7 @@ laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libvtksys-9.1.so.9.1.0
 laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libpcl_octree.so
 laserscan_multi_merger: /usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so
 laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libpthread.a
+laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libpcap.so
 laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libpng.so
 laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libz.so
 laserscan_multi_merger: /usr/lib/x86_64-linux-gnu/libpcl_common.so

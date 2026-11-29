@@ -12,5 +12,6 @@ resource/sim_audio
 sim_audio/__init__.py
 sim_audio/audio_field_builder.py
 sim_audio/audio_speaker.py
+sim_audio/fft_monitor.py
 sim_audio/sim_audio_publisher.py
 sim_audio/view_audio_field.py

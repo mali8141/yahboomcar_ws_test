@@ -1,2 +1,1 @@
-source;share/yahboom_laser_filter/environment/ament_prefix_path.sh
-source;share/yahboom_laser_filter/environment/path.sh
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter/ament_cmake_environment_hooks/local_setup.dsv
