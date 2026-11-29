@@ -1,0 +1,69 @@
+[0.554s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build
+[0.768s] running develop
+[0.906s] Removing /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom-M3Pro-description.egg-link (link to .)
+[0.930s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build
+[0.931s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/yahboom_M3Pro_description build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log --install-scripts $base/lib/yahboom_M3Pro_description --single-version-externally-managed install_data --force
+[1.125s] running egg_info
+[1.137s] writing ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/PKG-INFO
+[1.137s] writing dependency_links to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/dependency_links.txt
+[1.137s] writing entry points to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/entry_points.txt
+[1.137s] writing requirements to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/requires.txt
+[1.137s] writing top-level names to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/top_level.txt
+[1.162s] reading manifest file '../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/SOURCES.txt'
+[1.163s] writing manifest file '../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/SOURCES.txt'
+[1.163s] running build
+[1.163s] running build_py
+[1.163s] running install
+[1.167s] running install_lib
+[1.180s] creating /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description
+[1.180s] copying /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build/lib/yahboom_M3Pro_description/ground_truth_publisher.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description
+[1.180s] copying /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build/lib/yahboom_M3Pro_description/__init__.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description
+[1.180s] copying /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build/lib/yahboom_M3Pro_description/battery_simulator.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description
+[1.180s] copying /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build/lib/yahboom_M3Pro_description/odom_to_tf.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description
+[1.180s] byte-compiling /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description/ground_truth_publisher.py to ground_truth_publisher.cpython-312.pyc
+[1.181s] byte-compiling /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description/__init__.py to __init__.cpython-312.pyc
+[1.181s] byte-compiling /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description/battery_simulator.py to battery_simulator.cpython-312.pyc
+[1.182s] byte-compiling /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description/odom_to_tf.py to odom_to_tf.cpython-312.pyc
+[1.182s] running install_data
+[1.182s] copying resource/yahboom_M3Pro_description -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/ament_index/resource_index/packages
+[1.183s] copying package.xml -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description
+[1.183s] copying urdf/M3Pro.planar_move.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.lidar_links.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.pose_publisher.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.urdf.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.wheel_friction.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.imu.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying urdf/M3Pro.camera_links.xacro -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/urdf
+[1.183s] copying meshes/Camera.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.183s] copying meshes/base_link.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.186s] copying meshes/lwheel1.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.187s] copying meshes/llink2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.187s] copying meshes/llink1.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.188s] copying meshes/Gripping.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.188s] copying meshes/lwheel2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.189s] copying meshes/arm2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.192s] copying meshes/rlink1.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.193s] copying meshes/arm5.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.196s] copying meshes/rlink3.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.197s] copying meshes/arm4.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.198s] copying meshes/rwheel2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.200s] copying meshes/DCW2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.200s] copying meshes/arm3.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.204s] copying meshes/arm_base_Link.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.204s] copying meshes/llink3.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.205s] copying meshes/rlink2.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.205s] copying meshes/arm1.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.210s] copying meshes/rwheel1.STL -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/meshes
+[1.211s] copying launch/rsp.launch.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/launch
+[1.211s] copying launch/display_launch.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/launch
+[1.211s] copying launch/gazebo_display.launch.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/launch
+[1.211s] copying worlds/maze_visualFeatures.world -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/worlds
+[1.212s] copying worlds/maze.world -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/worlds
+[1.213s] running install_egg_info
+[1.228s] Copying ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description-0.0.0-py3.12.egg-info
+[1.228s] running install_scripts
+[1.313s] Installing battery_simulator script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.314s] Installing ground_truth_publisher script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.314s] Installing odom_to_tf script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.314s] writing list of installed files to '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log'
+[1.333s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/yahboom_M3Pro_description build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log --install-scripts $base/lib/yahboom_M3Pro_description --single-version-externally-managed install_data --force

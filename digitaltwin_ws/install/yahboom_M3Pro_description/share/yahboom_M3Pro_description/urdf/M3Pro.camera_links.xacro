@@ -7,7 +7,7 @@
        here counter-rotates back to a clean optical frame. -->
   <link name="camera_color_optical_frame"/>
   <joint name="camera_color_optical_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <origin xyz="0 0 0" rpy="3.14159 -1.5708 0"/>
     <parent link="Camera"/>
     <child link="camera_color_optical_frame"/>
   </joint>
@@ -15,7 +15,7 @@
   <!-- Depth optical frame shares the same transform as color for this sensor. -->
   <link name="camera_depth_optical_frame"/>
   <joint name="camera_depth_optical_joint" type="fixed">
-    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    <origin xyz="0 0 0" rpy="3.14159 -1.5708 0"/>
     <parent link="Camera"/>
     <child link="camera_depth_optical_frame"/>
   </joint>
@@ -29,6 +29,7 @@
        frame_id must match camera_color_optical_frame so TF resolves correctly. -->
   <gazebo reference="Camera">
     <sensor name="camera_rgbd" type="rgbd_camera">
+      <pose>0 0 0 -1.5708 0 0</pose>
       <topic>camera</topic>
       <update_rate>15</update_rate>
       <always_on>true</always_on>

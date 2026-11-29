@@ -5,13 +5,17 @@
 # RTAB-Map with FULL SENSOR FUSION:
 #   RGB-D camera      /camera/color + /camera/depth   -> loop closure (visual)
 #   merged LiDAR      /scan                            -> loop refinement (ICP) + 2D grid
-#   wheel odometry    Gazebo DiffDrive, TF odom->base_footprint
+#   odometry          EKF (robot_localization): wheel speed /odom_raw + IMU gyro
+#                     /imu/data_raw -> /odom and TF odom->base_footprint
 #   IMU               /imu/data_raw (Gazebo IMU, includes orientation) -> gravity constraint
 #
 # Differences from the real-robot script, and why:
-#   - The real robot gets /odom from an EKF and /imu/data from imu_filter_madgwick.
-#     Neither runs in digitaltwin_ws, so wheel odometry comes from Gazebo's TF
-#     (odom_frame_id:=odom) and the IMU is read raw from /imu/data_raw.
+#   - Like the real robot, /odom comes from an EKF (config/ekf_sim.yaml). Gazebo's
+#     raw wheel odometry miscounts turns (4 wheels skid when turning), so the EKF
+#     takes the rotation rate from the IMU gyro instead. Gazebo's own odom TF is
+#     disabled (bridge_tf:=false) so the EKF is the only odom->base_footprint source.
+#   - The real robot filters the IMU with imu_filter_madgwick; here /imu/data_raw
+#     is used directly (Gazebo's IMU already reports orientation).
 #   - Reg/Strategy is 2 (Visual+ICP). Valid values are 0=Vis, 1=Icp, 2=VisIcp;
 #     the "3" in the realworld script is not a valid value.
 #   - No separate visual/ICP odometry node: the robot already has wheel odometry,
@@ -66,6 +70,7 @@ MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtab_full_fusion"
 DB_PATH="$MAP_DIR/maze_rtab_full_fusion.db"
 GRID_PREFIX="$MAP_DIR/maze_rtab_full_fusion"
 RTAB_LOG="/tmp/rtab_full_fusion_$(date +%s).log"
+EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
 
 #############################
 #### Pre-flight checks   ####
@@ -74,6 +79,17 @@ RTAB_LOG="/tmp/rtab_full_fusion_$(date +%s).log"
 if ! ros2 pkg prefix rtabmap_launch >/dev/null 2>&1; then
     echo -e "${RED}ERROR: rtabmap_launch not found.${NC}"
     echo -e "${YELLOW}Install it with: sudo apt install ros-\$ROS_DISTRO-rtabmap-ros${NC}"
+    exit 1
+fi
+
+if ! ros2 pkg prefix robot_localization >/dev/null 2>&1; then
+    echo -e "${RED}ERROR: robot_localization not found.${NC}"
+    echo -e "${YELLOW}Install it with: sudo apt install ros-\$ROS_DISTRO-robot-localization${NC}"
+    exit 1
+fi
+
+if [ ! -f "$EKF_PARAMS" ]; then
+    echo -e "${RED}ERROR: EKF config not found at $EKF_PARAMS${NC}"
     exit 1
 fi
 
@@ -97,6 +113,7 @@ pkill -9 -f "rviz2" 2>/dev/null || true
 pkill -9 -f "ros_gz" 2>/dev/null || true
 pkill -9 -f "robot_state_publisher" 2>/dev/null || true
 pkill -9 -f "slam_toolbox" 2>/dev/null || true
+pkill -9 -f "ekf_node" 2>/dev/null || true
 sleep 1
 
 #################
@@ -111,7 +128,8 @@ cleanup() {
 
     if [ -n "$RTABMAP_PID" ]; then
         echo -e "${YELLOW}Saving 2D grid map to $GRID_PREFIX.pgm/.yaml ...${NC}"
-        timeout 15 ros2 run nav2_map_server map_saver_cli -f "$GRID_PREFIX" \
+        # 60 s: the sim runs slower than real time, 15 s was not enough
+        timeout 60 ros2 run nav2_map_server map_saver_cli -f "$GRID_PREFIX" \
             --ros-args -p use_sim_time:=true 2>/dev/null \
             || echo -e "${YELLOW}  (2D grid export skipped - the .db is still saved)${NC}"
     fi
@@ -136,6 +154,7 @@ cleanup() {
     pkill -9 -f "ros_gz" 2>/dev/null || true
     pkill -9 -f "robot_state_publisher" 2>/dev/null || true
     pkill -9 -f "rtabmap" 2>/dev/null || true
+    pkill -9 -f "ekf_node" 2>/dev/null || true
 
     wait 2>/dev/null || true
 
@@ -155,12 +174,21 @@ trap cleanup SIGINT SIGTERM SIGHUP EXIT
 echo -e "${GREEN}=== Starting RTAB-Map Full Fusion Pipeline ===${NC}"
 echo ""
 
-echo -e "${GREEN}[1/3] Starting Gazebo + robot + maze...${NC}"
-setsid ros2 launch yahboom_M3Pro_description gazebo_display.launch.py &
+echo -e "${GREEN}[1/4] Starting Gazebo + robot + maze (Gazebo odom TF disabled)...${NC}"
+setsid ros2 launch yahboom_M3Pro_description gazebo_display.launch.py bridge_tf:=false &
 PIDS+=($!)
-sleep 8   # let the robot spawn before the merger looks for /scan0, /scan1
+sleep 15  # sim runs slower than real time; let the robot spawn before the merger starts
 
-echo -e "${GREEN}[2/3] Starting lidar scan merger (/scan0 + /scan1 -> /scan)...${NC}"
+# EKF: wheel speed + IMU gyro -> /odom and TF odom->base_footprint
+echo -e "${GREEN}[2/4] Starting EKF (wheel odometry + IMU gyro -> /odom)...${NC}"
+setsid ros2 run robot_localization ekf_node --ros-args \
+    -r __node:=ekf_filter_node \
+    --params-file "$EKF_PARAMS" \
+    -r odometry/filtered:=/odom &
+PIDS+=($!)
+sleep 3
+
+echo -e "${GREEN}[3/4] Starting lidar scan merger (/scan0 + /scan1 -> /scan)...${NC}"
 setsid ros2 run ira_laser_tools laserscan_multi_merger --ros-args --params-file \
     "$DIGITALTWIN_WS/install/ira_laser_tools/share/ira_laser_tools/config/laserscan_merge.yaml" &
 PIDS+=($!)
@@ -168,13 +196,13 @@ sleep 3
 
 # Key choices:
 #   visual_odometry/icp_odometry:=false + odom_frame_id:=odom
-#        -> wheel odometry from Gazebo TF; RTAB-Map does SLAM only
+#        -> odometry from the EKF's TF; RTAB-Map does SLAM only
 #   imu_topic:=/imu/data_raw -> gravity constraint in graph optimisation
 #   Reg/Strategy 2   -> loop closures found visually, refined with LiDAR ICP
 #   Grid/Sensor 0    -> 2D occupancy grid from the LiDAR, not the depth camera
 #   Reg/Force3DoF    -> planar robot: x, y, yaw only
 #   Parameters below that are not listed here are copied from the realworld script.
-echo -e "${GREEN}[3/3] Starting RTAB-Map (camera + LiDAR + wheel odom + IMU)...${NC}"
+echo -e "${GREEN}[4/4] Starting RTAB-Map (camera + LiDAR + wheel odom + IMU)...${NC}"
 setsid bash -c "ros2 launch rtabmap_launch rtabmap.launch.py \
     use_sim_time:=true \
     frame_id:=base_link \
@@ -200,7 +228,7 @@ setsid bash -c "ros2 launch rtabmap_launch rtabmap.launch.py \
         --Grid/Sensor 0 \
         --Grid/3D false \
         --Grid/RayTracing true \
-        --Vis/FeatureType 6 \
+        --Vis/FeatureType 8 \
         --Vis/MaxFeatures 1000 \
         --Vis/MinInliers 15 \
         --Icp/VoxelSize 0.05 \

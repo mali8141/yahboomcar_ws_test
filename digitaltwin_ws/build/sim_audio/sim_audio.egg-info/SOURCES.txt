@@ -15,3 +15,10 @@ sim_audio/audio_speaker.py
 sim_audio/fft_monitor.py
 sim_audio/sim_audio_publisher.py
 sim_audio/view_audio_field.py
+sim_audio.egg-info/PKG-INFO
+sim_audio.egg-info/SOURCES.txt
+sim_audio.egg-info/dependency_links.txt
+sim_audio.egg-info/entry_points.txt
+sim_audio.egg-info/requires.txt
+sim_audio.egg-info/top_level.txt
+sim_audio.egg-info/zip-safe

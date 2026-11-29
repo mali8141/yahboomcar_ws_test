@@ -1,0 +1,52 @@
+# ekf_sim.yaml
+# robot_localization EKF for the digital twin: wheel odometry + IMU gyro -> /odom
+#
+# Why: Gazebo's DiffDrive odometry miscounts turns, because a 4-wheel base has to
+# skid sideways to turn (measured: ~3 % too much in place, ~20 % too much in
+# arcs). The IMU gyro measures the true rotation rate, so the EKF takes:
+#   - forward / sideways speed  from the wheels  (/odom_raw)
+#   - rotation rate             from the IMU     (/imu/data_raw)
+# This mirrors the real robot, where an EKF publishes /odom for RTAB-Map.
+#
+# Only the gyro RATE is used, not the IMU's absolute yaw: Gazebo's IMU
+# orientation does not drift, so using it would be unrealistically good.
+#
+# The EKF publishes TF odom -> base_footprint, so Gazebo's own odom TF must be
+# off (gazebo_display.launch.py bridge_tf:=false).
+
+ekf_filter_node:
+  ros__parameters:
+    use_sim_time: true
+    frequency: 30.0
+    sensor_timeout: 0.5
+    two_d_mode: true            # planar robot: ignore z, roll, pitch
+    publish_tf: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_footprint
+    world_frame: odom
+
+    # Order of each *_config list:
+    # [x, y, z,  roll, pitch, yaw,  vx, vy, vz,  vroll, vpitch, vyaw,  ax, ay, az]
+
+    # Wheels: forward and sideways speed only (their yaw rate is the bad part)
+    odom0: /odom_raw
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_queue_size: 10
+
+    # IMU: rotation rate around z only
+    imu0: /imu/data_raw
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_differential: false
+    imu0_remove_gravitational_acceleration: true
+    imu0_queue_size: 20
