@@ -226,6 +226,7 @@ setsid bash -c "ros2 launch rtabmap_launch rtabmap.launch.py \
         --Reg/Strategy 2 \
         --Reg/Force3DoF true \
         --Grid/Sensor 0 \
+        --Grid/RangeMin 0.35 \
         --Grid/3D false \
         --Grid/RayTracing true \
         --Vis/FeatureType 8 \
