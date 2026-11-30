@@ -9,14 +9,19 @@
 #   RTAB-Map publishes:  map -> odom  (TF)   and   /map  (2D grid from the .db)
 #   Nav2 consumes both exactly as it did with AMCL + map_server.
 #
+# Odometry: EKF (wheel speed + IMU gyro -> /odom, config/ekf_sim.yaml), the same
+# odometry the map was built with in run_rtab_full_fusion_pipeline.sh.
+#
 # Usage:
 #   ./run_visual_localization_pipeline.sh            # robot assumed at map origin (spawn pose)
+#   ./run_visual_localization_pipeline.sh --db <path/to/map.db>
+#        use another RTAB-Map database (default: the full-fusion map)
 #   ./run_visual_localization_pipeline.sh --unknown-start
 #        RTAB-Map does NOT assume the spawn pose; it starts from the last
 #        saved pose and must re-localize from what the camera sees
 #        (use this to demonstrate global localization).
 #   ./run_visual_localization_pipeline.sh --eval
-#        also start tools/localization_error_logger.py (ground-truth error CSV)
+#        also start localization_error_logger.py (ground-truth error CSV)
 #
 # No "2D Pose Estimate" click is needed (unlike the AMCL pipeline).
 # See scripts/08-visual-localization.md for the full guide.
@@ -62,17 +67,27 @@ NC='\033[0m' # No Color
 
 START_AT_ORIGIN=true
 RUN_EVAL=false
-for arg in "$@"; do
-    [[ "$arg" == "--unknown-start" ]] && START_AT_ORIGIN=false
-    [[ "$arg" == "--eval" ]] && RUN_EVAL=true
+DB_ARG=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --unknown-start) START_AT_ORIGIN=false ;;
+        --eval)          RUN_EVAL=true ;;
+        --db)            DB_ARG="$2"; shift ;;
+    esac
+    shift
 done
 
 ################################
 #### Script specific Config ####
 ################################
 
-DB_PATH="$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap/maze_rtabmap.db"
-NAV2_PARAMS="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/param/yahboom_M3Pro.yaml"
+DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtab_full_fusion/maze_rtab_full_fusion.db}"
+NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/param/yahboom_M3Pro.yaml"
+# RTAB-Map publishes its grid on /rtabmap/map, not /map. A temporary copy of the
+# Nav2 params points the global costmap's static layer there, so the shared
+# yahboom_M3Pro.yaml (used by the AMCL pipeline) stays untouched.
+NAV2_PARAMS="/tmp/nav2_params_rtabmap_$(date +%s).yaml"
+EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
 RTAB_LOG="/tmp/rtabmap_localization_$(date +%s).log"
 NAV2_LOG="/tmp/nav2_visual_$(date +%s).log"
 EVAL_CSV="/tmp/loc_error_rtabmap_$(date +%Y%m%d_%H%M%S).csv"
@@ -89,15 +104,36 @@ fi
 
 if [ ! -f "$DB_PATH" ]; then
     echo -e "${RED}ERROR: no RTAB-Map database at $DB_PATH${NC}"
-    echo -e "${YELLOW}Build one first: ./run_visual_mapping_pipeline.sh${NC}"
+    echo -e "${YELLOW}Build one first: ./run_rtab_full_fusion_pipeline.sh${NC}"
     exit 1
 fi
 
-if [ ! -f "$NAV2_PARAMS" ]; then
-    echo -e "${RED}ERROR: Nav2 params not found at $NAV2_PARAMS${NC}"
+if [ ! -f "$NAV2_PARAMS_SRC" ]; then
+    echo -e "${RED}ERROR: Nav2 params not found at $NAV2_PARAMS_SRC${NC}"
     echo -e "${YELLOW}Build the workspace first: colcon build --packages-select M3Pro_navigation${NC}"
     exit 1
 fi
+
+if ! ros2 pkg prefix robot_localization >/dev/null 2>&1; then
+    echo -e "${RED}ERROR: robot_localization not found.${NC}"
+    echo -e "${YELLOW}Install it with: sudo apt install ros-\$ROS_DISTRO-robot-localization${NC}"
+    exit 1
+fi
+
+if [ ! -f "$EKF_PARAMS" ]; then
+    echo -e "${RED}ERROR: EKF config not found at $EKF_PARAMS${NC}"
+    exit 1
+fi
+
+# Temp Nav2 params: static layer reads /rtabmap/map
+sed 's|^\( *\)plugin: "nav2_costmap_2d::StaticLayer"|&\n\1map_topic: /rtabmap/map|' \
+    "$NAV2_PARAMS_SRC" > "$NAV2_PARAMS"
+if ! grep -q "map_topic: /rtabmap/map" "$NAV2_PARAMS"; then
+    echo -e "${RED}ERROR: could not set the static layer map_topic in $NAV2_PARAMS${NC}"
+    exit 1
+fi
+
+echo -e "${GREEN}Using map database: $DB_PATH${NC}"
 
 #############################
 #### Pre-flight cleanup  ####
@@ -113,6 +149,7 @@ pkill -9 -f "ros_gz" 2>/dev/null || true
 pkill -9 -f "robot_state_publisher" 2>/dev/null || true
 pkill -9 -f "slam_toolbox" 2>/dev/null || true
 pkill -9 -f "amcl" 2>/dev/null || true
+pkill -9 -f "ekf_node" 2>/dev/null || true
 sleep 1
 
 #################
@@ -139,6 +176,7 @@ cleanup() {
     pkill -9 -f "rviz2" 2>/dev/null || true
     pkill -9 -f "ros_gz" 2>/dev/null || true
     pkill -9 -f "robot_state_publisher" 2>/dev/null || true
+    pkill -9 -f "ekf_node" 2>/dev/null || true
 
     wait 2>/dev/null || true
     $RUN_EVAL && echo -e "${GREEN}Localization error log: $EVAL_CSV${NC}"
@@ -153,12 +191,20 @@ trap cleanup SIGINT SIGTERM SIGHUP EXIT
 echo -e "${GREEN}=== Starting Visual Localization + Navigation Pipeline ===${NC}"
 echo ""
 
-echo -e "${GREEN}[1/5] Starting Gazebo + robot + maze...${NC}"
-setsid ros2 launch yahboom_M3Pro_description gazebo_display.launch.py &
+echo -e "${GREEN}[1/6] Starting Gazebo + robot + maze (Gazebo odom TF disabled)...${NC}"
+setsid ros2 launch yahboom_M3Pro_description gazebo_display.launch.py bridge_tf:=false &
 PIDS+=($!)
-sleep 8   # give Gazebo time to spawn the robot before the merger looks for /scan0,/scan1
+sleep 15  # sim runs slower than real time; let the robot spawn first
 
-echo -e "${GREEN}[2/5] Starting lidar scan merger...${NC}"
+echo -e "${GREEN}[2/6] Starting EKF (wheel odometry + IMU gyro -> /odom)...${NC}"
+setsid ros2 run robot_localization ekf_node --ros-args \
+    -r __node:=ekf_filter_node \
+    --params-file "$EKF_PARAMS" \
+    -r odometry/filtered:=/odom &
+PIDS+=($!)
+sleep 3
+
+echo -e "${GREEN}[3/6] Starting lidar scan merger...${NC}"
 setsid ros2 run ira_laser_tools laserscan_multi_merger --ros-args --params-file \
     "$DIGITALTWIN_WS/install/ira_laser_tools/share/ira_laser_tools/config/laserscan_merge.yaml" &
 PIDS+=($!)
@@ -169,7 +215,7 @@ sleep 3
 # RGBD/StartAtOrigin  -> true: robot is at the map origin at start (Gazebo spawn pose)
 #                        false: start from last saved pose, camera must re-localize
 # Rtabmap/DetectionRate 2 -> try to match the camera image against the map twice per second
-echo -e "${GREEN}[3/5] Starting RTAB-Map (localization mode, start_at_origin=$START_AT_ORIGIN)...${NC}"
+echo -e "${GREEN}[4/6] Starting RTAB-Map (localization mode, start_at_origin=$START_AT_ORIGIN)...${NC}"
 setsid bash -c "ros2 launch rtabmap_launch rtabmap.launch.py \
     use_sim_time:=true \
     frame_id:=base_link \
@@ -190,28 +236,30 @@ setsid bash -c "ros2 launch rtabmap_launch rtabmap.launch.py \
     rtabmap_args:='--Reg/Strategy 2 \
         --Reg/Force3DoF true \
         --Grid/Sensor 0 \
+        --Grid/RangeMin 0.35 \
+        --Vis/FeatureType 8 \
         --Vis/MinInliers 15 \
         --RGBD/StartAtOrigin $START_AT_ORIGIN \
         --Rtabmap/DetectionRate 2.0' 2>&1 | tee -i '$RTAB_LOG'" &
 PIDS+=($!)
-sleep 5   # let RTAB-Map load the database and publish /map before Nav2's static layer subscribes
+sleep 15  # let RTAB-Map load the (large) database and publish /map before Nav2's static layer subscribes
 
 # mapping_bringup_launch.py = Nav2 navigation servers only (no amcl, no map_server).
 # The amcl/map_server sections in yahboom_M3Pro.yaml are simply ignored.
-echo -e "${GREEN}[4/5] Starting Nav2 (planner + controller, no AMCL)...${NC}"
+echo -e "${GREEN}[5/6] Starting Nav2 (planner + controller, no AMCL)...${NC}"
 setsid bash -c "ros2 launch M3Pro_navigation mapping_bringup_launch.py \
     use_sim_time:=true \
     params_file:='$NAV2_PARAMS' 2>&1 | tee -i '$NAV2_LOG'" &
 PIDS+=($!)
 sleep 8
 
-echo -e "${GREEN}[5/5] Starting RViz2...${NC}"
+echo -e "${GREEN}[6/6] Starting RViz2...${NC}"
 setsid ros2 launch nav2_bringup rviz_launch.py use_sim_time:=true &
 PIDS+=($!)
 
 if $RUN_EVAL; then
     echo -e "${GREEN}[eval] Starting localization error logger -> $EVAL_CSV${NC}"
-    setsid python3 "$DIGITALTWIN_WS/tools/localization_error_logger.py" \
+    setsid python3 "$DIGITALTWIN_WS/localization_error_logger.py" \
         --ros-args -p use_sim_time:=true -p csv_path:="$EVAL_CSV" -p label:=rtabmap &
     PIDS+=($!)
 fi
