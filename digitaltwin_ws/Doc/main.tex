@@ -721,6 +721,42 @@ The camera model is correctly attached to the robot and rendered in Gazebo. The 
 The optical frame is also present in the TF tree with the required orientation correction. However, the duplicated namespace remains an open integration issue and must be corrected before the simulated camera feed can be used transparently by the existing computer-vision nodes.
 
 
+\sloppy
+\subsubsection{Subsequent Correction: Gazebo Harmonic Topics and Image Orientation}
+\label{sec:camera_orientation_fix}
+
+After the migration to ROS~2 Jazzy and Gazebo Harmonic, the camera was re-implemented with the native Gazebo Harmonic \texttt{rgbd\_camera} sensor instead of the \texttt{libgazebo\_\allowbreak{}ros\_\allowbreak{}camera.so} plugin. Its output is bridged to ROS~2 by \texttt{ros\_\allowbreak{}gz\_\allowbreak{}image} (images) and \texttt{ros\_\allowbreak{}gz\_\allowbreak{}bridge} (camera information) and remapped in \texttt{gazebo\_\allowbreak{}display.launch.py} to the hardware-driver topic names:
+
+\begin{itemize}
+    \item \texttt{/camera/image} $\rightarrow$ \texttt{/camera/\allowbreak{}color/\allowbreak{}image\_\allowbreak{}raw} (RGB)
+    \item \texttt{/camera/\allowbreak{}depth\_\allowbreak{}image} $\rightarrow$ \texttt{/camera/\allowbreak{}depth/\allowbreak{}image\_\allowbreak{}raw} (32-bit float, metres)
+    \item \texttt{/camera/\allowbreak{}camera\_\allowbreak{}info} $\rightarrow$ \texttt{/camera/\allowbreak{}color/\allowbreak{}camera\_\allowbreak{}info}
+\end{itemize}
+
+With these explicit remappings, the duplicated \texttt{/camera/\allowbreak{}camera/\allowbreak{}...} namespace described above no longer occurs. No separate depth camera-information or point-cloud topic is bridged: colour and depth images come from the same sensor with identical resolution and intrinsic parameters, so \texttt{/camera/\allowbreak{}color/\allowbreak{}camera\_\allowbreak{}info} is valid for both, and point clouds are generated from the depth image where needed (Section~\ref{sec:rtab_localization}).
+
+During the RTAB-Map work (Section~\ref{sec:rtabmap}) it was found that the raw camera image was rotated by $90^\circ$ (Figure~\ref{fig:camera_orientation}). The \texttt{Camera} link inherits the joint rotation \texttt{rpy="1.5708 0 0"} from the SolidWorks export. Gazebo renders a camera along its link's $+x$ axis with the image ``up'' direction along the link's $+z$ axis; because of the $90^\circ$ roll, the image was rendered on its side. The original optical-frame rotation \texttt{rpy="-1.5708 0 -1.5708"} did not cancel this roll: composed with the link rotation, it produced an optical frame whose $x$-axis pointed downward and $y$-axis to the left, instead of right and downward. Because image and transform were rotated in the same way, geometry-based consumers remained self-consistent, but the image did not correspond to that of the physical camera.
+
+Two changes were made in \texttt{M3Pro.camera\_\allowbreak{}links.xacro}, and both rotations were verified numerically:
+
+\begin{enumerate}
+    \item A sensor pose \texttt{<pose>0 0 0 -1.5708 0 0</\allowbreak{}pose>} inside the \texttt{<sensor>} block undoes the inherited roll, so the image is rendered upright.
+    \item Both optical joints were changed to \texttt{rpy="3.14159 -1.5708 0"}, which, together with the link rotation, gives exactly the REP-103 optical convention ($x$ right, $y$ down, $z$ forward).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.42\textwidth]{Img/camera_rotated_before_fix.png}
+    \hfill
+    \includegraphics[width=0.42\textwidth]{Img/camera_upright_after_fix.png}
+    \caption{Simulated camera image in \texttt{rqt\_\allowbreak{}image\_\allowbreak{}view}. Left: before the correction, the image only appears upright with the viewer rotated by $90^\circ$ and is displayed in portrait format. Right: after the correction, the $640 \times 480$ image is upright with the viewer rotation at $0^\circ$.}
+    \label{fig:camera_orientation}
+\end{figure}
+
+The published frame identifier \texttt{M3Pro/\allowbreak{}Camera/\allowbreak{}camera\_\allowbreak{}rgbd} was confirmed, and the camera topics were measured at approximately 4.6--5.4~Hz in wall-clock time. This corresponds to the configured 15~Hz in simulation time, because the simulation runs at approximately $0.3\times$ real time on the development laptop (Section~\ref{sec:rtabmap}).
+
+
+\fussy
 \subsection{Project Documentation Using Markdown Files}
 \label{sec:project_documentation}
 
@@ -909,5 +945,290 @@ This automation removed a recurring source of stale-process conflicts and made r
 
 
 
+\sloppy
+\subsection{RTAB-Map Visual SLAM in the Digital Twin}
+\label{sec:rtabmap}
+
+\subsubsection{Objective}
+
+The objective of this stage was to transfer the RTAB-Map mapping approach of the physical robot into the digital twin. On the real robot, two scripts in \texttt{realworld\_\allowbreak{}ws/\allowbreak{}custom\_\allowbreak{}scripts} build maps with RTAB-Map (Real-Time Appearance-Based Mapping):
+
+\begin{itemize}
+    \item \texttt{mapper\_\allowbreak{}rtab\_\allowbreak{}visual\_\allowbreak{}only.sh}: mapping with the RGB-D camera only, using visual odometry;
+    \item \texttt{mapper\_\allowbreak{}rtab\_\allowbreak{}full\_\allowbreak{}fusion.sh}: mapping with the RGB-D camera, the lidar, wheel odometry and the IMU.
+\end{itemize}
+
+Reproducing both in simulation allows camera-based mapping and localization to be developed and evaluated before deployment, and allows a direct comparison with the lidar-only approach (\texttt{slam\_toolbox} and AMCL) on the same environment.
+
+\subsubsection{Background}
+
+RTAB-Map is a graph-based SLAM method. While the robot moves, it stores map nodes containing RGB and depth images, visual features and (optionally) laser scans. When the camera image matches a previously visited node, a \emph{loop closure} is added to the graph and the graph is optimised, which removes accumulated drift. The result is stored in a single database file (\texttt{.db}) containing the 3D map, from which a 2D occupancy grid for navigation is also produced.
+
+In the digital twin, RTAB-Map uses the camera topics described in Section~\ref{sec:camera_orientation_fix}, the merged lidar scan \texttt{/scan}, the IMU on \texttt{/imu/\allowbreak{}data\_\allowbreak{}raw} and the wheel odometry on \texttt{/odom\_raw}.
+
+\subsubsection{Adaptation of the Real-Robot Scripts}
+
+The real-robot scripts could not be used unchanged. Table~\ref{tab:rtab_adaptation} summarises the differences and their reasons.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{0.27\textwidth}|p{0.27\textwidth}|p{0.36\textwidth}|}
+        \hline
+        \textbf{Real robot} & \textbf{Digital twin} & \textbf{Reason} \\
+        \hline
+        \texttt{/odom} from the bringup EKF; \texttt{/imu/data} from \texttt{imu\_\allowbreak{}filter\_\allowbreak{}madgwick} & \texttt{/odom} from a new EKF (\texttt{config/\allowbreak{}ekf\_\allowbreak{}sim.yaml}); IMU read from \texttt{/imu/\allowbreak{}data\_\allowbreak{}raw} & Neither node runs in \texttt{digitaltwin\_\allowbreak{}ws}; the Gazebo IMU already reports orientation \\
+        \hline
+        \texttt{Reg/\allowbreak{}Strategy 3} & \texttt{Reg/\allowbreak{}Strategy 2} (visual + ICP) & RTAB-Map only accepts 0 (visual), 1 (ICP) and 2 (visual + ICP) \\
+        \hline
+        Full fusion with \texttt{visual\_\allowbreak{}odometry} and \texttt{icp\_odometry} both enabled & Both disabled; odometry from the EKF & The launch file would start its own odometry node, competing with the EKF for \texttt{/odom} and the \texttt{odom}$\rightarrow$\allowbreak\texttt{base\_\allowbreak{}footprint} transform \\
+        \hline
+        Visual only: \texttt{frame\_\allowbreak{}id:=base\_\allowbreak{}link} & \texttt{frame\_\allowbreak{}id:=base\_\allowbreak{}footprint} & \texttt{base\_link} already has \texttt{base\_\allowbreak{}footprint} as parent; visual odometry publishing to \texttt{base\_link} would give it two parents \\
+        \hline
+        \texttt{Vis/\allowbreak{}FeatureType 6} (GFTT/BRIEF) & \texttt{Vis/\allowbreak{}FeatureType 8} (ORB) & The installed OpenCV lacks the \texttt{xfeatures2d} module; RTAB-Map fell back to ORB with a warning \\
+        \hline
+    \end{tabular}
+    \caption{Differences between the real-robot RTAB-Map scripts and the digital-twin scripts.}
+    \label{tab:rtab_adaptation}
+\end{table}
+
+\subsubsection{Files Added}
+
+\begin{itemize}
+    \item \texttt{run\_\allowbreak{}rtab\_\allowbreak{}full\_\allowbreak{}fusion\_\allowbreak{}pipeline.sh}: mapping with camera, merged lidar, EKF odometry and IMU.
+    \item \texttt{run\_\allowbreak{}rtab\_\allowbreak{}visual\_\allowbreak{}only\_\allowbreak{}pipeline.sh}: mapping with the camera only, using RTAB-Map's visual odometry.
+    \item \texttt{config/\allowbreak{}ekf\_\allowbreak{}sim.yaml}: EKF configuration (Section~\ref{sec:ekf}).
+    \item \texttt{odom\_\allowbreak{}vs\_\allowbreak{}groundtruth.py}: diagnostic node comparing an odometry topic with the Gazebo ground truth.
+    \item \texttt{saved\_\allowbreak{}maps/\allowbreak{}rtab\_\allowbreak{}full\_\allowbreak{}fusion/\allowbreak{}maze\_\allowbreak{}rtab\_\allowbreak{}full\_\allowbreak{}fusion.pgm} and \texttt{.yaml}: the resulting 2D occupancy grid.
+\end{itemize}
+
+The RTAB-Map database itself (approximately 1.3~GB) is kept outside the Git repository because it exceeds GitHub's 100~MB file-size limit.
+
+\subsubsection{Full-Fusion Mapping Pipeline}
+
+The full-fusion script follows the same structure as the earlier pipeline scripts (Section~\ref{sec:run_lidar_pipeline}): pre-flight cleanup, staged start-up with \texttt{setsid}, and trap-based shutdown. Its stages are:
+
+\begin{enumerate}
+    \item Gazebo with the robot and maze, with Gazebo's own odometry transform disabled (\texttt{bridge\_\allowbreak{}tf:=false});
+    \item the EKF, which publishes \texttt{/odom} and the \texttt{odom}$\rightarrow$\allowbreak\texttt{base\_\allowbreak{}footprint} transform;
+    \item the dual-lidar merger (\texttt{/scan0} + \texttt{/scan1} $\rightarrow$ \texttt{/scan});
+    \item RTAB-Map in mapping mode, with RViz2.
+\end{enumerate}
+
+The main RTAB-Map parameters are listed in Table~\ref{tab:rtab_params}.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|l|p{0.5\textwidth}|}
+        \hline
+        \textbf{Parameter} & \textbf{Value} & \textbf{Meaning} \\
+        \hline
+        \texttt{Reg/Strategy} & 2 & Loop closures found visually, refined by lidar ICP \\
+        \texttt{Reg/Force3DoF} & true & Planar robot: only $x$, $y$ and yaw are estimated \\
+        \texttt{Grid/Sensor} & 0 & 2D occupancy grid built from the lidar \\
+        \texttt{Grid/RangeMin} & 0.35~m & Lidar hits on the robot itself are ignored (Section~\ref{sec:self_hits}) \\
+        \texttt{Vis/\allowbreak{}FeatureType} & 8 & ORB visual features \\
+        \texttt{RGBD/\allowbreak{}LinearUpdate} & 0.05~m & A new map node every 5~cm of travel \\
+        \hline
+    \end{tabular}
+    \caption{Main RTAB-Map parameters of the full-fusion mapping pipeline.}
+    \label{tab:rtab_params}
+\end{table}
+
+When the script is stopped with \texttt{Ctrl+C}, it first exports the 2D grid with \texttt{map\_\allowbreak{}saver\_\allowbreak{}cli} and then stops RTAB-Map with \texttt{SIGINT}, so that the database is written completely. An existing database is backed up before a new mapping run starts.
+
+RTAB-Map publishes all its topics in the \texttt{/rtabmap} namespace. The 2D grid is therefore \texttt{/rtabmap/map}, not \texttt{/map}, and the map saver, Nav2 and RViz2 must be pointed to this topic explicitly.
+
+\subsubsection{Simulation Speed}
+
+All sensor rates measured in wall-clock time were reduced by the same factor of approximately three: the wheel odometry at about 16~Hz instead of 50~Hz, the camera at about 4.6~Hz instead of 15~Hz and the lidars at about 3.3~Hz instead of 10~Hz. Because every rate is reduced by the same ratio, the cause is the simulation itself running at approximately $0.3\times$ real time, not an individual sensor. All nodes use simulation time (\texttt{use\_\allowbreak{}sim\_\allowbreak{}time:=true}), so RTAB-Map and Nav2 operate on correct timing; runs simply take about three times longer in wall-clock time.
+
+
+\subsection{Odometry Error Analysis and EKF Sensor Fusion}
+\label{sec:ekf}
+
+\subsubsection{Problem}
+
+The first full-fusion map was unusable: the same walls appeared several times at different angles, both in the lidar-based 2D grid and in the camera point cloud (Figure~\ref{fig:rtab_before_after}, left). Because the data of every sensor was misplaced in the same way, a wrong sensor transform could be excluded; the error had to lie in the estimated robot pose. In addition, RTAB-Map rejected all candidate loop closures, so the accumulated error was never corrected.
+
+\subsubsection{Measurement Against Ground Truth}
+
+The simulated base is driven by Gazebo's \texttt{DiffDrive} plugin on four wheels. The plugin computes odometry from wheel rotation and assumes that the wheels do not slip. A four-wheel base can, however, only turn by skidding its wheels sideways, so every rotation is expected to be miscounted.
+
+To verify this, the node \texttt{odom\_\allowbreak{}vs\_\allowbreak{}groundtruth.py} was written. It expresses both the odometry pose and the Gazebo ground-truth pose relative to the robot's starting pose and reports the travelled distance, the accumulated rotation and the position error. The robot was rotated once in place, driven along an arc and then driven straight. Table~\ref{tab:odom_error} lists the results.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|r|r|r|}
+        \hline
+        \textbf{Manoeuvre} & \textbf{Wheel odometry} & \textbf{Ground truth} & \textbf{Error} \\
+        \hline
+        Rotation in place & $373.2^\circ$ & $361.4^\circ$ & $+3.3\,\%$ \\
+        Turning arc & $71.9^\circ$ & $59.5^\circ$ & $+21\,\%$ \\
+        Straight, first 1.5~m & 1.57~m & 1.54~m & $+2\,\%$ \\
+        Straight, following 2.5~m & 2.38~m & 2.53~m & $-6\,\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Gazebo wheel odometry (\texttt{/odom\_raw}) compared with ground truth.}
+    \label{tab:odom_error}
+\end{table}
+
+The heading error, not the distance error, is responsible for the map distortion. After one rotation in place, the odometry heading was $\Delta\psi \approx 12^\circ$ ahead of the true heading. Driving a distance $d$ with this heading error produces a lateral position error of approximately
+
+\begin{equation}
+    e_{\perp} = d \sin(\Delta\psi),
+\end{equation}
+
+which for $d = 1.5$~m gives $e_{\perp} \approx 0.31$~m. The measured position error after the first straight segment was $0.32$~m, although both distances agreed within 2~\%. Over a complete maze traversal with many turns, these heading errors accumulate and every subsequently observed wall is drawn rotated.
+
+The same error does not affect the existing lidar pipelines, because AMCL and \texttt{slam\_toolbox} match every scan against the map and correct the heading continuously. In the RTAB-Map configuration used here, odometry is trusted between map nodes and corrected only at loop closures, all of which had been rejected.
+
+\subsubsection{Solution: Extended Kalman Filter}
+
+An Extended Kalman Filter from the \texttt{robot\_\allowbreak{}localization} package was added (\texttt{config/\allowbreak{}ekf\_\allowbreak{}sim.yaml}). It fuses:
+
+\begin{itemize}
+    \item the forward and sideways velocity from the wheel odometry (\texttt{/odom\_raw}), and
+    \item the yaw rate from the IMU gyroscope (\texttt{/imu/\allowbreak{}data\_\allowbreak{}raw}),
+\end{itemize}
+
+and publishes the fused odometry on \texttt{/odom} together with the \texttt{odom}$\rightarrow$\allowbreak\texttt{base\_\allowbreak{}footprint} transform. The yaw rate of the wheel odometry, which is the erroneous quantity, is not used. The filter runs in planar mode (\texttt{two\_\allowbreak{}d\_\allowbreak{}mode: true}) at 30~Hz.
+
+Only the gyroscope \emph{rate} is fused, not the absolute IMU orientation: the orientation reported by the Gazebo IMU does not drift, and fusing it would make the simulated odometry unrealistically accurate compared with the physical robot. Because the EKF now publishes the odometry transform, Gazebo's own transform is disabled in all RTAB-Map pipelines (\texttt{bridge\_\allowbreak{}tf:=false}), so that exactly one node publishes \texttt{odom}$\rightarrow$\allowbreak\texttt{base\_\allowbreak{}footprint}.
+
+This structure corresponds to the physical robot, where an EKF also provides \texttt{/odom} to RTAB-Map. The existing AMCL and \texttt{slam\_toolbox} pipelines were not changed and continue to use Gazebo's odometry.
+
+\subsubsection{Result}
+
+With the EKF, the full-fusion map shows each wall once and as a straight line (Figure~\ref{fig:rtab_before_after}, right).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\textwidth]{Img/rtab_map_before_ekf.png}
+    \hfill
+    \includegraphics[width=0.49\textwidth]{Img/rtab_map_after_ekf.png}
+    \caption{RTAB-Map full-fusion map in RViz2. Left: with Gazebo wheel odometry, walls appear several times at different angles. Right: with EKF odometry (wheel velocity + IMU yaw rate), the maze is reconstructed consistently.}
+    \label{fig:rtab_before_after}
+\end{figure}
+
+
+\subsection{Filtering Lidar Hits on the Robot Body}
+\label{sec:self_hits}
+
+\subsubsection{Problem}
+
+After the odometry correction, the saved 2D grid showed rows of small obstacles along every path the robot had driven (Figure~\ref{fig:self_hits}, left). Because these marks followed the robot's trajectory, they could not originate from the environment.
+
+\subsubsection{Cause}
+
+Both lidars scan $360^\circ$ from diagonally opposite corners of the chassis and measure from a minimum range of 0.05~m (\texttt{M3Pro.lidar\_\allowbreak{}links.xacro}). Part of every scan therefore hits the robot's own chassis, wheels, arm base and the other lidar, which is approximately 0.29~m away. These hits move with the robot and were drawn into the map as obstacles.
+
+The \texttt{slam\_toolbox} map did not show this effect because its configuration discards readings closer than 0.5~m (\texttt{min\_\allowbreak{}laser\_\allowbreak{}range: 0.5}). RTAB-Map's occupancy grid uses all readings by default.
+
+\subsubsection{Solution}
+
+The parameter \texttt{Grid/\allowbreak{}RangeMin 0.35} was added to every RTAB-Map pipeline whose grid is built from the lidar. A value of 0.25~m, approximately the distance from the lidar to the edge of the chassis, would not have been sufficient, because the second lidar lies 0.29~m away. Real walls are not lost: a wall closer than 0.35~m to one lidar is also observed from larger distances as the robot moves, and by the other lidar. The visual-only pipeline does not use this filter, because its grid is built from the forward-facing depth camera, which does not observe the robot body.
+
+\subsubsection{Result}
+
+The remapped grid contains no trajectory artefacts (Figure~\ref{fig:self_hits}, right). The remaining isolated marks are single objects in the environment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Img/rtab_grid_self_hits.png}
+    \hfill
+    \includegraphics[width=0.45\textwidth]{Img/rtab_grid_final.png}
+    \caption{Saved RTAB-Map 2D grids of the maze (5~cm per cell). Left: without a minimum range, lidar hits on the robot body appear as dotted trails along the driven paths. Right: with \texttt{Grid/\allowbreak{}RangeMin 0.35}.}
+    \label{fig:self_hits}
+\end{figure}
+
+A residual rotation of approximately $5$--$8^\circ$ remains in the top-left room and the corridor below it, whose walls are not aligned with the rest of the maze. This is heading drift that no loop closure corrected in that region (Section~\ref{sec:rtab_open_issues}).
+
+
+\subsection{RTAB-Map Localization and Camera-Based Navigation}
+\label{sec:rtab_localization}
+
+\subsubsection{Objective}
+
+The objective of this stage was to use the saved RTAB-Map database for localization and autonomous navigation with Nav2, first with camera and lidar and then with the camera as the only exteroceptive sensor, so that both can be compared with the lidar-only AMCL approach.
+
+\subsubsection{Files Added and Modified}
+
+\begin{itemize}
+    \item \texttt{run\_\allowbreak{}visual\_\allowbreak{}localization\_\allowbreak{}pipeline.sh} (revised): localization and navigation with camera and lidar.
+    \item \texttt{run\_\allowbreak{}camera\_\allowbreak{}only\_\allowbreak{}localization\_\allowbreak{}pipeline.sh} (new): localization and navigation without any lidar input.
+    \item \texttt{run\_\allowbreak{}navigation\_\allowbreak{}pipeline.sh} (modified): the map can be overridden with \texttt{MAP\_PATH}, so that AMCL can be run on the RTAB-Map grid for comparison.
+\end{itemize}
+
+The earlier version of the localization script loaded a database that did not exist, used Gazebo's uncorrected odometry, referenced the error logger under a wrong path, and would have given Nav2 no map, because Nav2 expected \texttt{/map} while RTAB-Map publishes \texttt{/rtabmap/map}. All four points were corrected.
+
+\subsubsection{Approach}
+
+Both scripts load the full-fusion database in read-only localization mode (\texttt{localization:=\allowbreak{}true}), start the same EKF used during mapping, and start the Nav2 navigation servers without AMCL and without a map server. RTAB-Map publishes the \texttt{map}$\rightarrow$\allowbreak\texttt{odom} transform and the grid \texttt{/rtabmap/map}. In contrast to AMCL, no manual initial pose is required: the robot starts at the map origin, or with the option \texttt{-{}-unknown-start} it must recognise its position from the camera.
+
+Nav2's shared parameter file \texttt{yahboom\_\allowbreak{}M3Pro.yaml} is not modified. Each script writes a temporary copy in which the static layer of the global costmap reads \texttt{/rtabmap/map}; the AMCL pipeline is therefore unaffected. Table~\ref{tab:loc_modes} compares the two configurations.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|p{0.22\textwidth}|p{0.33\textwidth}|p{0.33\textwidth}|}
+        \hline
+         & \textbf{Camera + lidar} & \textbf{Camera only} \\
+        \hline
+        Localization & Camera recognises the place, lidar ICP refines it (\texttt{Reg/\allowbreak{}Strategy 2}) & Camera only (\texttt{Reg/\allowbreak{}Strategy 0}, no scan input) \\
+        \hline
+        Lidar merger & Running & Not started \\
+        \hline
+        Nav2 obstacle layers & Lidar scan \texttt{/scan} & Depth-camera point cloud \texttt{/camera/\allowbreak{}obstacle\_\allowbreak{}cloud} \\
+        \hline
+        Odometry & \multicolumn{2}{c|}{Wheel velocity + IMU yaw rate (EKF)} \\
+        \hline
+        Map & \multicolumn{2}{c|}{\texttt{maze\_\allowbreak{}rtab\_\allowbreak{}full\_\allowbreak{}fusion.db}} \\
+        \hline
+    \end{tabular}
+    \caption{Sensor use in the two RTAB-Map localization pipelines.}
+    \label{tab:loc_modes}
+\end{table}
+
+\subsubsection{Camera-Only Obstacle Detection}
+
+Without lidar, Nav2 needs a different source for obstacle detection. The node \texttt{point\_\allowbreak{}cloud\_\allowbreak{}xyz} from \texttt{rtabmap\_util} converts the depth image into a point cloud on \texttt{/camera/\allowbreak{}obstacle\_\allowbreak{}cloud}, reduced by a decimation factor of 4 and a 5~cm voxel filter and limited to depths of 0.1--3.5~m. In the temporary Nav2 parameters, both costmaps' obstacle layers use this cloud instead of the lidar scan. Points lower than 0.08~m are ignored so that the floor is not marked as an obstacle, and points higher than 0.6~m are ignored.
+
+An inherent limitation follows from the sensor geometry: the camera has a horizontal field of view of approximately $60^\circ$, while the two lidars together cover $360^\circ$. In camera-only operation, Nav2 cannot detect obstacles beside or behind the robot, for example while turning or reversing.
+
+\subsubsection{Visualisation}
+
+For inspection and demonstration, the camera-only script accepts the option \texttt{-{}-viz}. It opens the live camera image and \texttt{rtabmap\_viz}, which displays the detected visual features and the stored map image against which each localization match was made. This makes it possible to see where the camera localizes reliably and where it does not. Because the additional visualisation load further slows the simulation, it is not used for measurement runs.
+
+\subsubsection{Evaluation Method}
+
+Both localization scripts accept the option \texttt{-{}-eval}, which starts \texttt{localization\_\allowbreak{}error\_\allowbreak{}logger.py}. The logger compares the pose estimated by the localization method (\texttt{map}$\rightarrow$\allowbreak\texttt{base\_\allowbreak{}footprint}) with the Gazebo ground truth and writes the error to a CSV file. Because the logger works with any method that publishes \texttt{map}$\rightarrow$\allowbreak\texttt{odom}, the same tool is used for AMCL on the RTAB-Map grid. Running identical navigation goals with the three configurations (AMCL, RTAB-Map with camera and lidar, RTAB-Map with camera only) on the same map provides a direct quantitative comparison.
+
+\subsubsection{Result}
+
+Camera-only localization and navigation run on the full-fusion map. The quantitative comparison has not yet been carried out (Section~\ref{sec:rtab_open_issues}).
+
+
+\subsection{Open Issues and Next Steps}
+\label{sec:rtab_open_issues}
+
+\begin{itemize}
+    \item \textbf{Rejected loop closures.} Most visual features in the maze come from the repeating checkerboard floor, while the walls are uniformly coloured and provide almost no features. Many visual matches therefore fail RTAB-Map's geometric verification (\texttt{Not enough inliers}) and are rejected. This is correct behaviour, since accepting them would distort the map, but it limits drift correction and is expected to affect visual-only mapping and camera-only localization most. Textured walls or visual landmarks in the world would improve this.
+
+    \item \textbf{Residual map rotation.} The top-left part of the current map is rotated by approximately $5$--$8^\circ$. Possible remedies are revisiting that area from a different direction during mapping, or adding lidar ICP odometry seeded by the EKF.
+
+    \item \textbf{Evaluation.} The three-way comparison with \texttt{-{}-eval}, and the re-localization test with \texttt{-{}-unknown-start}, are still to be carried out.
+
+    \item \textbf{Visual-only mapping.} \texttt{run\_\allowbreak{}rtab\_\allowbreak{}visual\_\allowbreak{}only\_\allowbreak{}pipeline.sh} has not yet been tested.
+
+    \item \textbf{Database size.} The full-fusion database is approximately 1.3~GB, because a node is stored every 5~cm with the full RGB-D images. Increasing \texttt{RGBD/\allowbreak{}LinearUpdate} to 0.1~m would approximately halve the size.
+\end{itemize}
+
+The work of this stage is documented for the repository in \texttt{scripts/\allowbreak{}08-rtabmap-\allowbreak{}visual-\allowbreak{}slam-\allowbreak{}localization.md}, and \texttt{scripts/\allowbreak{}04-depth-\allowbreak{}camera-\allowbreak{}integration.md} was updated with the camera correction.
+
+
+\fussy
 \end{document}
 
