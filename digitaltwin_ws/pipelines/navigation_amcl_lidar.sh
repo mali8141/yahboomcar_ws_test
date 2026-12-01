@@ -33,7 +33,7 @@ ENV_FILE="$REPO_ROOT/.env"
 set -a  # Automatically export all variables
 source "$ENV_FILE"
 set +a
- 
+
 source "$DIGITALTWIN_WS/install/setup.bash"
 
 PIDS=()
