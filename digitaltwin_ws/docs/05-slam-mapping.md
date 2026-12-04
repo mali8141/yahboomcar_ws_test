@@ -11,8 +11,7 @@ for the later Nav2 localization phase.
 |---|---|
 | `digitaltwin_ws/src/slam/slam_engine/launch/online_async_launch.py` | Launches the `slam_toolbox` async mapping node |
 | `digitaltwin_ws/src/slam/slam_engine/config/mapper_params_online_async.yaml` | slam_toolbox tuning parameters (frames, topics, scan matching, loop closure) |
-| `digitaltwin_ws/src/slam/saved_maps/launch/save_map.launch.py` | Wraps `nav2_map_server`'s `map_saver_cli` to persist the finished map |
-| `digitaltwin_ws/src/slam/saved_maps/maps/` | Output location for saved `.yaml` / `.pgm` map pairs |
+| `digitaltwin_ws/src/slam/saved_maps/slamtoolbox_lidar/` | Output location for saved `.yaml` / `.pgm` map pairs |
 
 ## Existing pipeline reused as input
 
@@ -78,14 +77,14 @@ Once teleop/exploration has covered the environment with a clean,
 loop-closed map, it's saved to disk via:
 
 ```bash
-ros2 run nav2_map_server map_saver_cli -f <path/to/saved_maps/maps/map_name>
+ros2 run nav2_map_server map_saver_cli -f <path/to/saved_maps/slamtoolbox_lidar/map_name>
 ```
 
 This reads live from the `/map` topic (not from disk), so `slam_toolbox`
 must still be running when this command executes. It produces
 `map_name.yaml` (resolution, origin, occupied/free thresholds) and
 `map_name.pgm` (the occupancy grid image), both placed under
-`saved_maps/maps/` so `nav2_bringup`'s AMCL localization phase can load
+`saved_maps/slamtoolbox_lidar/` so `nav2_bringup`'s AMCL localization phase can load
 them directly via `get_package_share_directory("saved_maps")`.
 
 ## Known issue: mapping vs. localization mode not yet run in parallel
@@ -99,7 +98,7 @@ map that AMCL then localizes against.
 ## Current status
 
 Dual-LiDAR SLAM mapping is complete and validated: `map_maze.yaml` /
-`map_maze.pgm` have been saved to `saved_maps/maps/` and are in active use
+`map_maze.pgm` have been saved to `saved_maps/slamtoolbox_lidar/` and are in active use
 as the static map for the Nav2 localization phase.
 
 ## How to test
@@ -112,14 +111,14 @@ ros2 run ira_laser_tools laserscan_multi_merger --ros-args --params-file \
 ros2 launch slam_engine online_async_launch.py use_sim_time:=true &
 ros2 launch slam_engine slam_view.launch.py   # RViz, confirm /map is populating
 # drive the robot to cover the whole world, then:
-ros2 run nav2_map_server map_saver_cli -f src/slam/saved_maps/maps/map_maze
+ros2 run nav2_map_server map_saver_cli -f src/slam/saved_maps/slamtoolbox_lidar/map_maze
 ```
 
-## `run_lidar_pipeline.sh`
+## `pipelines/mapping_slamtoolbox_lidar.sh`
 
 The four manual steps above (Gazebo, scan merger, `slam_toolbox`, RViz) have
 to come up in a fixed order with the right delays between them, and all
-need to be torn down together cleanly afterward. `run_lidar_pipeline.sh`
+need to be torn down together cleanly afterward. `mapping_slamtoolbox_lidar.sh`
 automates this into one command.
 
 ### Why it was created
@@ -168,7 +167,7 @@ safety net, so Ctrl+C reliably leaves a clean slate for the next run.
 
 ```bash
 cd digitaltwin_ws
-./run_lidar_pipeline.sh
+./pipelines/mapping_slamtoolbox_lidar.sh
 ```
 
 Wait for all four `[n/4]` stages to print, then drive the robot around

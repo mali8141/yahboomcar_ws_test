@@ -11,20 +11,20 @@ to autonomously navigate the Gazebo maze world.
 | `digitaltwin_ws/src/M3Pro_navigation/launch/navigation2.launch.py` | Includes `nav2_bringup`'s `bringup_launch.py` (map_server + AMCL + planner + controller + BT navigator) |
 | `digitaltwin_ws/src/M3Pro_navigation/launch/navigation_launch.py` | Nav2 stack only (no map_server/AMCL) — used for exploration/mapping-mode Nav2, not localization |
 | `digitaltwin_ws/src/M3Pro_navigation/param/yahboom_M3Pro.yaml` | Nav2 parameter file: AMCL, costmaps, controller, planner |
-| `digitaltwin_ws/run_navigation_pipeline.sh` | Automates Gazebo + scan merger + Nav2 (AMCL) + RViz2 in one command |
+| `digitaltwin_ws/pipelines/navigation_amcl_lidar.sh` | Automates Gazebo + scan merger + Nav2 (AMCL) + RViz2 in one command |
 
 ## Files modified
 
 | File | Change |
 |---|---|
 | `param/yahboom_M3Pro.yaml` | `robot_model_type` set to `nav2_amcl::OmniMotionModel` (was a differential-drive model, incorrect for the mecanum base); both `voxel_layer` costmap plugin blocks removed; `use_sim_time` inconsistencies resolved |
-| `navigation2.launch.py` | `map` default updated from `M3Pro_navigation/map/yahboom_map.yaml` to `saved_maps/maps/map_maze.yaml`, so the SLAM-produced map is loaded automatically |
+| `navigation2.launch.py` | `map` default updated from `M3Pro_navigation/map/yahboom_map.yaml` to `saved_maps/slamtoolbox_lidar/map_maze.yaml`, so the SLAM-produced map is loaded automatically |
 
 ## Existing pipeline reused as input
 
 - `ira_laser_tools` `laserscan_multi_merger` — same `/scan_multi` feed used
   for SLAM is reused here as AMCL's observation source
-- `saved_maps/maps/map_maze.yaml` — the static map produced by the SLAM
+- `saved_maps/slamtoolbox_lidar/map_maze.yaml` — the static map produced by the SLAM
   mapping stage (see `05-slam-mapping.md`)
 
 ## Why these changes were necessary
@@ -59,7 +59,7 @@ Gazebo (front + rear LiDAR)
                        ▼
                  /scan_multi
                        │
-saved_maps/maps/       │
+slamtoolbox_lidar/     │
 map_maze.yaml ────► map_server ──► /map (static, unchanging)
                        │
                        ▼
@@ -105,7 +105,7 @@ right file was actually picked up before debugging anything else:
 ros2 param get /map_server yaml_filename
 ```
 
-This should report the full path ending in `saved_maps/maps/map_maze.yaml`.
+This should report the full path ending in `saved_maps/slamtoolbox_lidar/map_maze.yaml`.
 If it reports a different filename, `navigation2.launch.py`'s `map`
 default (or an explicit `map:=` override) is pointing at the wrong file —
 see the **Known issue** below for the specific pitfall that caused this
@@ -120,7 +120,7 @@ particles against without a live scan, so it never publishes the
 `map → odom` transform and everything downstream that expects the `map`
 frame fails. **Fix**: ensure the merger is fully up (confirmed by
 `ros2 topic echo /scan_multi --once` returning data) before launching
-Nav2 — `run_navigation_pipeline.sh` handles this ordering with fixed
+Nav2 — `navigation_amcl_lidar.sh` handles this ordering with fixed
 delays between stages (see below).
 
 ## Known issue: AMCL requires manual pose initialization
@@ -158,16 +158,16 @@ ros2 run tf2_ros tf2_echo map odom
 # then use "Nav2 Goal" in RViz2 to send a short, open-ground goal first
 ```
 
-## `run_navigation_pipeline.sh`
+## `pipelines/navigation_amcl_lidar.sh`
 
-Like `run_lidar_pipeline.sh` for the SLAM stage, this script automates
+Like `mapping_slamtoolbox_lidar.sh` for the SLAM stage, this script automates
 the four-stage Nav2 startup (Gazebo, scan merger, Nav2/AMCL, RViz2) into
 one command with a single clean shutdown, instead of five manually
 ordered terminals.
 
 ### Why it was created
 
-The same two problems that motivated `run_lidar_pipeline.sh` apply here:
+The same two problems that motivated `mapping_slamtoolbox_lidar.sh` apply here:
 staged startup ordering (the merger needs `/scan0`/`/scan1` to exist
 before it can publish `/scan_multi`, and Nav2 needs `/scan_multi` before
 AMCL can localize) and reliable cleanup of gz-sim, which can leave
@@ -221,7 +221,7 @@ needs the same forceful cleanup as gz-sim.
 
 ```bash
 cd digitaltwin_ws
-./run_navigation_pipeline.sh
+./pipelines/navigation_amcl_lidar.sh
 ```
 
 Wait for all four `[n/4]` stages to print, then in RViz2 click
