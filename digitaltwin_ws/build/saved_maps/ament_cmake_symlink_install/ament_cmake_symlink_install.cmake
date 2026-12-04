@@ -315,8 +315,8 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(DIRECTORY "launch" "maps" "DESTINATION" "share/saved_maps")
-ament_cmake_symlink_install_directory("/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps" DIRECTORY "launch" "maps" "DESTINATION" "share/saved_maps")
+# install(DIRECTORY "slamtoolbox_lidar" "rtabmap_camera_lidar" "rtabmap_camera_only" "DESTINATION" "share/saved_maps")
+ament_cmake_symlink_install_directory("/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps" DIRECTORY "slamtoolbox_lidar" "rtabmap_camera_lidar" "rtabmap_camera_only" "DESTINATION" "share/saved_maps")
 
 # install(FILES "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/saved_maps" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")
 ament_cmake_symlink_install_files("/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps" FILES "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps/ament_cmake_index/share/ament_index/resource_index/package_run_dependencies/saved_maps" "DESTINATION" "share/ament_index/resource_index/package_run_dependencies")

@@ -24,7 +24,7 @@ if(BUILD_TESTING)
 endif()
 
 install(
-  DIRECTORY launch  maps
+  DIRECTORY slamtoolbox_lidar rtabmap_camera_lidar  rtabmap_camera_only
   DESTINATION share/${PROJECT_NAME})
 
 ament_package()
