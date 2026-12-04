@@ -16,9 +16,9 @@
 \@writefile{toc}{\contentsline {section}{\numberline {3}Task 1: Simulation based teleoperation}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}keyboard teleoperation}{4}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Hardware pipeline overview}}{5}{}\protected@file@percent }
-\newlabel{fig:H_control_pipeline}{{4}{5}{}{}{}}
+\newlabel{fig:keyboard_H_pipeline}{{4}{5}{}{}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Software pipeline overview}}{5}{}\protected@file@percent }
-\newlabel{fig:S_control_pipeline}{{5}{5}{}{}{}}
+\newlabel{fig:keyboard_S_pipeline}{{5}{5}{}{}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}understand the repo structure and debug the errors}{6}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.1}RViz2 / Robot Description Debugging}{6}{}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces URDF errors}}{6}{}\protected@file@percent }
@@ -29,14 +29,14 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Real vs. Fake Control Pipeline}}{8}{}\protected@file@percent }
 \newlabel{fig:real_vs_fake_control_pipeline}{{8}{8}{}{}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Set Gazebo Environment / Control the Robot movement}{8}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Base Movement Control in Gazebo Simulation}{9}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Objective}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Base Movement Control in Gazebo Simulation}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Objective}{8}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}Control Approach}{9}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.3}Files Added}{9}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.4}Files Modified}{9}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.5}Implementation and Testing}{10}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.6}Wheel Joint Type and Limit Configuration}{10}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.7}Result}{12}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.7}Result}{11}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Lidar Scan Merging and SLAM Mapping}{12}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.1}Objective}{12}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.2}Background}{12}{}\protected@file@percent }
@@ -129,6 +129,22 @@
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.13.5}Visualisation}{33}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.13.6}Evaluation Method}{33}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsubsection}{\numberline {4.13.7}Result}{34}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.14}Open Issues and Next Steps}{34}{}\protected@file@percent }
-\newlabel{sec:rtab_open_issues}{{4.14}{34}{}{}{}}
-\gdef \@abspage@last{34}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.14}Camera-Only Mapping}{34}{}\protected@file@percent }
+\newlabel{sec:camera_only_mapping}{{4.14}{34}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.14.1}Objective}{34}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.14.2}Approach}{34}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Visual odometry.}{34}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Camera-only mapping with visual odometry. Repeated loss of tracking along the low-texture walls causes walls to be duplicated at different positions and angles.}}{35}{}\protected@file@percent }
+\newlabel{fig:camera_only_vo}{{12}{35}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{EKF odometry.}{35}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.14.3}False Loop Closures}{35}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Camera-only map after an accepted false loop closure: the previously consistent map is bent, and walls appear duplicated at different angles.}}{36}{}\protected@file@percent }
+\newlabel{fig:camera_only_lc}{{13}{36}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Loop-closure verification in camera-only mapping.}}{36}{}\protected@file@percent }
+\newlabel{tab:strict_lc}{{5}{36}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.14.4}Result}{37}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Saved camera-only 2D map of the maze (5~cm per cell), built without lidar using EKF odometry and strict loop closures.}}{37}{}\protected@file@percent }
+\newlabel{fig:camera_only_grid}{{14}{37}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.15}Open Issues and Next Steps}{37}{}\protected@file@percent }
+\newlabel{sec:rtab_open_issues}{{4.15}{37}{}{}{}}
+\gdef \@abspage@last{38}

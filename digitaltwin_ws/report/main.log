@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  1 DEC 2026 16:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  4 DEC 2026 22:57
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**/home/pawan/WISES_Robot/digitaltwin_ws/report/main.tex
-(/home/pawan/WISES_Robot/digitaltwin_ws/report/main.tex
+**/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex
+(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
 (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
@@ -160,14 +160,7 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count282
 \l__pdf_internal_box=\box57
-) (./main.aux
-
-LaTeX Warning: Label `fig:H_control_pipeline' multiply defined.
-
-
-LaTeX Warning: Label `fig:S_control_pipeline' multiply defined.
-
-)
+) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
@@ -245,10 +238,10 @@ Overfull \hbox (7.94525pt too wide) in paragraph at lines 122--123
 []\T1/cmr/m/n/10 The ex-ist-ing \T1/cmtt/m/n/10 yahboomcar_keyboard.py \T1/cmr/m/n/10 node can be used with-out any changes. 
  []
 
-<Img/Keyboard software pipeline.png, id=31, 164.615pt x 352.31625pt>
-File: Img/Keyboard software pipeline.png Graphic file (type png)
-<use Img/Keyboard software pipeline.png>
-Package pdftex.def Info: Img/Keyboard software pipeline.png  used on input line 128.
+<Img/keyboard software pipeline.png, id=31, 164.615pt x 352.31625pt>
+File: Img/keyboard software pipeline.png Graphic file (type png)
+<use Img/keyboard software pipeline.png>
+Package pdftex.def Info: Img/keyboard software pipeline.png  used on input line 128.
 (pdftex.def)             Requested size: 86.25pt x 184.59785pt.
 [5 <./Img/Keyboard Hardware pipeline.png> <./Img/keyboard software pipeline.png>]
 Overfull \hbox (55.81567pt too wide) in paragraph at lines 138--139
@@ -287,244 +280,393 @@ Overfull \hbox (28.8439pt too wide) in paragraph at lines 207--208
  []
 
 [8 <./Img/real_vs_fake_control_pipeline.png>]
-Overfull \hbox (45.33524pt too wide) in paragraph at lines 220--221
+Overfull \hbox (45.33524pt too wide) in paragraph at lines 219--220
 \T1/cmr/m/n/10 The mo-bile base was con-trolled us-ing the Gazebo Clas-sic \T1/cmtt/m/n/10 libgazebo_ros_planar_move.so
  []
 
-[9] [10] [11]
-Overfull \hbox (8.77728pt too wide) in paragraph at lines 338--339
+[9] [10]
+Overfull \hbox (8.77728pt too wide) in paragraph at lines 337--338
 []\T1/cmr/m/n/10 The sim-u-lated odom-e-try and TF data were also ver-i-fied us-ing ROS 2 command-
  []
 
-[12]
+[11] [12]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 387.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 386.
 
-Overfull \hbox (7.99713pt too wide) in paragraph at lines 387--388
+Overfull \hbox (7.99713pt too wide) in paragraph at lines 386--387
  \T1/cmtt/m/n/10 ira_laser_tools/config/laserscan_merge.yaml[] \T1/cmr/m/n/10 The in-put scan topic names
  []
 
 
-Overfull \hbox (7.10846pt too wide) in paragraph at lines 402--403
+Overfull \hbox (7.10846pt too wide) in paragraph at lines 401--402
  \T1/cmtt/m/n/10 slam_mapping/config/mapper_params_online_async.yaml[] \T1/cmr/m/n/10 The fol-low-ing pa-
  []
 
 
-Overfull \hbox (15.80692pt too wide) in paragraph at lines 405--408
+Overfull \hbox (15.80692pt too wide) in paragraph at lines 404--407
 []\T1/cmr/m/n/10 The \T1/cmtt/m/n/10 base_frame \T1/cmr/m/n/10 pa-ram-e-ter was changed from \T1/cmtt/m/n/10 base_footprint \T1/cmr/m/n/10 to \T1/cmtt/m/n/10 base_link\T1/cmr/m/n/10 ,
  []
 
 [13]
-Overfull \hbox (103.68823pt too wide) in paragraph at lines 439--441
+Overfull \hbox (103.68823pt too wide) in paragraph at lines 438--440
 []\T1/cmr/m/n/10 This con-firmed that both Gazebo li-dar plu-g-ins were pub-lish-ing valid \T1/cmtt/m/n/10 sensor_msgs/msg/LaserScan
  []
 
 
-Overfull \hbox (20.91678pt too wide) in paragraph at lines 442--444
+Overfull \hbox (20.91678pt too wide) in paragraph at lines 441--443
 []\T1/cmr/m/n/10 The \T1/cmtt/m/n/10 ira_laser_tools \T1/cmr/m/n/10 workspace was built, and the \T1/cmtt/m/n/10 laserscan_multi_merger
  []
 
 [14]
-Overfull \hbox (5.66437pt too wide) in paragraph at lines 503--504
+Overfull \hbox (5.66437pt too wide) in paragraph at lines 502--503
 \T1/cmr/m/n/10 trans-for-ma-tion cor-rected ac-cu-mu-lated odom-e-try er-rors based on li-dar scan match-
  []
 
 
-Overfull \hbox (7.00201pt too wide) in paragraph at lines 526--527
+Overfull \hbox (7.00201pt too wide) in paragraph at lines 525--526
 \T1/cmr/m/n/10 in Gazebo Clas-sic. Both raw li-dar scans were merged into the uni-fied \T1/cmtt/m/n/10 /scan_multi
  []
 
 
-Overfull \hbox (25.21881pt too wide) in paragraph at lines 530--531
+Overfull \hbox (25.21881pt too wide) in paragraph at lines 529--530
 []\T1/cmr/m/n/10 The fi-nal map was saved suc-cess-fully as \T1/cmtt/m/n/10 yahboom_map.yaml \T1/cmr/m/n/10 and \T1/cmtt/m/n/10 yahboom_map.pgm\T1/cmr/m/n/10 . 
  []
 
 [15]
-Overfull \hbox (2.16522pt too wide) in paragraph at lines 556--557
+Overfull \hbox (2.16522pt too wide) in paragraph at lines 555--556
 \T1/cmr/m/n/10 The fric-tion co-ef-fi-cients de-fined in \T1/cmtt/m/n/10 M3Pro.wheel_friction.xacro \T1/cmr/m/n/10 were in-creased
  []
 
 [16] [17] [18]
-Overfull \hbox (6.47339pt too wide) in paragraph at lines 707--708
+Overfull \hbox (6.47339pt too wide) in paragraph at lines 706--707
 []\T1/cmr/m/n/10 This du-pli-ca-tion is caused by the in-ter-ac-tion be-tween the ex-plicit \T1/cmtt/m/n/10 <namespace>
  []
 
 [19]
-Underfull \hbox (badness 1655) in paragraph at lines 736--737
+
+LaTeX Warning: Reference `sec:rtab_localization' on page 20 undefined on input line 735.
+
+
+Underfull \hbox (badness 1655) in paragraph at lines 735--736
 []\T1/cmr/m/n/10 With these ex-plicit remap-pings, the du-pli-cated \T1/cmtt/m/n/10 /camera/camera/...
  []
+
+
+LaTeX Warning: Reference `sec:rtabmap' on page 20 undefined on input line 737.
+
+
+LaTeX Warning: Reference `fig:camera_orientation' on page 20 undefined on input line 737.
 
 [20]
 <Img/camera_rotated_before_fix.png, id=96, 639.38875pt x 597.23125pt>
 File: Img/camera_rotated_before_fix.png Graphic file (type png)
 <use Img/camera_rotated_before_fix.png>
-Package pdftex.def Info: Img/camera_rotated_before_fix.png  used on input line 749.
+Package pdftex.def Info: Img/camera_rotated_before_fix.png  used on input line 748.
 (pdftex.def)             Requested size: 144.89937pt x 135.34631pt.
 <Img/camera_upright_after_fix.png, id=97, 633.36626pt x 587.19376pt>
 File: Img/camera_upright_after_fix.png Graphic file (type png)
 <use Img/camera_upright_after_fix.png>
-Package pdftex.def Info: Img/camera_upright_after_fix.png  used on input line 751.
+Package pdftex.def Info: Img/camera_upright_after_fix.png  used on input line 750.
 (pdftex.def)             Requested size: 144.89937pt x 134.33493pt.
- [21 <./Img/camera_rotated_before_fix.png (PNG copy)> <./Img/camera_upright_after_fix.png (PNG copy)>]
-Overfull \hbox (9.1141pt too wide) in paragraph at lines 796--797
+
+
+LaTeX Warning: Reference `sec:rtabmap' on page 21 undefined on input line 755.
+
+[21 <./Img/camera_rotated_before_fix.png (PNG copy)> <./Img/camera_upright_after_fix.png (PNG copy)>]
+Overfull \hbox (9.1141pt too wide) in paragraph at lines 795--796
 \T1/cmr/m/n/10 cor-rec-tion, pub-lished top-ics, plu-gin con-fig-u-ra-tion, and the known duplicated-
  []
 
 [22] [23] [24] [25]
-Underfull \hbox (badness 10000) in paragraph at lines 980--980
+
+LaTeX Warning: Reference `sec:camera_orientation_fix' on page 26 undefined on input line 966.
+
+
+LaTeX Warning: Reference `tab:rtab_adaptation' on page 26 undefined on input line 970.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 979--979
 []\T1/cmtt/m/n/9 /odom \T1/cmr/m/n/9 from a new
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 980--980
+Underfull \hbox (badness 10000) in paragraph at lines 979--979
 \T1/cmr/m/n/9 EKF (\T1/cmtt/m/n/9 config/ekf_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 980--981
+Underfull \hbox (badness 10000) in paragraph at lines 979--980
 []\T1/cmr/m/n/9 Neither node runs in
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 982--982
+Underfull \hbox (badness 10000) in paragraph at lines 981--981
 []\T1/cmtt/m/n/9 Reg/Strategy 2 \T1/cmr/m/n/9 (vi-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 984--984
+Underfull \hbox (badness 10000) in paragraph at lines 983--983
 []\T1/cmr/m/n/9 Full fu-sion with
  []
 
 
-Underfull \hbox (badness 2181) in paragraph at lines 984--984
+Underfull \hbox (badness 2181) in paragraph at lines 983--983
 \T1/cmtt/m/n/9 visual_odometry \T1/cmr/m/n/9 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 984--984
+Underfull \hbox (badness 10000) in paragraph at lines 983--983
 \T1/cmtt/m/n/9 icp_odometry \T1/cmr/m/n/9 both
  []
 
 
-Underfull \hbox (badness 1348) in paragraph at lines 984--985
+Underfull \hbox (badness 1348) in paragraph at lines 983--984
 []\T1/cmr/m/n/9 The launch file would start
  []
 
 
-Underfull \hbox (badness 6675) in paragraph at lines 984--985
+Underfull \hbox (badness 6675) in paragraph at lines 983--984
 \T1/cmr/m/n/9 pet-ing with the EKF for
  []
 
 
-Underfull \hbox (badness 1668) in paragraph at lines 984--985
+Underfull \hbox (badness 1668) in paragraph at lines 983--984
 \T1/cmtt/m/n/9 /odom \T1/cmr/m/n/9 and the \T1/cmtt/m/n/9 odom$\OMS/cmsy/m/n/9 !$\T1/cmtt/m/n/9 base_
  []
 
 
-Underfull \hbox (badness 1902) in paragraph at lines 986--986
+Underfull \hbox (badness 1902) in paragraph at lines 985--985
 []\T1/cmr/m/n/9 Visual only: \T1/cmtt/m/n/9 frame_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 986--986
+Underfull \hbox (badness 10000) in paragraph at lines 985--985
 []\T1/cmtt/m/n/9 frame_id:=base_
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 986--987
+Underfull \hbox (badness 10000) in paragraph at lines 985--986
 \T1/cmtt/m/n/9 footprint \T1/cmr/m/n/9 as par-ent; vi-
  []
 
 
-Underfull \hbox (badness 1178) in paragraph at lines 986--987
+Underfull \hbox (badness 1178) in paragraph at lines 985--986
 \T1/cmr/m/n/9 sual odom-e-try pub-lish-ing to
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 988--988
+Underfull \hbox (badness 10000) in paragraph at lines 987--987
 []\T1/cmtt/m/n/9 Vis/FeatureType 6
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 988--988
+Underfull \hbox (badness 10000) in paragraph at lines 987--987
 []\T1/cmtt/m/n/9 Vis/FeatureType 8
  []
 
 
-Underfull \hbox (badness 1019) in paragraph at lines 988--989
+Underfull \hbox (badness 1019) in paragraph at lines 987--988
 []\T1/cmr/m/n/9 The in-stalled OpenCV lacks
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 988--989
+Underfull \hbox (badness 10000) in paragraph at lines 987--988
 \T1/cmr/m/n/9 the \T1/cmtt/m/n/9 xfeatures2d \T1/cmr/m/n/9 mod-ule;
  []
 
 
-Overfull \hbox (1.50316pt too wide) in paragraph at lines 976--991
+Overfull \hbox (1.50316pt too wide) in paragraph at lines 975--990
  [][] 
  []
 
 [26]
-Underfull \hbox (badness 10000) in paragraph at lines 1002--1003
+
+LaTeX Warning: Reference `sec:ekf' on page 27 undefined on input line 999.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1001--1002
 []\T1/cmtt/m/n/10 saved_maps/rtab_full_fusion/maze_rtab_full_fusion.pgm \T1/cmr/m/n/10 and
  []
 
-[27] [28] [29]
+
+LaTeX Warning: Reference `sec:run_lidar_pipeline' on page 27 undefined on input line 1008.
+
+[27]
+
+LaTeX Warning: Reference `tab:rtab_params' on page 28 undefined on input line 1017.
+
+
+LaTeX Warning: Reference `sec:self_hits' on page 28 undefined on input line 1029.
+
+
+LaTeX Warning: Reference `fig:rtab_before_after' on page 28 undefined on input line 1052.
+
+[28]
+
+LaTeX Warning: Reference `tab:odom_error' on page 29 undefined on input line 1058.
+
+[29]
+
+LaTeX Warning: Reference `fig:rtab_before_after' on page 30 undefined on input line 1104.
+
 <Img/rtab_map_before_ekf.png, id=133, 2124.93875pt x 1281.78876pt>
 File: Img/rtab_map_before_ekf.png Graphic file (type png)
 <use Img/rtab_map_before_ekf.png>
-Package pdftex.def Info: Img/rtab_map_before_ekf.png  used on input line 1109.
+Package pdftex.def Info: Img/rtab_map_before_ekf.png  used on input line 1108.
 (pdftex.def)             Requested size: 169.0519pt x 101.95844pt.
 <Img/rtab_map_after_ekf.png, id=134, 2124.93875pt x 1281.78876pt>
 File: Img/rtab_map_after_ekf.png Graphic file (type png)
 <use Img/rtab_map_after_ekf.png>
-Package pdftex.def Info: Img/rtab_map_after_ekf.png  used on input line 1111.
+Package pdftex.def Info: Img/rtab_map_after_ekf.png  used on input line 1110.
 (pdftex.def)             Requested size: 169.0519pt x 101.95844pt.
- [30 <./Img/rtab_map_before_ekf.png (PNG copy)> <./Img/rtab_map_after_ekf.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:self_hits' on page 30 undefined on input line 1121.
+
+[30 <./Img/rtab_map_before_ekf.png (PNG copy)> <./Img/rtab_map_after_ekf.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:self_hits' on page 31 undefined on input line 1135.
+
 <Img/rtab_grid_self_hits.png, id=138, 857.2025pt x 853.1875pt>
 File: Img/rtab_grid_self_hits.png Graphic file (type png)
 <use Img/rtab_grid_self_hits.png>
-Package pdftex.def Info: Img/rtab_grid_self_hits.png  used on input line 1140.
+Package pdftex.def Info: Img/rtab_grid_self_hits.png  used on input line 1139.
 (pdftex.def)             Requested size: 155.24895pt x 154.51747pt.
 <Img/rtab_grid_final.png, id=139, 871.255pt x 873.2625pt>
 File: Img/rtab_grid_final.png Graphic file (type png)
 <use Img/rtab_grid_final.png>
-Package pdftex.def Info: Img/rtab_grid_final.png  used on input line 1142.
+Package pdftex.def Info: Img/rtab_grid_final.png  used on input line 1141.
 (pdftex.def)             Requested size: 155.24895pt x 155.5948pt.
- [31 <./Img/rtab_grid_self_hits.png (PNG copy)> <./Img/rtab_grid_final.png (PNG copy)>]
-Underfull \hbox (badness 1824) in paragraph at lines 1184--1185
+
+LaTeX Warning: Reference `sec:rtab_open_issues' on page 31 undefined on input line 1146.
+
+[31 <./Img/rtab_grid_self_hits.png (PNG copy)> <./Img/rtab_grid_final.png (PNG copy)>]
+
+LaTeX Warning: Reference `tab:loc_modes' on page 32 undefined on input line 1170.
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 1183--1184
 []\T1/cmr/m/n/9 Depth-camera point cloud
  []
 
-[32] [33]
-Underfull \hbox (badness 10000) in paragraph at lines 1229--1230
-\T1/cmtt/m/n/10 08-rtabmap-visual-slam-localization.md\T1/cmr/m/n/10 , and \T1/cmtt/m/n/10 scripts/04-depth-
+[32]
+
+LaTeX Warning: Reference `sec:camera_only_mapping' on page 33 undefined on input line 1210.
+
+
+LaTeX Warning: Reference `sec:rtab_open_issues' on page 33 undefined on input line 1210.
+
+[33]
+
+LaTeX Warning: Reference `sec:rtabmap' on page 34 undefined on input line 1218.
+
+
+LaTeX Warning: Reference `fig:camera_only_vo' on page 34 undefined on input line 1224.
+
+
+LaTeX Warning: File `Img/camera_only_visual_odometry.png' not found on input line 1228.
+
+
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex:1228: Package pdftex.def Error: File `Img/camera_only_visual_odometry.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1228 ...th]{Img/camera_only_visual_odometry.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+[34]
+
+LaTeX Warning: Reference `sec:ekf' on page 35 undefined on input line 1233.
+
+
+LaTeX Warning: Reference `sec:rtab_localization' on page 35 undefined on input line 1233.
+
+
+LaTeX Warning: Reference `fig:camera_only_lc' on page 35 undefined on input line 1237.
+
+
+LaTeX Warning: File `Img/camera_only_false_loop_closure.png' not found on input line 1243.
+
+
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex:1243: Package pdftex.def Error: File `Img/camera_only_false_loop_closure.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1243 ...{Img/camera_only_false_loop_closure.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+[35]
+
+LaTeX Warning: Reference `tab:strict_lc' on page 36 undefined on input line 1248.
+
+
+Overfull \hbox (2.11237pt too wide) in paragraph at lines 1253--1262
+ [][] 
  []
 
-[34] (./main.aux)
+
+LaTeX Warning: Reference `fig:camera_only_grid' on page 36 undefined on input line 1268.
+
+
+LaTeX Warning: Reference `sec:self_hits' on page 36 undefined on input line 1268.
+
+[36]
+
+LaTeX Warning: File `Img/camera_only_grid_final.png' not found on input line 1272.
+
+
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex:1272: Package pdftex.def Error: File `Img/camera_only_grid_final.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1272 ...xtwidth]{Img/camera_only_grid_final.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Reference `sec:camera_only_mapping' on page 37 undefined on input line 1284.
+
+[37]
+Underfull \hbox (badness 5681) in paragraph at lines 1295--1296
+[]\T1/cmr/m/n/10 The work of these stages is doc-u-mented for the repos-i-tory in
+ []
+
+[38] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 4768 strings out of 474222
- 69118 string characters out of 5748732
+ 4865 strings out of 474222
+ 73293 string characters out of 5748732
  1962975 words of memory out of 5000000
- 26985 multiletter control sequences out of 15000+600000
+ 27082 multiletter control sequences out of 15000+600000
  573808 words of font info for 71 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,11n,65p,1140b,1228s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 57i,11n,65p,1147b,1228s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1728.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on main.pdf (34 pages, 3670385 bytes).
+Output written on main.pdf (38 pages, 3680003 bytes).
 PDF statistics:
- 237 PDF objects out of 1000 (max. 8388607)
- 138 compressed objects within 2 object streams
+ 252 PDF objects out of 1000 (max. 8388607)
+ 149 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  71 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -116,7 +116,7 @@ For this first step, the pipeline contains only:
     \centering
     \includegraphics[width=0.25\textwidth]{Img/Keyboard Hardware pipeline.png}
     \caption{Hardware pipeline overview}
-    \label{fig:H_control_pipeline}
+    \label{fig:keyboard_H_pipeline}
 \end{figure}
 
 The existing \texttt{yahboomcar\_keyboard.py} node can be used without any changes.
@@ -125,9 +125,9 @@ The existing \texttt{yahboomcar\_keyboard.py} node can be used without any chang
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.25\textwidth]{Img/Keyboard software pipeline.png}
+    \includegraphics[width=0.25\textwidth]{Img/keyboard software pipeline.png}
     \caption{Software pipeline overview}
-    \label{fig:S_control_pipeline}
+    \label{fig:keyboard_S_pipeline}
 \end{figure}
 
 \section{understand the repo structure and debug the errors}
@@ -208,7 +208,6 @@ RViz uses this TF transformation to update the position of the complete robot mo
 
 \subsection{Set Gazebo Environment / Control the Robot movement}
 
-```latex
 \subsection{Base Movement Control in Gazebo Simulation}
 
 \subsubsection{Objective}
@@ -1208,25 +1207,92 @@ Both localization scripts accept the option \texttt{-{}-eval}, which starts \tex
 
 \subsubsection{Result}
 
-Camera-only localization and navigation run on the full-fusion map. The quantitative comparison has not yet been carried out (Section~\ref{sec:rtab_open_issues}).
+Camera-only localization and navigation run on the camera + lidar map and, after the camera-only map was built (Section~\ref{sec:camera_only_mapping}), on the camera-only map, which is now the default of \texttt{navigation\_\allowbreak{}rtabmap\_\allowbreak{}camera\_\allowbreak{}only.sh}. The quantitative comparison has not yet been carried out (Section~\ref{sec:rtab_open_issues}).
+
+
+\subsection{Camera-Only Mapping}
+\label{sec:camera_only_mapping}
+
+\subsubsection{Objective}
+
+The camera + lidar map of Section~\ref{sec:rtabmap} still depends on the lidar for its occupancy grid and for verifying loop closures. To evaluate camera-only navigation without any lidar involvement, a map built without the lidar is required. The objective of this stage was therefore to map the maze with the RGB-D camera as the only exteroceptive sensor.
+
+\subsubsection{Approach}
+
+The script \texttt{mapping\_rtabmap\_camera\_only.sh} runs RTAB-Map without scan input (\texttt{subscribe\_scan:=false}). The 2D occupancy grid is projected from the depth image (\texttt{Grid/Sensor 1}, limited to 4~m), and loop closures are detected and verified visually (\texttt{Reg/Strategy 0}). Two odometry sources are available.
+
+\paragraph{Visual odometry.} In the strictest configuration, corresponding to the real robot's \texttt{mapper\_rtab\_visual\_only.sh}, the robot's motion is estimated from consecutive camera images alone (\texttt{rgbd\_odometry}), without wheels or IMU. In the maze, visual odometry repeatedly lost track: the walls are uniformly coloured and offer almost no features, and most features come from the repeating checkerboard floor. Every time tracking was lost and recovered, the walls were drawn again at a different position (Figure~\ref{fig:camera_only_vo}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Img/camera_only_visual_odometry.png}
+    \caption{Camera-only mapping with visual odometry. Repeated loss of tracking along the low-texture walls causes walls to be duplicated at different positions and angles.}
+    \label{fig:camera_only_vo}
+\end{figure}
+
+\paragraph{EKF odometry.} The default mode therefore uses the EKF of Section~\ref{sec:ekf} (wheel velocity and IMU yaw rate) as odometry, while the camera remains the only sensor observing the environment. This is exactly the sensor set used by camera-only navigation (Section~\ref{sec:rtab_localization}), so the map and the navigation pipeline are consistent. Visual odometry remains selectable with \texttt{-{}-odom visual}.
+
+\subsubsection{False Loop Closures}
+
+With EKF odometry, the first part of the map was consistent, but after some time the map suddenly bent: walls that had been mapped correctly appeared duplicated and rotated (Figure~\ref{fig:camera_only_lc}). A sudden break, rather than gradual drift, indicates that a wrong loop closure was accepted.
+
+A loop closure asserts that the robot has returned to a previously mapped place; the graph optimisation then deforms the whole map to satisfy this constraint. In the camera + lidar pipeline, each visual candidate is additionally verified by lidar ICP. Without the lidar, the decision rests on the number of geometrically consistent feature matches (inliers) alone. With the initial threshold of 10 inliers, two different locations with similar checkerboard floor patterns could be matched.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Img/camera_only_false_loop_closure.png}
+    \caption{Camera-only map after an accepted false loop closure: the previously consistent map is bent, and walls appear duplicated at different angles.}
+    \label{fig:camera_only_lc}
+\end{figure}
+
+The hypothesis was tested by mapping with loop-closure detection disabled (option \texttt{-{}-no-loop-closure}, \texttt{Kp/MaxFeatures -1}), in which case the map remained intact. Loop closures were then made considerably stricter (Table~\ref{tab:strict_lc}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|l|c|c|p{0.42\textwidth}|}
+        \hline
+        \textbf{Parameter} & \textbf{Before} & \textbf{After} & \textbf{Effect} \\
+        \hline
+        \texttt{Vis/MinInliers} & 10 & 25 & At least 25 geometrically consistent feature matches \\
+        \texttt{RGBD/OptimizeMaxError} & 3.0 & 1.0 & A closure is rejected if accepting it would deform the graph too far from the odometry \\
+        \texttt{RGBD/ProximityBySpace} & true & false & No additional links based on spatial proximity alone \\
+        \hline
+    \end{tabular}
+    \caption{Loop-closure verification in camera-only mapping.}
+    \label{tab:strict_lc}
+\end{table}
+
+\subsubsection{Result}
+
+With EKF odometry and strict loop-closure verification, the camera-only map of the maze is complete and consistent: the outline is closed and every wall appears once as a straight line (Figure~\ref{fig:camera_only_grid}). The residual rotation observed in the top-left part of the camera + lidar map (Section~\ref{sec:self_hits}) does not occur.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{Img/camera_only_grid_final.png}
+    \caption{Saved camera-only 2D map of the maze (5~cm per cell), built without lidar using EKF odometry and strict loop closures.}
+    \label{fig:camera_only_grid}
+\end{figure}
+
+The trade-off is that a strict threshold also rejects some correct closures, so less drift is corrected. In this environment a slightly drifted map is acceptable, whereas a single false closure makes the map unusable.
 
 
 \subsection{Open Issues and Next Steps}
 \label{sec:rtab_open_issues}
 
 \begin{itemize}
-    \item \textbf{Rejected loop closures.} Most visual features in the maze come from the repeating checkerboard floor, while the walls are uniformly coloured and provide almost no features. Many visual matches therefore fail RTAB-Map's geometric verification (\texttt{Not enough inliers}) and are rejected. This is correct behaviour, since accepting them would distort the map, but it limits drift correction and is expected to affect visual-only mapping and camera-only localization most. Textured walls or visual landmarks in the world would improve this.
+    \item \textbf{Low-texture, repetitive environment.} Most visual features in the maze come from the repeating checkerboard floor, while the walls are uniformly coloured. This causes the failure of visual odometry and the false loop closures in camera-only mapping (Section~\ref{sec:camera_only_mapping}), and limits loop closure in general. Textured walls or visual landmarks in the world would improve all camera-based components.
 
-    \item \textbf{Residual map rotation.} The top-left part of the current map is rotated by approximately $5$--$8^\circ$. Possible remedies are revisiting that area from a different direction during mapping, or adding lidar ICP odometry seeded by the EKF.
+    \item \textbf{Residual rotation in the camera + lidar map.} The top-left part of this map is rotated by approximately $5$--$8^\circ$. Possible remedies are revisiting that area from a different direction during mapping, or adding lidar ICP odometry seeded by the EKF.
 
-    \item \textbf{Evaluation.} The three-way comparison with \texttt{-{}-eval}, and the re-localization test with \texttt{-{}-unknown-start}, are still to be carried out.
+    \item \textbf{Camera field of view.} In camera-only operation, obstacles beside and behind the robot are not detected, which occasionally causes collisions while turning during navigation.
 
-    \item \textbf{Visual-only mapping.} \texttt{run\_\allowbreak{}rtab\_\allowbreak{}visual\_\allowbreak{}only\_\allowbreak{}pipeline.sh} has not yet been tested.
+    \item \textbf{Evaluation.} The quantitative comparison of the three localization methods (AMCL with lidar, RTAB-Map with camera + lidar, RTAB-Map with camera only) with \texttt{-{}-eval} on identical goals, and the re-localization test with \texttt{-{}-unknown-start}, are still to be carried out.
 
-    \item \textbf{Database size.} The full-fusion database is approximately 1.3~GB, because a node is stored every 5~cm with the full RGB-D images. Increasing \texttt{RGBD/\allowbreak{}LinearUpdate} to 0.1~m would approximately halve the size.
+    \item \textbf{Database size.} A camera + lidar database is approximately 1.3~GB, because a node is stored every 5~cm with the full RGB-D images. Increasing \texttt{RGBD/\allowbreak{}LinearUpdate} to 0.1~m would approximately halve the size.
 \end{itemize}
 
-The work of this stage is documented for the repository in \texttt{scripts/\allowbreak{}08-rtabmap-\allowbreak{}visual-\allowbreak{}slam-\allowbreak{}localization.md}, and \texttt{scripts/\allowbreak{}04-depth-\allowbreak{}camera-\allowbreak{}integration.md} was updated with the camera correction.
+The work of these stages is documented for the repository in \texttt{docs/\allowbreak{}08-rtabmap-\allowbreak{}visual-\allowbreak{}slam-\allowbreak{}localization.md}; \texttt{docs/\allowbreak{}04-depth-\allowbreak{}camera-\allowbreak{}integration.md} describes the camera correction, and the pipeline overview is in the workspace \texttt{README.md}.
 
 
 \fussy
