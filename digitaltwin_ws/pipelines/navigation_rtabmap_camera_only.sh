@@ -21,7 +21,7 @@
 # Usage:
 #   ./run_camera_only_localization_pipeline.sh
 #   Options (combine freely):
-#     --db <path/to/map.db>  use another RTAB-Map database (default: full-fusion map)
+#     --db <path/to/map.db>  use another RTAB-Map database (default: camera-only map, rtab_camera_only/)
 #     --unknown-start        don't assume the spawn pose; re-localize from the camera
 #     --eval                 also log localization error vs Gazebo ground truth (CSV)
 #     --viz                  open the camera view + RTAB-Map's viewer (rtabmap_viz),
@@ -86,7 +86,7 @@ MODE="camera_only"
 #### Script specific Config ####
 ################################
 
-DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtab_full_fusion/maze_rtab_full_fusion.db}"
+DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtab_camera_only/maze_rtab_camera_only.db}"
 NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/param/yahboom_M3Pro.yaml"
 # Nav2 params are written to a temporary copy, so the shared yahboom_M3Pro.yaml
 # (used by the AMCL pipeline) is never modified.
@@ -115,7 +115,7 @@ fi
 
 if [ ! -f "$DB_PATH" ]; then
     echo -e "${RED}ERROR: no RTAB-Map database at $DB_PATH${NC}"
-    echo -e "${YELLOW}Build one first: ./run_rtab_full_fusion_pipeline.sh${NC}"
+    echo -e "${YELLOW}Build one first: ./pipelines/mapping_rtabmap_camera_only.sh --explore${NC}"
     exit 1
 fi
 
