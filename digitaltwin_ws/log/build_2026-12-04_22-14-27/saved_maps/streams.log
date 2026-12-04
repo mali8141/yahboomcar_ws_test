@@ -1,0 +1,37 @@
+[0.007s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps -- -j20 -l20
+[0.024s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.199s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.204s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[0.274s] -- Added test 'lint_cmake' to check CMake code style
+[0.274s] -- Added test 'xmllint' to check XML markup files
+[0.275s] -- Configuring done (0.3s)
+[0.277s] -- Generating done (0.0s)
+[0.278s] -- Build files have been written to: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps
+[0.297s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps -- -j20 -l20
+[0.298s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps
+[0.305s] -- Install configuration: ""
+[0.305s] -- Execute custom install script
+[0.306s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.pgm
+[0.306s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.yaml
+[0.306s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.db
+[0.312s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.pgm
+[0.319s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.yaml
+[0.328s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.db
+[0.339s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.pgm
+[0.346s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.yaml
+[0.354s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/package_run_dependencies/saved_maps
+[0.354s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/parent_prefix_path/saved_maps
+[0.354s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/ament_prefix_path.sh
+[0.354s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/ament_prefix_path.dsv
+[0.354s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/path.sh
+[0.355s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/path.dsv
+[0.355s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.bash
+[0.355s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.sh
+[0.355s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.zsh
+[0.355s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.dsv
+[0.355s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.dsv
+[0.366s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/packages/saved_maps
+[0.366s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/cmake/saved_mapsConfig.cmake
+[0.366s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/cmake/saved_mapsConfig-version.cmake
+[0.366s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.xml
+[0.368s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps
