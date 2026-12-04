@@ -48,7 +48,7 @@ NC='\033[0m' # No Color
 #### Script specific Config ####
 ################################
 
-MAP_PATH="$(ros2 pkg prefix saved_maps)/share/saved_maps/maps/map_maze.yaml"
+MAP_PATH="$(ros2 pkg prefix saved_maps)/share/saved_maps/slamtoolbox_lidar/map_maze.yaml"
 NAV2_LOG="/tmp/nav2_$(date +%s).log"
 
 #############################

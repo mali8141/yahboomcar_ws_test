@@ -1,4 +1,4 @@
-image: maze_rtab_full_fusion.pgm
+image: maze.pgm
 mode: trinary
 resolution: 0.050
 origin: [-10.852, -11.059, 0]

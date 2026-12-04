@@ -21,7 +21,7 @@
 # Usage:
 #   ./run_camera_only_localization_pipeline.sh
 #   Options (combine freely):
-#     --db <path/to/map.db>  use another RTAB-Map database (default: camera-only map, rtab_camera_only/)
+#     --db <path/to/map.db>  use another RTAB-Map database (default: saved_maps/rtabmap_camera_only/maze.db)
 #     --unknown-start        don't assume the spawn pose; re-localize from the camera
 #     --eval                 also log localization error vs Gazebo ground truth (CSV)
 #     --viz                  open the camera view + RTAB-Map's viewer (rtabmap_viz),
@@ -86,7 +86,7 @@ MODE="camera_only"
 #### Script specific Config ####
 ################################
 
-DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtab_camera_only/maze_rtab_camera_only.db}"
+DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_only/maze.db}"
 NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/param/yahboom_M3Pro.yaml"
 # Nav2 params are written to a temporary copy, so the shared yahboom_M3Pro.yaml
 # (used by the AMCL pipeline) is never modified.

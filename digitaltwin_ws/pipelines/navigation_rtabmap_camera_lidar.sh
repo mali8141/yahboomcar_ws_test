@@ -81,7 +81,7 @@ done
 #### Script specific Config ####
 ################################
 
-DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtab_full_fusion/maze_rtab_full_fusion.db}"
+DB_PATH="${DB_ARG:-$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_lidar/maze.db}"
 NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/param/yahboom_M3Pro.yaml"
 # RTAB-Map publishes its grid on /rtabmap/map, not /map. A temporary copy of the
 # Nav2 params points the global costmap's static layer there, so the shared

@@ -22,8 +22,8 @@
 #     and two odometry nodes would both try to publish odom->base_footprint.
 #
 # Output (written when you press Ctrl+C):
-#   src/slam/saved_maps/rtab_full_fusion/maze_rtab_full_fusion.db
-#   src/slam/saved_maps/rtab_full_fusion/maze_rtab_full_fusion.pgm/.yaml
+#   src/slam/saved_maps/rtabmap_camera_lidar/maze.db
+#   src/slam/saved_maps/rtabmap_camera_lidar/maze.pgm/.yaml
 #
 # Drive the robot in a second terminal:
 #   ros2 run teleop_twist_keyboard teleop_twist_keyboard
@@ -66,9 +66,9 @@ NC='\033[0m'
 #### Script specific Config ####
 ################################
 
-MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtab_full_fusion"
-DB_PATH="$MAP_DIR/maze_rtab_full_fusion.db"
-GRID_PREFIX="$MAP_DIR/maze_rtab_full_fusion"
+MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_lidar"
+DB_PATH="$MAP_DIR/maze.db"
+GRID_PREFIX="$MAP_DIR/maze"
 RTAB_LOG="/tmp/rtab_full_fusion_$(date +%s).log"
 EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
 

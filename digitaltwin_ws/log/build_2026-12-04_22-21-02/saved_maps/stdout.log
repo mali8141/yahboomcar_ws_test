@@ -1,0 +1,25 @@
+-- Install configuration: ""
+-- Execute custom install script
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.pgm
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.yaml
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.db
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.pgm
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.yaml
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.db
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.pgm
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.yaml
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/package_run_dependencies/saved_maps
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/parent_prefix_path/saved_maps
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/path.sh
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/environment/path.dsv
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.bash
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.sh
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.zsh
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/local_setup.dsv
+-- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.dsv
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/ament_index/resource_index/packages/saved_maps
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/cmake/saved_mapsConfig.cmake
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/cmake/saved_mapsConfig-version.cmake
+-- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.xml

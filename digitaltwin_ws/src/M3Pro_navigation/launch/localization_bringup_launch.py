@@ -12,7 +12,7 @@ def generate_launch_description():
     map_dir = LaunchConfiguration(
         "map",
         default=os.path.join(
-            get_package_share_directory("saved_maps"), "maps", "map_maze.yaml"
+            get_package_share_directory("saved_maps"), "slamtoolbox_lidar", "map_maze.yaml"
         ),
     )
 

@@ -43,8 +43,8 @@
 #   never targets anything farther than 12 m from the start point.
 #
 # Output (separate folder per odometry mode, so maps never overwrite each other):
-#   ekf:    src/slam/saved_maps/rtab_camera_only/maze_rtab_camera_only.db
-#   visual: src/slam/saved_maps/rtab_visual_only/maze_rtab_visual_only.db
+#   ekf:    src/slam/saved_maps/rtabmap_camera_only/maze.db
+#   visual: src/slam/saved_maps/rtabmap_camera_only_visual_odom/maze.db
 #   The .db is written by RTAB-Map while mapping; an existing .db is renamed to
 #   .db.bak_<date_time> at start.
 #   The 2D grid (.pgm/.yaml) is NOT saved automatically - save it yourself,
@@ -115,11 +115,11 @@ fi
 ################################
 
 if [ "$ODOM_MODE" = "ekf" ]; then
-    MAP_NAME="maze_rtab_camera_only"
-    MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtab_camera_only"
+    MAP_NAME="maze"
+    MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_only"
 else
-    MAP_NAME="maze_rtab_visual_only"
-    MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtab_visual_only"
+    MAP_NAME="maze"
+    MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_only_visual_odom"
 fi
 DB_PATH="$MAP_DIR/$MAP_NAME.db"
 GRID_PREFIX="$MAP_DIR/$MAP_NAME"
