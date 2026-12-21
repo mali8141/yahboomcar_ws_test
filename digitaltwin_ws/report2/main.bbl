@@ -1,0 +1,131 @@
+\begin{thebibliography}{10}
+
+\bibitem{tao2019digital}
+F.~Tao, H.~Zhang, A.~Liu, and A.~Y.~C. Nee, ``Digital twin in industry: State-of-the-art,'' {\em IEEE Transactions on Industrial Informatics}, vol.~15, no.~4, pp.~2405--2415, 2019.
+
+\bibitem{yahboom_m3pro}
+Yahboom, ``{ROSMASTER M3 Pro}.'' \url{https://category.yahboom.net/products/rosmaster-m3-pro}.
+\newblock Accessed: 2026-12-14.
+
+\bibitem{kuhnhenne2026}
+R.~K.~R. Kuhnhenne, ``Acoustic-aware path planning for autonomous mobile robots using a {ROS} 2-integrated multimodal sensor kit,'' bachelor thesis, University of Siegen, 2026.
+
+\bibitem{koenig2004gazebo}
+N.~Koenig and A.~Howard, ``Design and use paradigms for {Gazebo}, an open-source multi-robot simulator,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~2149--2154, 2004.
+
+\bibitem{yagfarov2018map}
+R.~Yagfarov, M.~Ivanou, and I.~Afanasyev, ``Map comparison of lidar-based {2D} {SLAM} algorithms using precise ground truth,'' in {\em 15th International Conference on Control, Automation, Robotics and Vision (ICARCV)}, pp.~1979--1983, 2018.
+
+\bibitem{zi2021metric}
+B.~Zi, J.~Santos, and H.~Zheng, ``A new metric for assessing the performance of {2D} lidar {SLAMs},'' in {\em 6th Collaborative European Research Conference}, pp.~64--77, CEUR Workshop Proceedings, 2021.
+
+\bibitem{altawil2025}
+B.~Al-Tawil, A.~Candemir, M.~Jung, and A.~Al-Hamadi, ``Mobile robot navigation with enhanced {2D} mapping and multi-sensor fusion,'' {\em Sensors}, vol.~25, no.~8, p.~2408, 2025.
+
+\bibitem{labbe2019rtabmap}
+M.~Labb{\'e} and F.~Michaud, ``{RTAB-Map} as an open-source lidar and visual simultaneous localization and mapping library for large-scale and long-term online operation,'' {\em Journal of Field Robotics}, vol.~36, no.~2, pp.~416--446, 2019.
+
+\bibitem{macenski2022ros2}
+S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, and W.~Woodall, ``Robot operating system 2: Design, architecture, and uses in the wild,'' {\em Science Robotics}, vol.~7, no.~66, p.~eabm6074, 2022.
+
+\bibitem{foote2013tf}
+T.~Foote, ``tf: The transform library,'' in {\em IEEE Conference on Technologies for Practical Robot Applications (TePRA)}, pp.~1--6, 2013.
+
+\bibitem{rep103}
+T.~Foote and M.~Purvis, ``{REP} 103: Standard units of measure and coordinate conventions.'' \url{https://www.ros.org/reps/rep-0103.html}, 2010.
+
+\bibitem{rep105}
+W.~Meeussen, ``{REP} 105: Coordinate frames for mobile platforms.'' \url{https://www.ros.org/reps/rep-0105.html}, 2010.
+
+\bibitem{gazebo_migration}
+``Migrating {ROS} 2 packages that use {Gazebo Classic}.'' \url{https://gazebosim.org/docs/latest/migrating_gazebo_classic_ros2_packages/}.
+\newblock Accessed: 2026-12-14.
+
+\bibitem{taheri2015mecanum}
+H.~Taheri, B.~Qiao, and N.~Ghaeminezhad, ``Kinematic model of a four mecanum wheeled mobile robot,'' {\em International Journal of Computer Applications}, vol.~113, no.~3, pp.~6--9, 2015.
+
+\bibitem{ballardini2014ira}
+A.~L. Ballardini, S.~Fontana, A.~Furlan, and D.~G. Sorrenti, ``ira\_laser\_tools: a {ROS} laserscan manipulation toolbox,'' {\em arXiv preprint arXiv:1411.1086}, 2014.
+
+\bibitem{hartley2003multiple}
+R.~Hartley and A.~Zisserman, {\em Multiple View Geometry in Computer Vision}.
+\newblock Cambridge University Press, 2~ed., 2003.
+
+\bibitem{madgwick2011}
+S.~O.~H. Madgwick, A.~J.~L. Harrison, and R.~Vaidyanathan, ``Estimation of {IMU} and {MARG} orientation using a gradient descent algorithm,'' in {\em IEEE International Conference on Rehabilitation Robotics}, pp.~1--7, 2011.
+
+\bibitem{kalman1960}
+R.~E. Kalman, ``A new approach to linear filtering and prediction problems,'' {\em Journal of Basic Engineering}, vol.~82, no.~1, pp.~35--45, 1960.
+
+\bibitem{thrun2005probabilistic}
+S.~Thrun, W.~Burgard, and D.~Fox, {\em Probabilistic Robotics}.
+\newblock MIT Press, 2005.
+
+\bibitem{moore2016ekf}
+T.~Moore and D.~Stouch, ``A generalized extended {Kalman} filter implementation for the robot operating system,'' in {\em Intelligent Autonomous Systems 13}, vol.~302 of {\em Advances in Intelligent Systems and Computing}, pp.~335--348, Springer, 2016.
+
+\bibitem{elfes1989}
+A.~Elfes, ``Using occupancy grids for mobile robot perception and navigation,'' {\em Computer}, vol.~22, no.~6, pp.~46--57, 1989.
+
+\bibitem{grisetti2010tutorial}
+G.~Grisetti, R.~K{\"u}mmerle, C.~Stachniss, and W.~Burgard, ``A tutorial on graph-based {SLAM},'' {\em IEEE Intelligent Transportation Systems Magazine}, vol.~2, no.~4, pp.~31--43, 2010.
+
+\bibitem{kummerle2011g2o}
+R.~K{\"u}mmerle, G.~Grisetti, H.~Strasdat, K.~Konolige, and W.~Burgard, ``g2o: A general framework for graph optimization,'' in {\em IEEE International Conference on Robotics and Automation (ICRA)}, pp.~3607--3613, 2011.
+
+\bibitem{besl1992icp}
+P.~J. Besl and N.~D. McKay, ``A method for registration of 3-{D} shapes,'' {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol.~14, no.~2, pp.~239--256, 1992.
+
+\bibitem{chen1992}
+Y.~Chen and G.~Medioni, ``Object modelling by registration of multiple range images,'' {\em Image and Vision Computing}, vol.~10, no.~3, pp.~145--155, 1992.
+
+\bibitem{olson2009csm}
+E.~B. Olson, ``Real-time correlative scan matching,'' in {\em IEEE International Conference on Robotics and Automation (ICRA)}, pp.~4387--4393, 2009.
+
+\bibitem{macenski2021slamtoolbox}
+S.~Macenski and I.~Jambrecic, ``{SLAM Toolbox}: {SLAM} for the dynamic world,'' {\em Journal of Open Source Software}, vol.~6, no.~61, p.~2783, 2021.
+
+\bibitem{konolige2010spa}
+K.~Konolige, G.~Grisetti, R.~K{\"u}mmerle, W.~Burgard, B.~Limketkai, and R.~Vincent, ``Efficient sparse pose adjustment for {2D} mapping,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~22--29, 2010.
+
+\bibitem{grisetti2007gmapping}
+G.~Grisetti, C.~Stachniss, and W.~Burgard, ``Improved techniques for grid mapping with {Rao-Blackwellized} particle filters,'' {\em IEEE Transactions on Robotics}, vol.~23, no.~1, pp.~34--46, 2007.
+
+\bibitem{rublee2011orb}
+E.~Rublee, V.~Rabaud, K.~Konolige, and G.~Bradski, ``{ORB}: An efficient alternative to {SIFT} or {SURF},'' in {\em International Conference on Computer Vision (ICCV)}, pp.~2564--2571, 2011.
+
+\bibitem{fischler1981ransac}
+M.~A. Fischler and R.~C. Bolles, ``Random sample consensus: A paradigm for model fitting with applications to image analysis and automated cartography,'' {\em Communications of the ACM}, vol.~24, no.~6, pp.~381--395, 1981.
+
+\bibitem{labbe2013loop}
+M.~Labb{\'e} and F.~Michaud, ``Appearance-based loop closure detection for online large-scale and long-term operation,'' {\em IEEE Transactions on Robotics}, vol.~29, no.~3, pp.~734--745, 2013.
+
+\bibitem{dellaert1999mcl}
+F.~Dellaert, D.~Fox, W.~Burgard, and S.~Thrun, ``{Monte Carlo} localization for mobile robots,'' in {\em IEEE International Conference on Robotics and Automation (ICRA)}, pp.~1322--1328, 1999.
+
+\bibitem{fox2003kld}
+D.~Fox, ``Adapting the sample size in particle filters through {KLD}-sampling,'' {\em The International Journal of Robotics Research}, vol.~22, no.~12, pp.~985--1003, 2003.
+
+\bibitem{macenski2020marathon}
+S.~Macenski, F.~Mart{\'i}n, R.~White, and J.~G. Clavero, ``The marathon 2: A navigation system,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~2718--2725, 2020.
+
+\bibitem{colledanchise2018bt}
+M.~Colledanchise and P.~{\"O}gren, {\em Behavior Trees in Robotics and {AI}: An Introduction}.
+\newblock CRC Press, 2018.
+
+\bibitem{lu2014layered}
+D.~V. Lu, D.~Hershberger, and W.~D. Smart, ``Layered costmaps for context-sensitive navigation,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~709--715, 2014.
+
+\bibitem{dijkstra1959}
+E.~W. Dijkstra, ``A note on two problems in connexion with graphs,'' {\em Numerische Mathematik}, vol.~1, pp.~269--271, 1959.
+
+\bibitem{hart1968astar}
+P.~E. Hart, N.~J. Nilsson, and B.~Raphael, ``A formal basis for the heuristic determination of minimum cost paths,'' {\em IEEE Transactions on Systems Science and Cybernetics}, vol.~4, no.~2, pp.~100--107, 1968.
+
+\bibitem{fox1997dwa}
+D.~Fox, W.~Burgard, and S.~Thrun, ``The dynamic window approach to collision avoidance,'' {\em IEEE Robotics \& Automation Magazine}, vol.~4, no.~1, pp.~23--33, 1997.
+
+\bibitem{wang2025occupancy}
+Y.~Wang, L.~Zhao, and S.~Huang, ``Occupancy-{SLAM}: An efficient and robust algorithm for simultaneously optimizing robot poses and occupancy map,'' {\em IEEE Transactions on Robotics}, vol.~41, pp.~4057--4077, 2025.
+
+\end{thebibliography}

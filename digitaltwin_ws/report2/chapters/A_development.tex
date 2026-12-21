@@ -1,0 +1,74 @@
+\chapter{Development Notes}
+\label{app:development}
+
+This appendix documents the analysis of the manufacturer's software and the supporting tools developed during this thesis.
+
+\section{Manufacturer Software}
+\label{app:repo}
+The manufacturer's software consists of two ROS~2 workspaces (\cref{fig:repo_structure}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\linewidth]{repo_structure}
+\caption{Structure of the manufacturer's software repository.}
+\label{fig:repo_structure}
+\end{figure}
+
+\paragraph{\ros{yahboomcar\_ws}} contains keyboard and joystick teleoperation (\ros{yahboomcar\_ctrl}); the robot description (\ros{yahboom\_M3Pro\_description}); the MoveIt~2 configuration of the arm (\ros{M3Pro\_config}); vision and manipulation demos (\ros{M3Pro\_demo}); LiDAR and depth-camera examples (\ros{yahboom\_M3Pro\_laser}, \ros{yahboom\_M3Pro\_DepthCam}); the Orbbec camera driver (\ros{OrbbecSDK\_ROS2}); and the arm's messages, kinematics and serial driver (\ros{arm\_interface}, \ros{arm\_msgs}, \ros{arm\_kin}, \ros{arm\_driver}).
+
+\paragraph{\ros{M3Pro\_ws}} contains a second robot description (\ros{M3Pro}); laser merging and filtering, IMU filtering and GMapping (\ros{M3Pro\_core}); Nav2 and Cartographer configuration (\ros{M3Pro\_navigation}); SLAM and map saving (\ros{slam\_mapping}, \ros{yahboom\_mapping}); the EKF fusing \ros{/odom\_raw} and \ros{/imu/data} (\ros{ekf\_bringup}); calibration utilities; multi-robot configuration; a LiDAR patrol behaviour; and AI and voice examples (\ros{largemodel}).
+
+\paragraph{Hardware dependence.} The supplied Docker scripts pull an image from a private network address of the manufacturer, which is not reachable from outside. The drivers open fixed serial ports (for example \ros{/dev/ttyUSB0}) through a proprietary library and fail with a \ros{SerialException} when no robot is connected. The only launch files that work without hardware are the URDF viewers, which start \ros{robot\_state\_publisher} and \ros{joint\_state\_publisher}.
+
+\section{Model Display in RViz2}
+\label{app:rviz}
+When the robot description was first loaded in RViz2, the model failed to display because of an incorrect package name in two mesh references of the URDF (\cref{fig:urdf_errors}). After correcting the package name and rebuilding the workspace with \texttt{colcon build}, the model was displayed without errors.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\linewidth]{urdf_errors}
+\caption{RViz2 errors caused by incorrect package names in the URDF.}
+\label{fig:urdf_errors}
+\end{figure}
+
+\section{Velocity Commands without a Driver}
+With only the URDF viewer running, a velocity command published on \ros{/cmd\_vel} waited indefinitely for a subscriber, because no chassis driver was running (\cref{fig:node_topic_list}). On the physical robot, the driver forwards the command to the control board and publishes odometry from the encoders.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\linewidth]{node_topic_list}
+\caption{Active nodes and topics with only the URDF viewer running: no node subscribes to \ros{/cmd\_vel}.}
+\label{fig:node_topic_list}
+\end{figure}
+
+To test command handling before Gazebo was set up, a temporary node \ros{fake\_odom\_driver.py} was written (\cref{fig:real_vs_fake}). It subscribes to \ros{/cmd\_vel}, integrates $v_x$, $v_y$ and $\omega_z$ over time (dead reckoning), and publishes \ros{/odom} and the \ros{odom}$\rightarrow$\ros{base\_link} transform, so that the model moves in RViz2. This node was replaced by the Gazebo simulation described in Chapter~\ref{ch:twin}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{real_vs_fake}
+\caption{Command pipeline with real hardware and with the temporary fake driver.}
+\label{fig:real_vs_fake}
+\end{figure}
+
+\section{Repository Documentation}
+Each implemented feature is documented in its own Markdown file in \ros{docs/}; the workspace \ros{README.md} contains the setup instructions, the build-and-run sequence and the workspace structure. Each document explains what was changed, why, how the pipeline works and how to launch and test it, so that the code can be understood independently of this thesis. \Cref{tab:docs} lists the documents.
+
+\begin{table}[ht]
+\centering
+\caption{Feature documentation in \ros{digitaltwin\_ws/docs/}.}
+\label{tab:docs}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Document & Content \\
+\midrule
+\ros{01-gazebo-environment-setup.md} & World file, spawn pipeline, launch architecture, frame aliasing \\
+\ros{02-robot-base-movement.md} & \ros{ros2\_control} attempt, kinematic drive, wheel friction and tipping \\
+\ros{03-lidar-integration.md} & Simulated LiDARs, scan merging, SLAM topic wiring \\
+\ros{04-depth-camera-integration.md} & RGB-D sensor, topic layout, image-orientation fix \\
+\ros{05-slam-mapping.md} & slam\_toolbox configuration, map saving, pipeline script \\
+\ros{06-nav2-navigation.md} & Nav2 with AMCL, costmaps, pipeline script \\
+\ros{07-sim-audio-field.md} & Simulated microphone-array audio field \\
+\ros{08-rtabmap-visual-slam-localization.md} & RTAB-Map mapping and localization, EKF, camera-only navigation, evaluation \\
+\bottomrule
+\end{tabularx}
+\end{table}

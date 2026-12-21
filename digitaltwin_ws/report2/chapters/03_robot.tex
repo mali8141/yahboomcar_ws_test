@@ -1,0 +1,70 @@
+\chapter{The ROSMASTER M3 Pro Robot}
+\label{ch:robot}
+
+This chapter describes the physical robot that the digital twin reproduces. It defines the sensors, motion and software interface that the twin must match.
+
+\section{Platform Overview}
+The Yahboom ROSMASTER M3~Pro is a four-wheel mobile manipulator for education and research \cite{yahboom_m3pro}. Its base is driven by four independently controlled mecanum wheels with encoder-equipped DC motors, which make it holonomic (Section~\ref{sec:mecanum}). An NVIDIA Jetson Orin Nano serves as the main computer. A microcontroller expansion board, connected to the Jetson over a serial link and running micro-ROS firmware, drives the motors and reads the encoders, IMU and LiDARs \cite{kuhnhenne2026}. A robotic arm is mounted on top of the base, and a 12.6\,V, 9600\,mAh battery supplies power \cite{kuhnhenne2026}.
+
+\todo{The number of arm joints differs between sources (5-DOF in your notes, 6-DOF in \cite{kuhnhenne2026}). Check the manufacturer's documentation and use one value throughout.}
+
+The manufacturer ships the robot with Ubuntu~22.04 and ROS~2 Humble, split into two workspaces: \ros{yahboomcar\_ws} for drivers, robot description, teleoperation and arm control, and \ros{M3Pro\_ws} for SLAM, navigation and sensor fusion. Appendix~\ref{app:repo} lists their packages.
+
+\section{Sensors}
+\label{sec:robot_sensors}
+\Cref{tab:robot_sensors} lists the robot's sensors used for mapping and navigation.
+
+\begin{table}[ht]
+\centering
+\caption{Sensors of the ROSMASTER M3~Pro relevant to navigation.}
+\label{tab:robot_sensors}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Sensor & Model & Key properties \\
+\midrule
+2D LiDAR (2$\times$) & YDLIDAR T-Mini Plus & Range 0.05--12\,m, up to 4000 samples/s; mounted at diagonally opposite corners (front-right, rear-left) \cite{tminiplus,kuhnhenne2026} \\
+RGB-D camera & Orbbec DaBai DCW2 & Structured-light depth, 0.3--5\,m; depth up to 640$\times$400, RGB up to 1920$\times$1080 \cite{orbbec_dabai} \\
+IMU & MPU9250 (9-axis) & On the expansion board; raw data published via micro-ROS \cite{kuhnhenne2026} \\
+Wheel encoders & 4$\times$ & Raw wheel odometry from the expansion board \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each LiDAR scans 360$^\circ$, but part of its view is blocked by the chassis. Because the two sensors sit at opposite corners, each covers the other's blind region, and merging both scans gives a complete 360$^\circ$ view around the robot \cite{kuhnhenne2026}.
+
+\section{Software Interface of the Real Robot}
+\label{sec:robot_interface}
+On the physical robot, velocity commands on \ros{/cmd\_vel} are sent by the driver node over the serial link to the control board, which drives the wheel motors (\cref{fig:hw_pipeline}). Encoder and IMU data flow back as ROS topics. The IMU data is filtered with a Madgwick filter, and an EKF fuses it with wheel odometry into the final \ros{/odom} estimate and the \ros{odom}$\rightarrow$\ros{base\_footprint} transform.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{hw_pipeline}
+\caption{Control and odometry pipeline of the physical robot.}
+\label{fig:hw_pipeline}
+\end{figure}
+
+\Cref{tab:robot_topics} lists the topics that the rest of the software stack relies on. This table is the main requirement for the digital twin: every topic must exist in simulation with the same name, message type and frame.
+
+\begin{table}[ht]
+\centering
+\caption{Topics of the physical robot used by the mapping and navigation stack \cite{kuhnhenne2026}.}
+\label{tab:robot_topics}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Topic & Message type & Content \\
+\midrule
+\ros{/cmd\_vel} & \ros{geometry\_msgs/Twist} & Velocity command $(v_x, v_y, \omega_z)$ \\
+\ros{/scan0}, \ros{/scan1} & \ros{sensor\_msgs/LaserScan} & Raw scans of the two LiDARs \\
+\ros{/scan} & \ros{sensor\_msgs/LaserScan} & Merged and filtered 360$^\circ$ scan \\
+\ros{/imu/data\_raw} & \ros{sensor\_msgs/Imu} & Raw IMU data \\
+\ros{/odom\_raw} & \ros{nav\_msgs/Odometry} & Raw wheel odometry \\
+\ros{/odom} & \ros{nav\_msgs/Odometry} & EKF-fused odometry \\
+\ros{/camera/color/image\_raw} & \ros{sensor\_msgs/Image} & RGB image \\
+\ros{/camera/depth/image\_raw} & \ros{sensor\_msgs/Image} & Depth image \\
+\ros{/camera/color/camera\_info} & \ros{sensor\_msgs/CameraInfo} & Camera intrinsics \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hardware Variants}
+The robot used by Kuhnhenne \cite{kuhnhenne2026} was modified for acoustic inspection: the arm was removed, a 16-channel microphone array and an environmental sensor board were added, and the camera was moved to the former arm mount. The digital twin in this thesis models the robot as delivered by the manufacturer, with the arm and the camera in their original positions, because this is the configuration described by the manufacturer's URDF.

@@ -1,0 +1,75 @@
+\chapter{Localization and Navigation}
+\label{ch:navigation}
+
+Three localization and navigation configurations were implemented on the twin. All use Nav2 for planning and control (Section~\ref{sec:nav2}); they differ in how the robot is localized and which sensors feed the costmaps (\cref{tab:nav_configs}).
+
+\begin{table}[ht]
+\centering
+\caption{Localization and navigation configurations.}
+\label{tab:nav_configs}
+\begin{tabularx}{\linewidth}{@{}l X X X@{}}
+\toprule
+ & AMCL (LiDAR) & RTAB-Map camera + LiDAR & RTAB-Map camera only \\
+\midrule
+Localization & AMCL on the merged scan & Camera recognizes the place, LiDAR ICP refines it (\ros{Reg/Strategy 2}) & Camera only (\ros{Reg/Strategy 0}), no scan input \\
+Map & slam\_toolbox grid & Camera + LiDAR database & Camera-only database \\
+Obstacle source & LiDAR scan \ros{/scan} & LiDAR scan \ros{/scan} & Depth point cloud \ros{/camera/obstacle\_cloud} \\
+Odometry & Gazebo odometry & \multicolumn{2}{l}{EKF: wheel velocity + IMU yaw rate} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{AMCL Localization with LiDAR}
+\label{sec:nav_amcl}
+The baseline configuration localizes the robot with AMCL (Section~\ref{sec:amcl}) on the slam\_toolbox map, using the merged LiDAR scan. The map server loads the saved grid; the map can be overridden with \ros{MAP\_PATH}, so that AMCL can also run on an RTAB-Map grid. The initial pose has to be set in RViz2 (\emph{2D Pose Estimate}), because AMCL starts with particles spread over the whole map. AMCL only publishes \ros{map}$\rightarrow$\ros{odom} once it receives scans; if Nav2 starts before the LiDAR merger, it repeatedly reports an invalid \ros{map} frame. The pipeline script avoids this with a fixed start order.
+
+All three configurations share the planning and control parameters of \ros{yahboom\_M3Pro.yaml}; the RTAB-Map scripts only change the map and obstacle sources in a temporary copy. \Cref{tab:nav2_params} lists the values used.
+
+\begin{table}[ht]
+\centering
+\caption{Nav2 parameters used in all configurations (\ros{M3Pro\_navigation/param/yahboom\_M3Pro.yaml}).}
+\label{tab:nav2_params}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Component & Parameter & Value \\
+\midrule
+AMCL & Motion model & \ros{DifferentialMotionModel} \\
+ & Particles & 500--2000 \\
+ & Laser model & likelihood field, scan \ros{/scan} \\
+Global planner & Plugin & NavFn \\
+Controller & Plugin, rate & DWB, 5\,Hz \\
+ & $v_x$, $v_y$, $\omega_z$ (max.) & 0.45\,m/s, 0\,m/s, 1.0\,rad/s \\
+ & \ros{BaseObstacle.scale} & 0.02 \\
+Costmaps & Robot radius (local / global) & 0.15\,m / 0.20\,m \\
+ & Inflation radius, cost scaling & 0.22\,m, 3.0 \\
+ & Layers & static (global), obstacle layer on \ros{/scan}, inflation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two points in this configuration concern the holonomic base. First, the controller has lateral velocity disabled ($v_y = 0$), and AMCL uses the differential motion model. An earlier version of the file used AMCL's \ros{OmniMotionModel}, which predicts lateral motion correctly, and allowed $v_y$ up to 0.3\,m/s; it was replaced during the restructuring of the navigation files for the Harmonic twin. With the current \ros{DiffDrive} base (Section~\ref{sec:twin_motion_harmonic}), the differential settings are consistent with how the simulated robot actually moves. Second, the local and global costmaps use different robot radii, and the robot is not described by its rectangular footprint.
+
+Two further changes were considered to prevent the robot from touching walls in narrow corridors: raising \ros{BaseObstacle.scale} from 0.02 to 20.0 and the inflation radius to 0.25\,m. They are not part of the final configuration.
+
+\todo{If holonomic motion is restored (Section~\ref{sec:twin_motion}), set \ros{OmniMotionModel}, \ros{min\_vel\_y}/\ros{max\_vel\_y} and DWB's lateral sampling again, and update \cref{tab:nav2_params}. Consider a rectangular \ros{footprint} instead of two different radii.}
+
+\paragraph{Map loading.} The slam\_toolbox map was saved with \ros{free\_thresh: 0.25}. The map server classifies a pixel as free if its occupancy value is below this threshold, and the grey value 205 that \ros{map\_saver} writes for unknown cells corresponds to 0.196. With this threshold, all unknown cells of the slam\_toolbox map (50\,700 pixels) are therefore loaded as free space, and the global planner may plan through areas that were never observed. The two RTAB-Map grids were saved with \ros{free\_thresh: 0.196} and are not affected. Setting \ros{free\_thresh} to 0.196 in \ros{map\_maze.yaml} fixes this.
+
+\section{RTAB-Map Localization}
+\label{sec:nav_rtab}
+The two RTAB-Map configurations load a saved database in read-only localization mode (\ros{localization:=true}) and start the same EKF used during mapping. The Nav2 navigation servers are started without AMCL and without a map server: RTAB-Map publishes the \ros{map}$\rightarrow$\ros{odom} transform and the grid \ros{/rtabmap/map}. In contrast to AMCL, no manual initial pose is required. The robot either starts at the map origin or, with the option \texttt{--unknown-start}, has to recognize its position from the camera image.
+
+The shared Nav2 parameter file \ros{yahboom\_M3Pro.yaml} is not modified. Each script writes a temporary copy in which the static layer of the global costmap reads \ros{/rtabmap/map}, so the AMCL pipeline is not affected.
+
+An earlier version of the localization script loaded a database that did not exist, used the uncorrected Gazebo odometry, referenced the error logger under a wrong path and gave Nav2 no map, because Nav2 expected \ros{/map}. All four points were corrected.
+
+\section{Camera-Only Navigation}
+\label{sec:nav_camera_only}
+Without LiDAR, Nav2 needs a different source for obstacle detection. The node \ros{point\_cloud\_xyz} from \ros{rtabmap\_util} converts the depth image into a point cloud on \ros{/camera/obstacle\_cloud}. The image is decimated by a factor of 4, a 5\,cm voxel filter is applied, and depths are limited to 0.1--3.5\,m. In the temporary Nav2 parameters, the obstacle layers of both costmaps use this cloud instead of the LiDAR scan. Points lower than 0.08\,m are ignored, so that the floor is not marked as an obstacle, and points higher than 0.6\,m are ignored.
+
+A limitation follows from the sensor geometry. The camera has a horizontal field of view of about 60$^\circ$, while the two LiDARs together cover 360$^\circ$. In camera-only operation, Nav2 cannot see obstacles beside or behind the robot, for example while turning, which occasionally causes collisions.
+
+Camera-only localization and navigation run both on the full-fusion map and on the camera-only map (Section~\ref{sec:map_camera}); the camera-only map is the default.
+
+\section{Visualization}
+For inspection, the camera-only script accepts the option \texttt{--viz}. It opens the live camera image and \ros{rtabmap\_viz}, which shows the detected visual features and the stored image against which each localization match was made. This shows where the camera localizes reliably and where it does not. Because the extra load slows the simulation further, this option is not used for measurement runs.

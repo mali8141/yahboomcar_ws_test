@@ -1,0 +1,206 @@
+\chapter{Mapping Pipelines}
+\label{ch:mapping}
+
+Three mapping pipelines were implemented on the digital twin (\cref{tab:mappers}). They differ in which sensors observe the environment, which allows the contribution of each sensor to be studied.
+
+\begin{table}[ht]
+\centering
+\caption{Mapping pipelines implemented on the digital twin.}
+\label{tab:mappers}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Pipeline & Method & Sensors \\
+\midrule
+LiDAR & slam\_toolbox & Merged dual LiDAR, Gazebo odometry \\
+Full fusion & RTAB-Map & RGB-D camera, merged LiDAR, EKF odometry (wheels + IMU) \\
+Camera only & RTAB-Map & RGB-D camera, EKF odometry (wheels + IMU); no LiDAR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{LiDAR Mapping with slam\_toolbox}
+\label{sec:map_lidar}
+The first pipeline builds a 2D occupancy grid with slam\_toolbox in online asynchronous mode (Section~\ref{sec:slam}), using the merged LiDAR scan \ros{/scan} as input. The configuration of the manufacturer's \ros{slam\_mapping} package was adapted for the twin. \Cref{tab:slamtoolbox} lists the parameters in their final state (\ros{slam\_engine/config/mapper\_params\_online\_async.yaml}).
+
+\begin{table}[ht]
+\centering
+\caption{Main slam\_toolbox parameters.}
+\label{tab:slamtoolbox}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Parameter & Value & Meaning \\
+\midrule
+\ros{mode} & \ros{mapping} & Build a new map \\
+\ros{scan\_topic} & \ros{/scan} & Merged scan of both LiDARs \\
+\ros{base\_frame} & \ros{base\_link} & Robot frame used for scan matching \\
+\ros{resolution} & 0.05\,m & Grid cell size \\
+\ros{min\_laser\_range} / \ros{max\_laser\_range} & 0.5\,m / 4.0\,m & Readings outside this range are not used; the lower limit removes hits on the robot body \\
+\ros{solver\_plugin} & Ceres & Pose-graph optimizer \\
+\ros{do\_loop\_closing} & true & Correct the graph when a mapped place is revisited \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+During development the pipeline first used a separate merged topic, \ros{/scan\_multi}, and a maximum range of 8\,m. In the final configuration the merger publishes directly on \ros{/scan}, the topic name of the physical robot, and both the merger and slam\_toolbox use a maximum range of 4\,m.
+
+The transform chain is \ros{map}$\rightarrow$\ros{odom}$\rightarrow$\ros{base\_link}. The \ros{odom}$\rightarrow$\ros{base\_link} transform comes from the Gazebo odometry; \ros{map}$\rightarrow$\ros{odom} is published by slam\_toolbox and corrects the odometry drift through scan matching. The robot was driven through the maze by keyboard teleoperation, and the finished map was saved with \ros{nav2\_map\_server} as a PGM image and a YAML file in \ros{saved\_maps/slamtoolbox\_lidar/}. Its quality is evaluated against the ground truth in Section~\ref{sec:exp_maps} (\cref{fig:map_eval}b).
+
+\section{RTAB-Map Full Sensor Fusion}
+\label{sec:map_fusion}
+\subsection{Adapting the Real-Robot Configuration}
+The physical robot's software contains two RTAB-Map mapping scripts, one for camera-only mapping with visual odometry and one for full sensor fusion \cite{kuhnhenne2026}. They were transferred to the twin, but could not be used unchanged. \Cref{tab:rtab_adapt} lists the differences and their reasons.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Differences between the real-robot RTAB-Map scripts and the digital-twin scripts.}
+\label{tab:rtab_adapt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.6cm} >{\raggedright}p{3.6cm} X@{}}
+\toprule
+Real robot & Digital twin & Reason \\
+\midrule
+\ros{/odom} from the bringup EKF; \ros{/imu/data} from \ros{imu\_filter\_madgwick} & \ros{/odom} from a new EKF (\ros{ekf\_sim.yaml}); IMU from \ros{/imu/data\_raw} & Neither node runs in the twin; the Gazebo IMU already reports orientation \\
+\ros{Reg/Strategy 3} & \ros{Reg/Strategy 2} (visual + ICP) & RTAB-Map only accepts 0, 1 and 2 \\
+Visual and ICP odometry both enabled & Both disabled; odometry from the EKF & Each would compete with the EKF for \ros{/odom} and its transform \\
+Visual only: \ros{frame\_id:=base\_link} & \ros{frame\_id:=base\_footprint} & \ros{base\_link} already has a parent; publishing to it would give it two \\
+\ros{Vis/FeatureType 6} (GFTT/BRIEF) & \ros{Vis/FeatureType 8} (ORB) & The installed OpenCV lacks \ros{xfeatures2d} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pipeline}
+The full-fusion pipeline starts, in this order: Gazebo with the maze and with Gazebo's odometry transform disabled (\ros{bridge\_tf:=false}); the EKF (Section~\ref{sec:ekf}); the LiDAR merger (\ros{/scan0} + \ros{/scan1} $\rightarrow$ \ros{/scan}); and RTAB-Map in mapping mode with RViz2. \Cref{tab:rtab_params} lists the main parameters.
+
+\begin{table}[ht]
+\centering
+\caption{Main RTAB-Map parameters of the full-fusion mapping pipeline.}
+\label{tab:rtab_params}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Parameter & Value & Meaning \\
+\midrule
+\ros{Reg/Strategy} & 2 & Loop closures found visually, refined by LiDAR ICP \\
+\ros{Reg/Force3DoF} & true & Planar robot: only $x$, $y$ and yaw are estimated \\
+\ros{Grid/Sensor} & 0 & 2D occupancy grid built from the LiDAR \\
+\ros{Grid/RangeMin} & 0.35\,m & LiDAR hits on the robot itself are ignored (Section~\ref{sec:rangemin}) \\
+\ros{Vis/FeatureType} & 8 & ORB visual features \\
+\ros{RGBD/LinearUpdate} & 0.05\,m & A new map node every 5\,cm of travel \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+When the script is stopped, it first exports the 2D grid with \ros{map\_saver\_cli} and then stops RTAB-Map with \texttt{SIGINT}, so that the database is written completely. An existing database is backed up before each new run. RTAB-Map publishes its grid on \ros{/rtabmap/map}, not \ros{/map}, so the map saver, Nav2 and RViz2 are pointed to this topic explicitly. The database of a full maze run is about 1.3\,GB and is kept outside the Git repository.
+
+\subsection{Odometry Error and EKF Fusion}
+\label{sec:ekf}
+\paragraph{Problem.} The first full-fusion map was unusable: the same walls appeared several times at different angles, both in the LiDAR-based grid and in the camera point cloud (\cref{fig:rtab_ekf}a). Because the data of every sensor was misplaced in the same way, a wrong sensor transform could be ruled out; the error had to be in the estimated robot pose. In addition, RTAB-Map rejected every loop-closure candidate, so the accumulated error was never corrected.
+
+\paragraph{Measurement against ground truth.} The Harmonic twin's base is driven by the \ros{DiffDrive} system on four wheels, which computes odometry from wheel rotation assuming no slip. A four-wheel base, however, can only turn by skidding its wheels sideways, so rotations are expected to be miscounted. To verify this, the node \ros{odom\_vs\_groundtruth.py} was written. It expresses the odometry pose and the Gazebo ground-truth pose relative to the start pose and reports travelled distance, accumulated rotation and position error. The robot was rotated once in place, driven along an arc and then driven straight (\cref{tab:odom_error}).
+
+\begin{table}[ht]
+\centering
+\caption{Gazebo wheel odometry (\ros{/odom\_raw}) compared with ground truth.}
+\label{tab:odom_error}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Manoeuvre & Wheel odometry & Ground truth & Error \\
+\midrule
+Rotation in place & 373.2$^\circ$ & 361.4$^\circ$ & +3.3\,\% \\
+Turning arc & 71.9$^\circ$ & 59.5$^\circ$ & +21\,\% \\
+Straight, first 1.5\,m & 1.57\,m & 1.54\,m & +2\,\% \\
+Straight, following 2.5\,m & 2.38\,m & 2.53\,m & $-6$\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The heading error, not the distance error, causes the map distortion. After one rotation in place, the odometry heading was $\Delta\psi \approx 12^\circ$ ahead of the true heading. Driving a distance $d$ with this heading error gives a lateral position error of approximately
+\begin{equation}
+e_\perp = d \sin(\Delta\psi),
+\end{equation}
+which for $d = 1.5$\,m is $e_\perp \approx 0.31$\,m. The measured position error after the first straight segment was 0.32\,m, although the travelled distances agreed within 2\,\%. Over a whole maze run with many turns, these heading errors add up, and every wall observed afterwards is drawn rotated.
+
+The same error does not affect the LiDAR pipelines, because slam\_toolbox and AMCL match every scan against the map and correct the heading continuously. RTAB-Map, in contrast, trusts the odometry between map nodes and corrects it only at loop closures, all of which had been rejected.
+
+\paragraph{Solution.} An EKF from \ros{robot\_localization} (Section~\ref{sec:bg_ekf}) was added with the configuration \ros{ekf\_sim.yaml}. It fuses the forward and sideways velocity of the wheel odometry (\ros{/odom\_raw}) with the yaw rate of the IMU gyroscope (\ros{/imu/data\_raw}) and publishes \ros{/odom} and the \ros{odom}$\rightarrow$\ros{base\_footprint} transform at 30\,Hz in planar mode (\ros{two\_d\_mode: true}). The wheel-odometry yaw rate, the erroneous quantity, is not used.
+
+Only the gyroscope rate is fused, not the absolute IMU orientation: the simulated orientation does not drift, and using it would make the twin's odometry unrealistically accurate compared with the physical robot. Because the EKF now publishes the odometry transform, Gazebo's own transform is disabled in all RTAB-Map pipelines, so that exactly one node publishes \ros{odom}$\rightarrow$\ros{base\_footprint}. This matches the physical robot, where an EKF also provides \ros{/odom}. The AMCL and slam\_toolbox pipelines were left unchanged.
+
+With the EKF, the full-fusion map shows each wall once and as a straight line (\cref{fig:rtab_ekf}b).
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{rtab_fusion_raw_odom}\caption{Gazebo wheel odometry}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\centering\includegraphics[width=\linewidth]{rtab_fusion_ekf}\caption{EKF odometry}\end{subfigure}
+\caption{RTAB-Map full-fusion map in RViz2. With wheel odometry alone, walls appear several times at different angles; with EKF odometry (wheel velocity + IMU yaw rate), the maze is reconstructed consistently.}
+\label{fig:rtab_ekf}
+\end{figure}
+
+\subsection{Filtering LiDAR Hits on the Robot Body}
+\label{sec:rangemin}
+After the odometry correction, the saved grid showed rows of small obstacles along every path the robot had driven (\cref{fig:rangemin}a). Because these marks followed the trajectory, they could not come from the environment. Both LiDARs scan 360$^\circ$ from opposite corners and measure from 0.05\,m, so part of every scan hits the robot's own chassis, wheels, arm base and the other LiDAR, which is about 0.29\,m away. These hits move with the robot and were drawn into the map. The slam\_toolbox map does not show this effect because it discards readings closer than 0.5\,m; RTAB-Map's grid uses all readings by default.
+
+The parameter \ros{Grid/RangeMin} was set to 0.35\,m in every RTAB-Map pipeline whose grid is built from the LiDAR. A value of 0.25\,m, about the distance from a LiDAR to the chassis edge, would not have been enough, because the other LiDAR lies 0.29\,m away. Real walls are not lost: a wall closer than 0.35\,m to one LiDAR is also seen from larger distances as the robot moves, and by the other LiDAR. The resulting grid contains no trajectory artefacts (\cref{fig:rangemin}b).
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{grid_no_rangemin}\caption{Without minimum range}\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{grid_rangemin}\caption{\ros{Grid/RangeMin} 0.35\,m}\end{subfigure}
+\caption{Saved RTAB-Map grids of the maze (5\,cm per cell). Without a minimum range, LiDAR hits on the robot body appear as dotted trails along the driven paths.}
+\label{fig:rangemin}
+\end{figure}
+
+A residual rotation remains in the top-left room of the full-fusion map and in the corridor below it. Aligning that region separately with the ground truth gives a rotation of 9.5$^\circ$ (Section~\ref{sec:exp_maps}, \cref{fig:map_eval}c). This is heading drift that no loop closure corrected in that region.
+
+\section{Camera-Only Mapping}
+\label{sec:map_camera}
+The full-fusion map still relies on the LiDAR for its occupancy grid and for verifying loop closures. To evaluate navigation entirely without LiDAR, a map built without LiDAR is needed. The camera-only pipeline runs RTAB-Map without scan input (\ros{subscribe\_scan:=false}), projects the 2D grid from the depth image (\ros{Grid/Sensor 1}, limited to 4\,m) and detects and verifies loop closures visually (\ros{Reg/Strategy 0}).
+
+\subsection{Visual Odometry}
+In the strictest configuration, matching the physical robot's visual-only script, the motion is estimated from consecutive camera images alone (\ros{rgbd\_odometry}), without wheels or IMU. In the maze, visual odometry repeatedly lost track: the walls are uniformly coloured and offer almost no features, and most features come from the repeating checkerboard floor. Each time tracking was lost and recovered, walls were drawn again at a different position (\cref{fig:cam_visual_odom}). Kuhnhenne observed the same failure of the visual-only pipeline in simulation, while it produced a map on the physical robot in a feature-rich laboratory \cite{kuhnhenne2026}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{cam_only_visual_odom}
+\caption{Camera-only mapping with visual odometry. Repeated loss of tracking along low-texture walls duplicates walls at different positions and angles.}
+\label{fig:cam_visual_odom}
+\end{figure}
+
+\subsection{EKF Odometry}
+The default mode therefore uses the EKF of Section~\ref{sec:ekf} as odometry, while the camera remains the only sensor that observes the environment. This is the same sensor set that camera-only navigation uses (Section~\ref{sec:nav_camera_only}), so map and navigation are consistent. Visual odometry remains selectable with \texttt{--odom visual}.
+
+\subsection{False Loop Closures}
+With EKF odometry, the first part of the map was consistent, but after some time the map suddenly bent: correctly mapped walls appeared duplicated and rotated (\cref{fig:cam_false_loop}). A sudden break, rather than gradual drift, indicates that a wrong loop closure was accepted. In the full-fusion pipeline, every visual candidate is also verified by LiDAR ICP; without LiDAR, the decision depends only on the number of geometrically consistent feature matches. With the default threshold of 10 inliers, two different places with similar checkerboard floor patterns could be matched.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\linewidth]{cam_only_false_loop}
+\caption{Camera-only map after an accepted false loop closure: the previously consistent map bends, and walls appear duplicated at different angles.}
+\label{fig:cam_false_loop}
+\end{figure}
+
+To test this hypothesis, the maze was mapped with loop-closure detection disabled (\texttt{--no-loop-closure}); the map then stayed intact. Loop-closure verification was then made considerably stricter (\cref{tab:loop_params}).
+
+\begin{table}[ht]
+\centering
+\caption{Loop-closure verification in camera-only mapping.}
+\label{tab:loop_params}
+\begin{tabularx}{\linewidth}{@{}l c c X@{}}
+\toprule
+Parameter & Before & After & Effect \\
+\midrule
+\ros{Vis/MinInliers} & 10 & 25 & At least 25 geometrically consistent feature matches \\
+\ros{RGBD/OptimizeMaxError} & 3.0 & 1.0 & A closure is rejected if it would deform the graph too far from the odometry \\
+\ros{RGBD/ProximityBySpace} & true & false & No extra links based on spatial proximity alone \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Result}
+With EKF odometry and strict loop-closure verification, the camera-only map of the maze is complete and consistent: the outline is closed, and every wall appears once as a straight line (\cref{fig:cam_final}). The residual rotation in the top-left part of the full-fusion map does not occur. The cost of a strict threshold is that some correct closures are also rejected, so less drift is corrected. In this environment, a slightly drifted map is acceptable, whereas a single false closure makes the map unusable.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\linewidth]{cam_only_final}
+\caption{Saved camera-only 2D map of the maze (5\,cm per cell), built without LiDAR using EKF odometry and strict loop-closure verification.}
+\label{fig:cam_final}
+\end{figure}

@@ -1,0 +1,5 @@
+  File "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio/acoustic_waterfall.py", line 3
+    pawan@pawan-LOQ-15IRX10:~/yahboomcar_ws_test/digitaltwin_ws$ ros2 run sim_audio acoustic_waterfall ~/bags/drive_s1_s2 \
+                     ^
+SyntaxError: invalid decimal literal
+

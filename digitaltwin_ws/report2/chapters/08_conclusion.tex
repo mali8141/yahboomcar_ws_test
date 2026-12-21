@@ -1,0 +1,42 @@
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Summary}
+This thesis presented a digital twin of the Yahboom ROSMASTER M3~Pro built with ROS~2 and Gazebo. The twin reproduces the robot's dual LiDAR, RGB-D camera, IMU and wheel odometry and publishes them under the topic names and frames of the physical robot, so that the same software stack runs in simulation and on hardware (RQ1). On this twin, three mapping pipelines and three localization and navigation configurations were implemented, ranging from LiDAR-only to fully camera-based navigation without LiDAR.
+
+Several effects that limit these pipelines in simulation were identified and addressed (RQ3):
+\begin{itemize}
+  \item Wheel odometry overestimated rotation by 3.3\,\% in place and by 21\,\% along an arc. The resulting heading error distorted RTAB-Map maps; fusing wheel velocity with the IMU yaw rate in an EKF removed the distortion.
+  \item LiDAR hits on the robot's own body appeared as trails in RTAB-Map grids and were removed with a minimum range of 0.35\,m.
+  \item In the low-texture maze, visual odometry lost track repeatedly, and camera-only loop closures matched different places with similar floor patterns. Camera-only mapping became reliable with EKF odometry and stricter loop-closure verification.
+\end{itemize}
+
+For RQ2, the map evaluation against ground truth shows that all three mappers reproduce the maze with accuracies of 0.92--0.94. slam\_toolbox places walls most precisely (ADNN$_{occ}$ 0.12\,m). Camera-only RTAB-Map reaches a similar wall distance error (0.12\,m) and the highest coverage, while the camera + LiDAR map is the least precise (0.22\,m), mainly because of one region rotated by 9.5$^\circ$ and thicker, noisier walls.
+
+\todo{Complete RQ2 with the localization and navigation results: which localization method is most accurate, and which navigation configuration succeeds most often.}
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+  \item \textbf{No hardware validation.} All results were obtained in simulation. Comparisons with the physical robot rely on the experiments of another thesis \cite{kuhnhenne2026}.
+  \item \textbf{Idealized sensors and motion.} Simulated sensors have no realistic noise model, the simulated IMU orientation does not drift, and the mecanum rollers are not modelled.
+  \item \textbf{Low-texture world.} Most visual features come from the repeating checkerboard floor, which limits all camera-based components.
+  \item \textbf{Non-holonomic base in Gazebo Harmonic.} The current twin drives the base with a differential-drive plugin that ignores lateral velocity, so it does not reproduce the mecanum base's sideways motion (Section~\ref{sec:twin_motion_harmonic}).
+  \item \textbf{Residual drift.} The full-fusion map retains a rotation of 9.5$^\circ$ in one region that no loop closure corrected.
+  \item \textbf{Camera field of view.} In camera-only navigation, obstacles beside and behind the robot are not detected.
+  \item \textbf{Simulation speed.} The simulation runs at about 0.3$\times$ real time on the development laptop.
+  \item \textbf{Database size.} A full-fusion database is about 1.3\,GB, because a node with full RGB-D images is stored every 5\,cm.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+  \item Restore holonomic motion in Gazebo Harmonic (e.g.\ with the \ros{MecanumDrive} or \ros{VelocityControl} system) and compare holonomic and differential navigation.
+  \item Validate the pipelines on the physical robot and compare simulated and real errors directly.
+  \item Add textured walls and visual landmarks to the simulated world to improve visual odometry and loop closure.
+  \item Correct the residual drift by revisiting poorly closed regions or by adding LiDAR ICP odometry seeded by the EKF.
+  \item Increase \ros{RGBD/LinearUpdate} to 0.1\,m, which would roughly halve the database size.
+  \item Re-integrate the robotic arm and add manipulation with MoveIt~2.
+  \item Add further interfaces such as voice control, and sensors such as a thermal camera.
+\end{itemize}
+
+The twin has already been used beyond this thesis: Kuhnhenne \cite{kuhnhenne2026} developed and evaluated an acoustic patrol application on it before running it on the physical robot. This shows that the twin can serve as a shared development platform for the M3~Pro.

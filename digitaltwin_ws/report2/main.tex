@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{hyphenat}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\onehalfspacing
+\setcounter{tocdepth}{2}
+\emergencystretch=3em
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\graphicspath{{figures/}}
+
+% Visible to-do markers: search for "TODO" before submission
+\newcommand{\todo}[1]{\par\noindent\fcolorbox{orange}{orange!10}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TODO:} #1}}\par}
+% Placeholder for a screenshot from the simulation: \simshot{width}{height}{what to show}
+\newcommand{\simshot}[3]{\begin{figure}[ht]\centering
+  \fcolorbox{gray}{gray!12}{\parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\small\textbf{Screenshot placeholder}\\[3pt]#3}}\end{figure}}
+\newcommand{\todoinline}[1]{{\color{orange!80!black}\textbf{[TODO:} #1\textbf{]}}}
+
+% ROS names (topics, packages, files) in monospace
+\newcommand{\ros}[1]{\texttt{#1}}
+
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
+        backgroundcolor=\color{gray!5},xleftmargin=2pt,xrightmargin=2pt}
+
+\begin{document}
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+\centering
+{\large Master Thesis\par}
+\vspace{1.5cm}
+{\LARGE\bfseries Design and Implementation of a ROS~2 Based Digital Twin for LiDAR and Vision Based Autonomous Navigation of Mobile Manipulators on Factory Floors\par}
+\vspace{1.5cm}
+{\Large Pawan Mali\par}
+\vspace{0.4cm}
+{Matriculation number: \todoinline{number}\par}
+\vspace{1.2cm}
+for the degree\\
+Master of Science (M.Sc.) in Mechatronics\\
+University of Siegen\par
+\vfill
+\begin{tabular}{ll}
+First supervisor:  & \todoinline{name} \\
+Second supervisor: & \todoinline{name} \\
+Submission:        & \todoinline{date} \\
+\end{tabular}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I hereby confirm that I prepared this thesis independently and used no sources or tools other than those specified. All passages taken from other works in wording or meaning, including translations, are clearly identified and cite their source. This also applies to sources from the World Wide Web, generative artificial intelligence, other electronic data collections, tables, sketches, drawings and pictorial representations. The electronic and printed versions have identical content.
+
+\vspace{2cm}
+Siegen, \rule{4cm}{0.4pt} \hfill \rule{5cm}{0.4pt}\\
+\phantom{Siegen, }(Date) \hfill (Signature)\phantom{xxxxxxxxx}
+
+\todo{Use the exact declaration text required by your faculty's examination regulations.}
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Testing navigation software on a physical mobile robot is slow, risky and depends on hardware availability. This thesis presents a digital twin of the Yahboom ROSMASTER M3~Pro, a mecanum-wheeled mobile manipulator, built with ROS~2 and Gazebo. The twin reproduces the robot's dual 2D LiDAR, RGB-D camera, IMU and wheel odometry and publishes them under the same topic names and frames as the real robot, so that the same mapping and navigation software can run in simulation and on hardware.
+
+On this twin, three mapping pipelines are implemented: LiDAR-only mapping with slam\_toolbox, RTAB-Map with fused camera, LiDAR, wheel odometry and IMU, and RTAB-Map with the camera as the only exteroceptive sensor. The twin also supports three localization and navigation configurations with Nav2: AMCL with LiDAR, RTAB-Map localization with camera and LiDAR, and RTAB-Map localization with the camera only. A comparison against Gazebo ground truth showed that wheel odometry overestimates rotation by up to 21\,\% during turns; fusing wheel velocities with the IMU yaw rate in an Extended Kalman Filter removed the resulting map distortion. Camera-only mapping in a low-texture environment required stricter loop-closure verification to avoid false loop closures.
+
+Evaluated against a ground-truth grid generated from the simulation world, all three maps reached accuracies of 0.92--0.94; slam\_toolbox and camera-only RTAB-Map placed walls with an average distance error of 0.12\,m, while the fused map was less precise (0.22\,m) because of residual heading drift in one region.
+
+\todo{Add the main localization and navigation results once those experiments are done.}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+% Further chapters are added step by step:
+% \input{chapters/03_robot}
+% \input{chapters/04_digital_twin}
+% \input{chapters/05_mapping}
+% \input{chapters/06_navigation}
+% \input{chapters/07_experiments}
+% \input{chapters/08_conclusion}
+% \appendix
+% \input{chapters/A_development}
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

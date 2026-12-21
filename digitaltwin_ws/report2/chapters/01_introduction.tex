@@ -1,0 +1,55 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Motivation}
+Mobile robots and mobile manipulators are increasingly used on factory floors for transport, inspection and machine tending. Before such a robot can work autonomously, its mapping, localization and navigation software must be configured and tested. Doing this only on the physical robot is slow, because every change requires a test run, and risky, because configuration errors can lead to collisions. It also requires the hardware to be available, which in a research group shared by several students is often not the case.
+
+A \emph{digital twin} addresses this problem. In robotics, the term describes a virtual model of a specific physical robot that reproduces its geometry, motion and sensors closely enough that software developed on the model can be transferred to the hardware \cite{tao2019digital}. If the twin also reproduces the robot's software interface (the same topic names, message types and coordinate frames), the same software stack can run unchanged in simulation and on the real robot.
+
+\section{Problem Statement}
+The robot used in this work is the Yahboom ROSMASTER M3~Pro, a four-wheel mecanum-drive mobile base with a robotic arm, two 2D LiDAR sensors, an RGB-D camera and an IMU \cite{yahboom_m3pro}. The manufacturer supplies ROS~2 software for the physical robot, but this software assumes that the hardware is connected. Without the robot, the drivers fail at start-up and no sensor data is published (Appendix~A). No simulation of the M3~Pro was available that reproduces its sensors and software interface.
+
+During most of this thesis, the physical robot was not available to the author. All development and evaluation therefore had to be carried out in simulation.
+
+\section{Objectives and Research Questions}
+The objective of this thesis is to design and implement a digital twin of the ROSMASTER M3~Pro in ROS~2 and Gazebo and to use it to develop and compare LiDAR-based and camera-based mapping, localization and navigation pipelines. The work addresses the following research questions:
+
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+  \item How can the sensors, motion and software interface of the M3~Pro be reproduced in Gazebo so that the robot's software stack runs unchanged in simulation?
+  \item How do LiDAR-only, camera--LiDAR fusion and camera-only pipelines compare in map quality, localization accuracy and navigation success in the twin?
+  \item Which simulation effects (odometry error, sensor self-occlusion, low visual texture) limit these pipelines, and how can they be mitigated?
+\end{enumerate}
+
+\todo{Decide whether holonomic (mecanum) navigation remains a research question. The current Gazebo Harmonic twin cannot move sideways (Chapter~4). If you restore lateral motion, add RQ4 (e.g.\ ``What does holonomic-aware navigation gain over differential-drive navigation?'') and run the experiment in Chapter~7; otherwise leave the three research questions as they are.}
+
+\section{Contributions}
+The main contributions of this thesis are:
+\begin{itemize}
+  \item A digital twin of the ROSMASTER M3~Pro with dual LiDAR, RGB-D camera, IMU and wheel odometry, publishing the same topics and frames as the physical robot (Chapter~4).
+  \item Three mapping pipelines on the twin: slam\_toolbox with merged LiDAR, RTAB-Map full sensor fusion, and RTAB-Map camera-only mapping (Chapter~5).
+  \item Three localization and navigation configurations with Nav2, including fully camera-based navigation without LiDAR (Chapter~6).
+  \item An analysis of wheel-odometry error against Gazebo ground truth and an EKF-based correction (Chapter~5).
+  \item A quantitative evaluation of the three maps against a ground-truth grid generated from the simulation world (Chapter~7).
+  \item Reproducible single-command pipeline scripts and evaluation tools that log localization error against ground truth (Chapters~4 and~7).
+\end{itemize}
+
+\subsection*{Relation to Other Work on the Same Robot}
+In parallel to this thesis, Kuhnhenne \cite{kuhnhenne2026} worked with the physical M3~Pro on acoustic-aware patrol for machine condition monitoring. His thesis used the digital twin developed in this work as its simulation environment and describes his own extensions to it.
+
+\todo{Agree with Kuhnhenne on who did which part of the ROS~2 Jazzy / Gazebo Harmonic migration and the simulated-audio work, and state it here explicitly. His thesis claims the migration, the ground-truth publisher, the simulated audio field and the battery simulator. Describe in this thesis only the parts you implemented and cite him for the rest.}
+
+\section{Related Work}
+\paragraph{Digital twins.} In manufacturing, a digital twin is a virtual counterpart of a physical asset that is kept consistent with it and used to analyse, test or optimize the asset without interrupting operation \cite{tao2019digital}. For mobile robots, the most common form is a physics simulation of the robot and its environment in which the robot's own software runs.
+
+\paragraph{Robot simulation.} Gazebo \cite{koenig2004gazebo} is the standard simulator in the ROS ecosystem. It simulates rigid-body dynamics and sensors such as LiDARs, cameras and IMUs and exchanges data with ROS through plugins or, in current versions, a message bridge. Its contact model is a known limitation for mecanum wheels, whose rollers are difficult to simulate physically; holonomic bases are therefore often moved kinematically (Chapter~4).
+
+\paragraph{Evaluating 2D SLAM.} Yagfarov et al.\ \cite{yagfarov2018map} compared LiDAR-based 2D SLAM methods by aligning the resulting maps with a precisely measured ground truth and computing the average distance between corresponding obstacle points. Zi et al.\ \cite{zi2021metric} discussed the weaknesses of such distance metrics, in particular that they can favour incomplete maps, and proposed complementary measures. This thesis uses both distance-based and cell-classification metrics for that reason (Section~\ref{sec:metrics}).
+
+\paragraph{LiDAR--camera fusion and camera-based SLAM.} A 2D LiDAR only sees obstacles in its scan plane. Al-Tawil et al.\ \cite{altawil2025} projected depth-camera point clouds onto the LiDAR plane to add obstacles outside it to a 2D map, using several depth cameras for full coverage. RTAB-Map \cite{labbe2019rtabmap} is a graph-based SLAM library that combines visual place recognition with optional LiDAR and odometry input and can therefore be configured from camera-only to fully fused operation.
+
+\paragraph{This thesis.} Unlike general simulator studies, this work builds a twin of one specific commercial robot that matches its software interface, so that the manufacturer's and the physical robot's software run unchanged. On this twin, it compares LiDAR-only, fused and camera-only pipelines in the same environment against simulation ground truth, and it documents the simulation effects that limit the camera-based pipelines.
+
+\todo{Check the related-work paragraphs against the cited papers and extend them with 3--5 further references from your own reading (e.g.\ other digital twins of mobile robots, Nav2 benchmarks).}
+
+\section{Thesis Structure}
+Chapter~\ref{ch:background} introduces the theory behind the methods used. Chapter~3 describes the physical robot that the twin reproduces. Chapter~4 presents the design and implementation of the digital twin. Chapters~5 and~6 describe the mapping and the localization and navigation pipelines built on it. Chapter~7 presents the evaluation, and Chapter~8 concludes the thesis. Appendix~A documents the analysis of the manufacturer's software and the supporting tools developed along the way.
