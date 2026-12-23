@@ -69,13 +69,7 @@ A robot's structure is described in the Unified Robot Description Format (URDF),
 % ======================================================================
 \section{Robot Simulation with Gazebo}
 \label{sec:bg_gazebo}
-Gazebo is a physics-based simulator for robots \cite{koenig2004gazebo}. It steps a rigid-body physics engine forward in time, resolves contacts and friction between bodies, and generates sensor data from the simulated scene. A simulation is defined by a \emph{world} file in the Simulation Description Format (SDF), which contains the environment, lighting and physics settings; robots are added to the world from their URDF. \Cref{fig:bg_gazebo_world} shows the world used in this thesis.
-
-\paragraph{Gazebo Classic and Gazebo Harmonic.} Gazebo Classic (version~11) is paired with ROS~2 Humble and loads ROS plugins directly into the simulator, for example a plugin that publishes a LiDAR scan as a ROS topic. Its successor, Gazebo Harmonic, is paired with ROS~2 Jazzy and runs independently of ROS. Functions such as drive models or pose output are provided by Gazebo \emph{systems}, and sensor data is passed to ROS~2 by a separate bridge process, \ros{ros\_gz\_bridge} \cite{gazebo_migration}. Moving a model from Classic to Harmonic therefore means replacing every ROS plugin with a Gazebo system or sensor and a bridge entry.
-
-\paragraph{Simulated sensors.} LiDARs and cameras are simulated by rendering the scene: a \emph{GPU LiDAR} casts rays into the rendered scene, and an \emph{RGB-D camera} renders a colour image and a depth image from the same viewpoint. Because they work on the rendered scene, these sensors also see objects that have visual geometry but no collision geometry. Measurement noise is added with a configurable model, usually zero-mean Gaussian noise with a given standard deviation.
-
-\paragraph{Simulation time.} Gazebo publishes its own clock on \ros{/clock}. Nodes started with \ros{use\_sim\_time:=true} use this clock instead of the computer's clock, so that time stamps, filters and timeouts remain consistent even if the simulation runs slower than real time. The ratio between simulated and wall-clock time is the \emph{real-time factor}. A real-time factor below one does not change the results of a correctly configured system, but it makes every experiment take longer.
+Gazebo is an open-source, physics-based robot simulator and the standard simulation tool in the ROS ecosystem \cite{koenig2004gazebo}. In each simulation step, it advances a rigid-body physics engine in time, resolves contacts and friction between bodies, and generates sensor data from the simulated scene. A simulation is described by a \emph{world} file in the Simulation Description Format (SDF), which defines the environment, its lighting and the physics settings. Robots are added to this world from their URDF description, so the same model that is used for visualization in RViz2 also defines the simulated robot. In current Gazebo versions, the simulator runs independently of ROS~2; a bridge node, \ros{ros\_gz\_bridge}, translates the simulated sensor data and the velocity commands between Gazebo and ROS~2 topics. \Cref{fig:bg_gazebo_world} shows the world used in this thesis.
 
 \begin{figure}[ht]
 \centering
@@ -83,6 +77,10 @@ Gazebo is a physics-based simulator for robots \cite{koenig2004gazebo}. It steps
 \caption{The simulation world in Gazebo Harmonic, seen from above: a 20\,m $\times$ 20\,m maze of coloured blocks on a checkerboard floor, with the robot in the centre.}
 \label{fig:bg_gazebo_world}
 \end{figure}
+
+Range and image sensors are simulated by rendering the scene. A GPU LiDAR casts its rays into the rendered scene and measures the distance to the first surface hit, and an RGB-D camera renders a colour image and a depth image from the same viewpoint. Because both work on the rendered scene, they also detect objects that have visual geometry but no collision geometry, which the robot itself could drive through. To make the data more realistic, a configurable noise model is applied to the measurements, usually zero-mean Gaussian noise with a given standard deviation.
+
+Gazebo also provides its own simulation clock, which it publishes on the topic \ros{/clock}. Nodes that are started with \ros{use\_sim\_time:=true} use this clock instead of the computer's system clock. Time stamps, filters and timeouts therefore remain consistent even if the simulation runs slower than real time. The ratio between simulated time and wall-clock time is called the \emph{real-time factor}. A real-time factor below one does not change the behaviour of a correctly configured system, but it increases the time needed for each experiment.
 
 % ======================================================================
 \section{Kinematics of a Mecanum-Wheeled Base}

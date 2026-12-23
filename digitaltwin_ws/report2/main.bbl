@@ -25,10 +25,6 @@ T.~Foote and M.~Purvis, ``{REP} 103: Standard units of measure and coordinate co
 \bibitem{rep105}
 W.~Meeussen, ``{REP} 105: Coordinate frames for mobile platforms.'' \url{https://www.ros.org/reps/rep-0105.html}, 2010.
 
-\bibitem{gazebo_migration}
-``Migrating {ROS} 2 packages that use {Gazebo Classic}.'' \url{https://gazebosim.org/docs/latest/migrating_gazebo_classic_ros2_packages/}.
-\newblock Accessed: 2026-12-14.
-
 \bibitem{taheri2015mecanum}
 H.~Taheri, B.~Qiao, and N.~Ghaeminezhad, ``Kinematic model of a four mecanum wheeled mobile robot,'' {\em International Journal of Computer Applications}, vol.~113, no.~3, pp.~6--9, 2015.
 

@@ -11,35 +11,32 @@
 \contentsline {subsection}{\numberline {2.1.1}Coordinate Frames and TF}{4}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {2.1.2}Robot Description}{4}{subsection.2.1.2}%
 \contentsline {section}{\numberline {2.2}Robot Simulation with Gazebo}{5}{section.2.2}%
-\contentsline {paragraph}{Gazebo Classic and Gazebo Harmonic.}{5}{section*.8}%
-\contentsline {paragraph}{Simulated sensors.}{6}{section*.9}%
-\contentsline {paragraph}{Simulation time.}{6}{section*.10}%
 \contentsline {section}{\numberline {2.3}Kinematics of a Mecanum-Wheeled Base}{6}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Range, Depth and Inertial Sensing}{7}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}2D LiDAR}{7}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}RGB-D Camera}{8}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {2.4.3}Inertial Measurement Unit}{8}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.3}Inertial Measurement Unit}{9}{subsection.2.4.3}%
 \contentsline {section}{\numberline {2.5}Odometry and Sensor Fusion}{9}{section.2.5}%
 \contentsline {subsection}{\numberline {2.5.1}Wheel Odometry}{9}{subsection.2.5.1}%
 \contentsline {subsection}{\numberline {2.5.2}Extended Kalman Filter}{9}{subsection.2.5.2}%
 \contentsline {section}{\numberline {2.6}Simultaneous Localization and Mapping}{10}{section.2.6}%
 \contentsline {subsection}{\numberline {2.6.1}Occupancy-Grid Maps}{10}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {2.6.2}Graph-Based SLAM}{10}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.2}Graph-Based SLAM}{11}{subsection.2.6.2}%
 \contentsline {subsection}{\numberline {2.6.3}Scan Matching and ICP}{12}{subsection.2.6.3}%
 \contentsline {subsection}{\numberline {2.6.4}slam\_toolbox}{12}{subsection.2.6.4}%
-\contentsline {subsection}{\numberline {2.6.5}RTAB-Map}{12}{subsection.2.6.5}%
-\contentsline {paragraph}{Odometry.}{12}{section*.17}%
-\contentsline {paragraph}{Loop-closure detection.}{13}{section*.18}%
-\contentsline {paragraph}{Verification and registration.}{13}{section*.19}%
-\contentsline {paragraph}{Memory management.}{13}{section*.20}%
-\contentsline {paragraph}{Outputs and localization mode.}{13}{section*.21}%
-\contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{13}{section.2.7}%
-\contentsline {paragraph}{Motion models.}{14}{section*.23}%
-\contentsline {paragraph}{Adaptive sample size.}{15}{section*.24}%
-\contentsline {section}{\numberline {2.8}Autonomous Navigation with Nav2}{15}{section.2.8}%
-\contentsline {subsection}{\numberline {2.8.1}Costmaps}{15}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.6.5}RTAB-Map}{13}{subsection.2.6.5}%
+\contentsline {paragraph}{Odometry.}{13}{section*.14}%
+\contentsline {paragraph}{Loop-closure detection.}{13}{section*.15}%
+\contentsline {paragraph}{Verification and registration.}{13}{section*.16}%
+\contentsline {paragraph}{Memory management.}{13}{section*.17}%
+\contentsline {paragraph}{Outputs and localization mode.}{14}{section*.18}%
+\contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{14}{section.2.7}%
+\contentsline {paragraph}{Motion models.}{15}{section*.20}%
+\contentsline {paragraph}{Adaptive sample size.}{15}{section*.21}%
+\contentsline {section}{\numberline {2.8}Autonomous Navigation with Nav2}{16}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Costmaps}{16}{subsection.2.8.1}%
 \contentsline {subsection}{\numberline {2.8.2}Global Planning}{17}{subsection.2.8.2}%
-\contentsline {subsection}{\numberline {2.8.3}Local Control with DWB}{17}{subsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.8.3}Local Control with DWB}{18}{subsection.2.8.3}%
 \contentsline {section}{\numberline {2.9}Evaluation Metrics}{18}{section.2.9}%
-\contentsline {paragraph}{Odometry and localization error.}{18}{section*.29}%
-\contentsline {paragraph}{Map quality.}{18}{section*.30}%
+\contentsline {paragraph}{Odometry and localization error.}{18}{section*.26}%
+\contentsline {paragraph}{Map quality.}{18}{section*.27}%
