@@ -40,3 +40,32 @@
 \contentsline {section}{\numberline {2.9}Evaluation Metrics}{18}{section.2.9}%
 \contentsline {paragraph}{Odometry and localization error.}{18}{section*.26}%
 \contentsline {paragraph}{Map quality.}{18}{section*.27}%
+\contentsline {chapter}{\numberline {3}Robot Platform}{20}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Base Platform}{20}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Drive and Onboard Computer}{20}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Sensors}{21}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Robotic Arm}{22}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Software Interface}{23}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Configuration Used in This Thesis}{23}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Digital Twin Design and Implementation}{25}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Requirements}{25}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Architecture}{25}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Simulation Bring-Up}{26}{subsection.4.2.1}%
+\contentsline {paragraph}{Frame aliasing.}{27}{section*.35}%
+\contentsline {section}{\numberline {4.3}Robot Model}{27}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Base Motion}{28}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Physical Mecanum Simulation with ros2\_control}{28}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Kinematic Planar Motion in Gazebo Classic}{28}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Wheel Friction}{28}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Motion in Gazebo Harmonic}{29}{subsection.4.4.4}%
+\contentsline {section}{\numberline {4.5}Migration to ROS 2 Jazzy and Gazebo Harmonic}{29}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Sensor Simulation}{30}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}Dual LiDAR}{30}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}RGB-D Camera}{30}{subsection.4.6.2}%
+\contentsline {paragraph}{Image orientation.}{31}{section*.38}%
+\contentsline {subsection}{\numberline {4.6.3}IMU, Odometry and Ground Truth}{31}{subsection.4.6.3}%
+\contentsline {section}{\numberline {4.7}Simulation World}{32}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Simulation Speed}{32}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Pipeline Scripts}{32}{section.4.9}%
+\contentsline {paragraph}{Use with the physical robot's software.}{33}{section*.41}%
+\contentsline {section}{\numberline {4.10}Simulated Audio (Optional)}{33}{section.4.10}%

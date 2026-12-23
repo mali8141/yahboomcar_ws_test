@@ -14,3 +14,11 @@
 \contentsline {figure}{\numberline {2.11}{\ignorespaces Simplified structure of Nav2. The behaviour tree coordinates the planner and controller servers, which work on a global and a local costmap; the localization provides the robot's pose in the map.}}{16}{figure.caption.23}%
 \contentsline {figure}{\numberline {2.12}{\ignorespaces Inflation cost over the distance to the nearest obstacle for an inscribed radius of 0.15\,m and two values of the cost scaling factor $\alpha $ (inflation radius not applied).}}{17}{figure.caption.24}%
 \contentsline {figure}{\numberline {2.13}{\ignorespaces Nav2 during navigation: the global costmap with the inflated walls (light blue and pink bands), the local costmap window around the robot with the obstacles currently seen by the LiDAR, the AMCL particles (green) and the planned global path (red line).}}{17}{figure.caption.25}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces The ROSMASTER M3~Pro in its delivered configuration, with the robotic arm (servo labels 2 to 6 visible; 6 drives the gripper), the RGB-D camera at the end of the arm, the touchscreen, one of the two LiDARs (bottom right in the picture) and the wireless joystick.}}{21}{figure.caption.28}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Main hardware components of the ROSMASTER M3~Pro and their connections, based on \cite {yahboom_m3pro,kuhnhenne2026}.}}{22}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Top view of the diagonal LiDAR arrangement (schematic). The robot body hides a sector behind each sensor, but this sector lies in the field of view of the other sensor.}}{22}{figure.caption.30}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Motion command and odometry pipeline of the physical robot.}}{23}{figure.caption.31}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Architecture of the digital twin. Gazebo replaces the robot hardware; the sensor topics feed the same fusion, SLAM and navigation software as on the physical robot.}}{26}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Simulated camera image in \texttt {rqt\_image\_view}. Before the correction, the image appeared upright only with the viewer rotated by 90$^\circ $; afterwards the 640$\times $480 image is upright.}}{31}{figure.caption.39}%

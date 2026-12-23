@@ -1,17 +1,17 @@
 \begin{thebibliography}{10}
 
+\bibitem{yahboom_m3pro}
+Yahboom, ``{ROSMASTER M3 Pro}.'' \url{https://www.yahboom.store/products/rosmaster-m3-pro}.
+\newblock Accessed: 2026-12-23.
+
+\bibitem{kuhnhenne2026}
+R.~K.~R. Kuhnhenne, ``Acoustic-aware path planning for autonomous mobile robots using a {ROS} 2-integrated multimodal sensor kit,'' bachelor thesis, University of Siegen, 2026.
+
 \bibitem{tao2019digital}
 F.~Tao, H.~Zhang, A.~Liu, and A.~Y.~C. Nee, ``Digital twin in industry: State-of-the-art,'' {\em IEEE Transactions on Industrial Informatics}, vol.~15, no.~4, pp.~2405--2415, 2019.
 
 \bibitem{koenig2004gazebo}
 N.~Koenig and A.~Howard, ``Design and use paradigms for {Gazebo}, an open-source multi-robot simulator,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~2149--2154, 2004.
-
-\bibitem{yahboom_m3pro}
-Yahboom, ``{ROSMASTER M3 Pro}.'' \url{https://category.yahboom.net/products/rosmaster-m3-pro}.
-\newblock Accessed: 2026-12-14.
-
-\bibitem{kuhnhenne2026}
-R.~K.~R. Kuhnhenne, ``Acoustic-aware path planning for autonomous mobile robots using a {ROS} 2-integrated multimodal sensor kit,'' bachelor thesis, University of Siegen, 2026.
 
 \bibitem{macenski2022ros2}
 S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, and W.~Woodall, ``Robot operating system 2: Design, architecture, and uses in the wild,'' {\em Science Robotics}, vol.~7, no.~66, p.~eabm6074, 2022.
@@ -120,5 +120,21 @@ Y.~Wang, L.~Zhao, and S.~Huang, ``Occupancy-{SLAM}: An efficient and robust algo
 
 \bibitem{zi2021metric}
 B.~Zi, J.~Santos, and H.~Zheng, ``A new metric for assessing the performance of {2D} lidar {SLAMs},'' in {\em 6th Collaborative European Research Conference}, pp.~64--77, CEUR Workshop Proceedings, 2021.
+
+\bibitem{openelab_m3pro}
+{OpenELAB}, ``Yahboom {ROSMASTER M3 Pro} {ROS2} robot: Technical specifications.'' \url{https://openelab.io/products/yahboom-rosmaster-m3-pro-ros2}.
+\newblock Product listing, accessed: 2026-12-23.
+
+\bibitem{tminiplus}
+``{T-mini Plus} {LiDAR} specifications.'' \url{https://manuals.plus/asin/B0DWSKYLT8}.
+\newblock Accessed: 2026-12-14.
+
+\bibitem{orbbec_dabai}
+``{Orbbec DaBai} depth camera specifications.'' \url{https://robotics.growbotics.ai/suppliers/products/orbbec-dabai-depth-camera}.
+\newblock Accessed: 2026-12-14.
+
+\bibitem{yahboom_study}
+Yahboom, ``{ROSMASTER M3 Pro} study and tutorials.'' \url{https://www.yahboom.net/study/ROSMASTER-M3PRO}.
+\newblock Accessed: 2026-12-23.
 
 \end{thebibliography}

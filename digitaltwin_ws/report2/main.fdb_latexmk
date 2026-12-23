@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1798064773.93543 "main.aux" "main.bbl" "main" 1798064776.94345 0
-  "./references.bib" 1797344789 11991 6c5690c4de2b827bb35749bc74e82297 ""
+["bibtex main"] 1798068382.70246 "main.aux" "main.bbl" "main" 1798068385.79659 0
+  "./references.bib" 1798068338.54017 12458 eafa4647270037efdb218f9bbd50058e ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1798064776.63678 20995 9fb69c2066c37c0fc27421d5b454a8da "pdflatex"
+  "main.aux" 1798068385.50659 33587 38bc3be7fc3eed599adbdb17df12ed08 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1798064774.04388 "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2/main.tex" "main.pdf" "main" 1798064776.94366 0
+["pdflatex"] 1798068382.81536 "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2/main.tex" "main.pdf" "main" 1798068385.79678 0
   "/etc/texmf/web2c/texmf.cnf" 1796048915.44619 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2/main.tex" 1798064774.71051 5231 29d06b73947677104e4c89b0ef98f35c ""
+  "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2/main.tex" 1798068373.23931 5227 b93352e7561b9d40b43f0140b2ba9783 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -19,6 +19,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm5.tfm" 1246382020 940 75ac932a52f80982a9f8ea75d03a34cf ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb" 1248133631 31764 459c573c03a4949a528c2cc7f557e217 ""
   "/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/share/texlive/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1575674566 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf" 1496785618 7008 9ff5fdcc865b01beca2b0fe4a46231d4 ""
@@ -281,6 +282,8 @@
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796049020 8212802 a3838643c25f8c8936fcc6c809c5c9af ""
   "chapters/01_introduction.tex" 1797942089.88532 3775 0860af6ddf3970174ee2e1edc3b3437a ""
   "chapters/02_background.tex" 1798064767.83696 44440 77952b1eee32220d38507aa2754ce3d5 ""
+  "chapters/03_robot.tex" 1798068353.20516 12280 131fef1d3483f0ebf542e28a3749d1dd ""
+  "chapters/04_digital_twin.tex" 1797344789 24413 253ec8e544a5d3e763ec65fb7280ad8a ""
   "figures/bg_amcl.png" 1798064318.88721 197497 8982d152c5d0f59dfe7094fa30ed63b9 ""
   "figures/bg_camera.png" 1798064318.8609 350029 4286adacea08cf22814427050b537e64 ""
   "figures/bg_gazebo_world.png" 1797946248.78682 124555 07b8b9e7e3594481fc99b3991db1be67 ""
@@ -289,13 +292,18 @@
   "figures/bg_robot_tf.png" 1797945934.45388 266236 4c88bca052654aa6e6c78dc0f656921a ""
   "figures/bg_rtabmap_loop.png" 1798023863.40126 295697 a6ba60745ba45d926b19e93504dd3bde ""
   "figures/bg_slam_building.png" 1798022890.43967 17742 8b517dd517761dba2a06e3cf3818c55d ""
-  "main.aux" 1798064776.63678 20995 9fb69c2066c37c0fc27421d5b454a8da "pdflatex"
-  "main.bbl" 1798064774.03904 8106 6e01d6e759e6501a667728b22a099d09 "bibtex main"
-  "main.lof" 1798064776.63878 4081 84f21cf053d0fc054a92113f797fdce6 "pdflatex"
-  "main.lot" 1798064776.63878 70 d043e2cefe227276a1e443919a6072d0 "pdflatex"
-  "main.out" 1798064776.63878 5125 6b8990e928d27e237a0a80d517e946c8 "pdflatex"
-  "main.tex" 1798064774.71051 5231 29d06b73947677104e4c89b0ef98f35c ""
-  "main.toc" 1798064776.63878 3301 b2288c8d8ad8420743f2976221e79870 "pdflatex"
+  "figures/camera_after.png" 1797344789 144019 3d395aa736666126971018a80614beb0 ""
+  "figures/camera_before.png" 1797344789 100233 566e1216c959de557fda7b65045db3d4 ""
+  "figures/hw_pipeline.png" 1797344789 16241 bc5ebad5e1db3c60f512acd9d102e821 ""
+  "figures/robot_photo.jpg" 1798068279.02538 151216 eff7f538fefc253bf8771f6ecc946f03 ""
+  "figures/sw_pipeline.png" 1797344789 16364 3c5da96f9cdf3dc914b16170aba38233 ""
+  "main.aux" 1798068385.50659 33587 38bc3be7fc3eed599adbdb17df12ed08 "pdflatex"
+  "main.bbl" 1798068382.81029 8816 ad78f9f1e5d0fcfadfb013b27ae3d187 "bibtex main"
+  "main.lof" 1798068385.50959 5580 e3b42621ecbea88c3b8088b433922f5f "pdflatex"
+  "main.lot" 1798068385.50959 786 398f765848a1569d94d164af915c6e26 "pdflatex"
+  "main.out" 1798068385.50959 9455 4619849555c83d81ca737d76523c5989 "pdflatex"
+  "main.tex" 1798068373.23931 5227 b93352e7561b9d40b43f0140b2ba9783 ""
+  "main.toc" 1798068385.50959 5739 47f77993cb980e273b73be53f83a4fbe "pdflatex"
   (generated)
   "main.aux"
   "main.lof"

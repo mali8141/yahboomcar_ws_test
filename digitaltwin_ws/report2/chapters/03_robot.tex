@@ -1,53 +1,107 @@
-\chapter{The ROSMASTER M3 Pro Robot}
+\chapter{Robot Platform}
 \label{ch:robot}
 
-This chapter describes the physical robot that the digital twin reproduces. It defines the sensors, motion and software interface that the twin must match.
+The digital twin developed in this thesis reproduces a commercially available mobile manipulator, the Yahboom ROSMASTER M3~Pro \cite{yahboom_m3pro}. This chapter describes the robot as it is delivered by the manufacturer: its drive and onboard computer, its sensors and its robotic arm, followed by the software interface through which the rest of the software stack accesses the hardware. Together, these define what the twin has to reproduce. The modified version of the robot used by Kuhnhenne \cite{kuhnhenne2026} is described briefly at the end of the chapter.
 
-\section{Platform Overview}
-The Yahboom ROSMASTER M3~Pro is a four-wheel mobile manipulator for education and research \cite{yahboom_m3pro}. Its base is driven by four independently controlled mecanum wheels with encoder-equipped DC motors, which make it holonomic (Section~\ref{sec:mecanum}). An NVIDIA Jetson Orin Nano serves as the main computer. A microcontroller expansion board, connected to the Jetson over a serial link and running micro-ROS firmware, drives the motors and reads the encoders, IMU and LiDARs \cite{kuhnhenne2026}. A robotic arm is mounted on top of the base, and a 12.6\,V, 9600\,mAh battery supplies power \cite{kuhnhenne2026}.
+\section{Base Platform}
+\label{sec:robot_base}
+The ROSMASTER M3~Pro is a four-wheel mobile robot with a robotic arm, intended for education and research \cite{yahboom_m3pro}. Its chassis is made of aluminium alloy and carries four 80\,mm mecanum wheels; the rear wheels are mounted on a pendulum suspension, so that all four wheels stay in contact with uneven ground \cite{yahboom_m3pro}. With the arm in its upright position, the robot measures about 277\,mm $\times$ 212\,mm $\times$ 572\,mm and weighs about 4.1\,kg \cite{openelab_m3pro}. The manufacturer offers it with different main computers, from a Raspberry Pi~5 to an NVIDIA Jetson Orin NX \cite{yahboom_m3pro}. It is delivered with Ubuntu~22.04 and ROS~2 Humble pre-installed, together with example applications for manual control, SLAM, navigation and arm control. \Cref{fig:robot_photo} shows the robot in its delivered configuration, and \cref{fig:robot_architecture} gives an overview of its main hardware components and how they are connected.
 
-\todo{The number of arm joints differs between sources (5-DOF in your notes, 6-DOF in \cite{kuhnhenne2026}). Check the manufacturer's documentation and use one value throughout.}
-
-The manufacturer ships the robot with Ubuntu~22.04 and ROS~2 Humble, split into two workspaces: \ros{yahboomcar\_ws} for drivers, robot description, teleoperation and arm control, and \ros{M3Pro\_ws} for SLAM, navigation and sensor fusion. Appendix~\ref{app:repo} lists their packages.
-
-\section{Sensors}
-\label{sec:robot_sensors}
-\Cref{tab:robot_sensors} lists the robot's sensors used for mapping and navigation.
-
-\begin{table}[ht]
+\begin{figure}[ht]
 \centering
-\caption{Sensors of the ROSMASTER M3~Pro relevant to navigation.}
-\label{tab:robot_sensors}
-\begin{tabularx}{\linewidth}{@{}l l X@{}}
-\toprule
-Sensor & Model & Key properties \\
-\midrule
-2D LiDAR (2$\times$) & YDLIDAR T-Mini Plus & Range 0.05--12\,m, up to 4000 samples/s; mounted at diagonally opposite corners (front-right, rear-left) \cite{tminiplus,kuhnhenne2026} \\
-RGB-D camera & Orbbec DaBai DCW2 & Structured-light depth, 0.3--5\,m; depth up to 640$\times$400, RGB up to 1920$\times$1080 \cite{orbbec_dabai} \\
-IMU & MPU9250 (9-axis) & On the expansion board; raw data published via micro-ROS \cite{kuhnhenne2026} \\
-Wheel encoders & 4$\times$ & Raw wheel odometry from the expansion board \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\includegraphics[width=0.55\linewidth]{robot_photo.jpg}
+\caption{The ROSMASTER M3~Pro in its delivered configuration, with the robotic arm (servo labels 2 to 6 visible; 6 drives the gripper), the RGB-D camera at the end of the arm, the touchscreen, one of the two LiDARs (bottom right in the picture) and the wireless joystick.}
+\label{fig:robot_photo}
+\end{figure}
 
-Each LiDAR scans 360$^\circ$, but part of its view is blocked by the chassis. Because the two sensors sit at opposite corners, each covers the other's blind region, and merging both scans gives a complete 360$^\circ$ view around the robot \cite{kuhnhenne2026}.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.85cm, minimum width=2.3cm, fill=white},
+  main/.style={box, fill=black!8, minimum width=3.2cm, minimum height=1cm}]
+  \node[main] (jetson) at (0,0) {NVIDIA Jetson\\Orin Nano};
+  \node[main] (board) at (0,-2.4) {Expansion board\\(micro-ROS)};
+  \node[box] (cam) at (4.8,0.6) {RGB-D camera\\Orbbec DaBai DCW2};
+  \node[box] (other) at (4.8,-0.6) {Voice module,\\joystick receiver};
+  \node[box] (l0) at (-5.2,-1.6) {LiDAR\\(front-right)};
+  \node[box] (l1) at (-5.2,-3.0) {LiDAR\\(rear-left)};
+  \node[box] (imu) at (-2.2,-4.4) {IMU\\MPU9250};
+  \node[box] (enc) at (0.6,-4.4) {4 wheel motors\\with encoders};
+  \node[box] (arm) at (3.4,-4.4) {Robotic arm\\(5 joints + gripper)};
+  \node[box] (bat) at (4.4,-2.4) {Battery\\12.6\,V, 9600\,mAh};
+  \draw[<->] (jetson) -- node[right] {serial} (board);
+  \draw[<->] (jetson.east) -- node[above, font=\scriptsize] {USB} ++(1.0,0) |- (cam.west);
+  \draw[<->] (jetson.east) -- ++(1.0,0) |- (other.west);
+  \draw[<->] (l0.east) -- ++(0.6,0) |- ($(board.west)+(0,0.2)$);
+  \draw[<->] (l1.east) -- ++(0.6,0) |- ($(board.west)+(0,-0.2)$);
+  \draw[<->] (imu.north) |- ($(board.south)+(-0.6,-0.6)$) -- ($(board.south)+(-0.6,0)$);
+  \draw[<->] (enc.north) |- ($(board.south)+(0.2,-0.6)$) -- ($(board.south)+(0.2,0)$);
+  \draw[<->] (arm.north) |- ($(board.south)+(0.9,-0.6)$) -- ($(board.south)+(0.9,0)$);
+  \draw[->] (bat) -- (board);
+\end{tikzpicture}
+\caption{Main hardware components of the ROSMASTER M3~Pro and their connections, based on \cite{yahboom_m3pro,kuhnhenne2026}.}
+\label{fig:robot_architecture}
+\end{figure}
 
-\section{Software Interface of the Real Robot}
+\subsection{Drive and Onboard Computer}
+The robot moves on four mecanum wheels, each driven by its own DC motor with an encoder. Because all four wheels are controlled independently, the base is holonomic: it can drive forward, sideways and diagonally and rotate on the spot without first turning (Section~\ref{sec:mecanum}). The main onboard computer is an NVIDIA Jetson Orin Nano, which runs Ubuntu and ROS~2. Below it sits a microcontroller expansion board running micro-ROS firmware, connected to the Jetson over a serial link. This board acts as the interface between the Jetson and the low-level hardware: it drives the wheel motors and the arm servos, and it reads the wheel encoders, the IMU and the two LiDARs \cite{kuhnhenne2026}. Power is supplied by a 12.6\,V battery pack with a capacity of 9600\,mAh \cite{openelab_m3pro,kuhnhenne2026}.
+
+\subsection{Sensors}
+\label{sec:robot_sensors}
+The robot is delivered with the following sensors for mapping, localization and obstacle avoidance:
+
+\begin{description}
+  \item[Dual 2D LiDAR (YDLIDAR T-Mini Plus).] Two time-of-flight laser scanners with a range of 0.05--12\,m, up to 4000 samples per second and a resistance to ambient light of up to 60\,klux \cite{tminiplus,openelab_m3pro}. They are mounted at diagonally opposite corners of the chassis, front-right and rear-left, and connected to the expansion board. Each publishes its own scan, on \ros{/scan0} and \ros{/scan1}.
+  \item[RGB-D camera (Orbbec DaBai DCW2).] A binocular structured-light depth camera with a depth range of 0.3--5\,m, a depth resolution of up to 640$\times$400 pixels and a colour resolution of up to 1920$\times$1080 pixels \cite{orbbec_dabai}. It is connected to the Jetson by USB, and its driver publishes the colour and depth images together with their camera intrinsics.
+  \item[Inertial measurement unit (MPU9250).] A nine-axis IMU (gyroscope, accelerometer and magnetometer) on the expansion board. Its raw readings are published on \ros{/imu/data\_raw} \cite{kuhnhenne2026}.
+  \item[Wheel encoders.] One encoder per wheel motor. The expansion board converts their readings into raw wheel odometry, published on \ros{/odom\_raw}.
+\end{description}
+
+The robot also carries a voice-interaction module and a receiver for a wireless joystick, which are not used in this thesis.
+
+The diagonal arrangement of the two LiDARs is chosen so that the robot body does not create a permanent blind spot. Each LiDAR scans a full circle, but the chassis and the components mounted on it block part of its view. Because the two sensors sit at opposite corners, the region hidden from one is visible to the other (\cref{fig:robot_lidar_layout}). Merging both scans into a single scan, as described in Section~\ref{sec:bg_sensors}, therefore gives a complete 360$^\circ$ view around the robot \cite{kuhnhenne2026}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, scale=1.1]
+  % blind sectors
+  \fill[red!12] (0.75,-0.55) -- ++(155:2.6) arc (155:245:2.6) -- cycle;
+  \fill[blue!12] (-0.75,0.55) -- ++(-25:2.6) arc (-25:65:2.6) -- cycle;
+  \draw[thick, fill=black!6] (-1.1,-0.85) rectangle (1.1,0.85);
+  \foreach \x/\y in {-0.8/1.0, 0.8/1.0, -0.8/-1.0, 0.8/-1.0} \draw[fill=black!25] (\x-0.28,\y-0.12) rectangle (\x+0.28,\y+0.12);
+  \draw[fill=red!70!black] (0.75,-0.55) circle (0.14);
+  \draw[fill=blue!70!black] (-0.75,0.55) circle (0.14);
+  \draw[->, thick] (0,0) -- (0.6,0) node[right, font=\footnotesize] {front};
+  \node[font=\footnotesize, red!60!black, align=center] at (1.6,-1.55) {front-right\\LiDAR};
+  \node[font=\footnotesize, blue!60!black, align=center] at (-1.6,1.55) {rear-left\\LiDAR};
+  \node[font=\footnotesize, align=left, anchor=west] at (2.9,0.5) {\textcolor{red!60!black}{$\blacksquare$} hidden from front-right LiDAR};
+  \node[font=\footnotesize, align=left, anchor=west] at (2.9,-0.1) {\textcolor{blue!60!black}{$\blacksquare$} hidden from rear-left LiDAR};
+\end{tikzpicture}
+\caption{Top view of the diagonal LiDAR arrangement (schematic). The robot body hides a sector behind each sensor, but this sector lies in the field of view of the other sensor.}
+\label{fig:robot_lidar_layout}
+\end{figure}
+
+\subsection{Robotic Arm}
+A robotic arm is mounted on top of the base. It is driven by six serial-bus servos, five of the 15\,kg class and one of the 6\,kg class \cite{openelab_m3pro}. In the manufacturer's robot description, these correspond to five revolute joints and a gripper, which is why the manufacturer describes the arm as having six degrees of freedom \cite{yahboom_m3pro}. The manufacturer specifies an effective grasping radius of 30\,cm, a maximum object weight of 410\,g and a repeatability of $\pm$0.5\,mm \cite{openelab_m3pro}. In the delivered configuration, the RGB-D camera is mounted at the end of the arm, next to the gripper (\cref{fig:robot_photo}), so its viewing direction depends on the arm pose. The arm is part of the robot model of the twin, but arm control is not part of this thesis.
+
+\section{Software Interface}
 \label{sec:robot_interface}
-On the physical robot, velocity commands on \ros{/cmd\_vel} are sent by the driver node over the serial link to the control board, which drives the wheel motors (\cref{fig:hw_pipeline}). Encoder and IMU data flow back as ROS topics. The IMU data is filtered with a Madgwick filter, and an EKF fuses it with wheel odometry into the final \ros{/odom} estimate and the \ros{odom}$\rightarrow$\ros{base\_footprint} transform.
+The manufacturer documents the robot in an online course with tutorials on chassis control, the LiDARs, the depth camera, arm grasping, navigation and the control board \cite{yahboom_study}. Its ROS~2 software is organized in two workspaces: \ros{yahboomcar\_ws} contains the hardware drivers, the robot description, teleoperation and arm control, and \ros{M3Pro\_ws} contains the configurations for SLAM, navigation and sensor fusion. Together they determine which topics, message types and coordinate frames the robot provides.
+
+\Cref{fig:hw_pipeline} shows how motion commands and odometry flow through this software. A velocity command on \ros{/cmd\_vel}, from a joystick, the keyboard or the navigation stack, is passed by the driver node over the serial link to the control board, which drives the wheel motors. In the other direction, the board publishes the raw wheel odometry on \ros{/odom\_raw} and the raw IMU data on \ros{/imu/data\_raw}. The IMU data is filtered by a Madgwick filter (Section~\ref{sec:bg_sensors}), and an EKF (Section~\ref{sec:bg_ekf}) fuses it with the wheel odometry into the odometry estimate \ros{/odom} and the transform \ros{odom}$\rightarrow$\ros{base\_footprint}.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\linewidth]{hw_pipeline}
-\caption{Control and odometry pipeline of the physical robot.}
+\caption{Motion command and odometry pipeline of the physical robot.}
 \label{fig:hw_pipeline}
 \end{figure}
 
-\Cref{tab:robot_topics} lists the topics that the rest of the software stack relies on. This table is the main requirement for the digital twin: every topic must exist in simulation with the same name, message type and frame.
+\Cref{tab:robot_topics} lists the topics on which the mapping and navigation software relies. For the digital twin, this table is the central requirement: every topic must be available in simulation with the same name, the same message type and the same coordinate frame, so that the same software can run against the simulation and against the physical robot.
 
 \begin{table}[ht]
 \centering
-\caption{Topics of the physical robot used by the mapping and navigation stack \cite{kuhnhenne2026}.}
+\caption{Topics of the physical robot used by the mapping and navigation software \cite{kuhnhenne2026}.}
 \label{tab:robot_topics}
 \begin{tabularx}{\linewidth}{@{}l l X@{}}
 \toprule
@@ -55,16 +109,17 @@ Topic & Message type & Content \\
 \midrule
 \ros{/cmd\_vel} & \ros{geometry\_msgs/Twist} & Velocity command $(v_x, v_y, \omega_z)$ \\
 \ros{/scan0}, \ros{/scan1} & \ros{sensor\_msgs/LaserScan} & Raw scans of the two LiDARs \\
-\ros{/scan} & \ros{sensor\_msgs/LaserScan} & Merged and filtered 360$^\circ$ scan \\
+\ros{/scan} & \ros{sensor\_msgs/LaserScan} & Merged 360$^\circ$ scan \\
 \ros{/imu/data\_raw} & \ros{sensor\_msgs/Imu} & Raw IMU data \\
 \ros{/odom\_raw} & \ros{nav\_msgs/Odometry} & Raw wheel odometry \\
 \ros{/odom} & \ros{nav\_msgs/Odometry} & EKF-fused odometry \\
-\ros{/camera/color/image\_raw} & \ros{sensor\_msgs/Image} & RGB image \\
+\ros{/camera/color/image\_raw} & \ros{sensor\_msgs/Image} & Colour image \\
 \ros{/camera/depth/image\_raw} & \ros{sensor\_msgs/Image} & Depth image \\
 \ros{/camera/color/camera\_info} & \ros{sensor\_msgs/CameraInfo} & Camera intrinsics \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Hardware Variants}
-The robot used by Kuhnhenne \cite{kuhnhenne2026} was modified for acoustic inspection: the arm was removed, a 16-channel microphone array and an environmental sensor board were added, and the camera was moved to the former arm mount. The digital twin in this thesis models the robot as delivered by the manufacturer, with the arm and the camera in their original positions, because this is the configuration described by the manufacturer's URDF.
+\section{Configuration Used in This Thesis}
+\label{sec:robot_variants}
+For his work on acoustic patrols, Kuhnhenne \cite{kuhnhenne2026} modified the physical robot: the arm was removed, a 16-channel microphone array and an environmental sensor module were added, and the RGB-D camera was moved to a fixed mount at the former position of the arm. The digital twin in this thesis instead models the robot as delivered by the manufacturer, with the arm and with the camera in its original position, because this is the configuration described by the manufacturer's robot description and the one available to other users of the platform. The sensors used for mapping and navigation, the two LiDARs, the IMU, the wheel encoders and the RGB-D camera, are the same in both configurations.
