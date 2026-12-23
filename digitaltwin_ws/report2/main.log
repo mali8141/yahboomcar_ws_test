@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  22 DEC 2026 13:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  23 DEC 2026 23:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -748,12 +748,11 @@ Package caption Info: End \AtBeginDocument code.
 Package pgfplots notification 'compat/show suggested version=true': you might benefit from \pgfplotsset{compat=1.18} (current compat level: 1.17).
 
 Package hyperref Info: Link coloring OFF on input line 47.
-(./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 64.
- (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 64.
@@ -787,30 +786,41 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ] [2
 
-] (./main.toc [3
-
-])
+]
+No file main.toc.
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [4] (./main.lof
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4.
- (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-))
+[3
+
+]
+No file main.lof.
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [5
+[4
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}] (./main.lot)
+]
+No file main.lot.
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [6
+[5
 
 ] (./chapters/01_introduction.tex
 Chapter 1.
+
+LaTeX Warning: Citation `tao2019digital' on page 1 undefined on input line 6.
+
+
+LaTeX Warning: Citation `koenig2004gazebo' on page 1 undefined on input line 6.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 1 undefined on input line 14.
+
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
@@ -819,46 +829,337 @@ l.15
       [1
 
 
-]) (./chapters/02_background.tex [2]
+]
+
+LaTeX Warning: Reference `ch:background' on page 2 undefined on input line 21.
+
+) (./chapters/02_background.tex [2]
 Chapter 2.
+
+LaTeX Warning: Citation `macenski2022ros2' on page 3 undefined on input line 9.
+
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 11.
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [3
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 11.
+ (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}] [4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}] [5]
+LaTeX Warning: Citation `foote2013tf' on page 3 undefined on input line 21.
+
+
+LaTeX Warning: Citation `rep103' on page 3 undefined on input line 21.
+
+[3
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Citation `rep105' on page 4 undefined on input line 23.
+
+
+LaTeX Warning: Reference `fig:tf_tree' on page 1 undefined on input line 29.
+
+
+LaTeX Warning: Reference `fig:bg_robot_tf' on page 1 undefined on input line 60.
+
+[4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+<figures/bg_robot_tf.png, id=75, 1130.2225pt x 832.10875pt>
+File: figures/bg_robot_tf.png Graphic file (type png)
+<use figures/bg_robot_tf.png>
+Package pdftex.def Info: figures/bg_robot_tf.png  used on input line 64.
+(pdftex.def)             Requested size: 341.43307pt x 251.37402pt.
+
+
+LaTeX Warning: Citation `koenig2004gazebo' on page 5 undefined on input line 72.
+
+
+LaTeX Warning: Reference `fig:bg_gazebo_world' on page 1 undefined on input line 72.
+
+
+LaTeX Warning: Citation `gazebo_migration' on page 5 undefined on input line 74.
+
+[5 <./figures/bg_robot_tf.png>]
+<figures/bg_gazebo_world.png, id=85, 943.525pt x 950.55125pt>
+File: figures/bg_gazebo_world.png Graphic file (type png)
+<use figures/bg_gazebo_world.png>
+Package pdftex.def Info: figures/bg_gazebo_world.png  used on input line 82.
+(pdftex.def)             Requested size: 282.24911pt x 284.35533pt.
+
+
+LaTeX Warning: Reference `fig:mecanum' on page 1 undefined on input line 90.
+
+
+LaTeX Warning: Citation `taheri2015mecanum' on page 6 undefined on input line 90.
+
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 90.
+(Font)              <9> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 90.
- [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16]) (./main.bbl [17]
+(Font)              <5> on input line 100.
+
+LaTeX Warning: Citation `taheri2015mecanum' on page 6 undefined on input line 118.
+
+[6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figures/bg_gazebo_world.png>]
+
+LaTeX Warning: Reference `sec:amcl' on page 7 undefined on input line 139.
+
+
+LaTeX Warning: Reference `sec:nav2' on page 7 undefined on input line 139.
+
+[7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+LaTeX Warning: Citation `ballardini2014ira' on page 8 undefined on input line 151.
+
+
+LaTeX Warning: Reference `fig:bg_lidar' on page 1 undefined on input line 151.
+
+
+./chapters/02_background.tex:155: LaTeX Error: File `bg_lidar' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.155 \includegraphics[width=\linewidth]{bg_lidar}
+                                                  
+I could not locate the file with any of these extensions:
+.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+./chapters/02_background.tex:163: LaTeX Error: File `bg_camera' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.163 ...graphics[width=0.95\linewidth]{bg_camera}
+                                                  
+I could not locate the file with any of these extensions:
+.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `hartley2003multiple' on page 8 undefined on input line 168.
+
+
+LaTeX Warning: Reference `eq:pinhole' on page 1 undefined on input line 173.
+
+
+LaTeX Warning: Reference `fig:bg_camera' on page 1 undefined on input line 177.
+
+
+LaTeX Warning: Citation `madgwick2011' on page 8 undefined on input line 181.
+
+[8]
+
+LaTeX Warning: Reference `eq:mecanum_fk' on page 1 undefined on input line 187.
+
+
+LaTeX Warning: Citation `kalman1960' on page 9 undefined on input line 199.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 9 undefined on input line 199.
+
+
+LaTeX Warning: Citation `moore2016ekf' on page 9 undefined on input line 212.
+
+[9]
+
+LaTeX Warning: Citation `elfes1989' on page 10 undefined on input line 225.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 10 undefined on input line 229.
+
+
+LaTeX Warning: Reference `fig:bg_slam_building' on page 1 undefined on input line 229.
+
+<figures/bg_slam_building.png, id=138, 1075.01625pt x 1097.09875pt>
+File: figures/bg_slam_building.png Graphic file (type png)
+<use figures/bg_slam_building.png>
+Package pdftex.def Info: figures/bg_slam_building.png  used on input line 235.
+(pdftex.def)             Requested size: 273.14923pt x 278.76044pt.
+
+LaTeX Warning: Citation `grisetti2010tutorial' on page 10 undefined on input line 242.
+
+
+LaTeX Warning: Reference `fig:posegraph' on page 1 undefined on input line 242.
+
+[10]
+
+LaTeX Warning: Citation `kummerle2011g2o' on page 11 undefined on input line 248.
+
+[11 <./figures/bg_slam_building.png>]
+
+LaTeX Warning: Citation `besl1992icp' on page 12 undefined on input line 274.
+
+
+LaTeX Warning: Citation `chen1992' on page 12 undefined on input line 280.
+
+
+LaTeX Warning: Citation `olson2009csm' on page 12 undefined on input line 280.
+
+
+LaTeX Warning: Citation `macenski2021slamtoolbox' on page 12 undefined on input line 284.
+
+
+LaTeX Warning: Citation `konolige2010spa' on page 12 undefined on input line 284.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 12 undefined on input line 286.
+
+
+LaTeX Warning: Citation `grisetti2007gmapping' on page 12 undefined on input line 286.
+
+
+LaTeX Warning: Citation `labbe2019rtabmap' on page 12 undefined on input line 290.
+
+
+LaTeX Warning: Citation `rublee2011orb' on page 12 undefined on input line 292.
+
+[12]
+
+LaTeX Warning: Reference `eq:pinhole' on page 1 undefined on input line 296.
+
+
+LaTeX Warning: Citation `fischler1981ransac' on page 13 undefined on input line 296.
+
+
+LaTeX Warning: Citation `labbe2013loop' on page 13 undefined on input line 298.
+
+
+LaTeX Warning: Reference `fig:bg_rtabmap_loop' on page 1 undefined on input line 298.
+
+
+LaTeX Warning: Citation `labbe2013loop' on page 13 undefined on input line 302.
+
+<figures/bg_rtabmap_loop.png, id=168, 2039.62pt x 769.87625pt>
+File: figures/bg_rtabmap_loop.png Graphic file (type png)
+<use figures/bg_rtabmap_loop.png>
+Package pdftex.def Info: figures/bg_rtabmap_loop.png  used on input line 308.
+(pdftex.def)             Requested size: 455.24411pt x 171.82849pt.
+
+LaTeX Warning: Citation `dellaert1999mcl' on page 13 undefined on input line 316.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 13 undefined on input line 316.
+
+[13]
+
+LaTeX Warning: Reference `fig:bg_amcl' on page 1 undefined on input line 326.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 14 undefined on input line 328.
+
+
+LaTeX Warning: Citation `fox2003kld' on page 14 undefined on input line 330.
+
+[14 <./figures/bg_rtabmap_loop.png>]
+
+./chapters/02_background.tex:340: LaTeX Error: File `bg_amcl' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.340 \includegraphics[width=\linewidth]{bg_amcl}
+                                                 
+I could not locate the file with any of these extensions:
+.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Citation `macenski2020marathon' on page 15 undefined on input line 348.
+
+
+LaTeX Warning: Reference `fig:nav2_arch' on page 1 undefined on input line 348.
+
+
+LaTeX Warning: Citation `colledanchise2018bt' on page 15 undefined on input line 348.
+
+
+LaTeX Warning: Citation `lu2014layered' on page 15 undefined on input line 379.
+
+[15]
+
+LaTeX Warning: Reference `fig:inflation' on page 1 undefined on input line 389.
+
+
+LaTeX Warning: Reference `fig:bg_nav2_costmaps' on page 1 undefined on input line 389.
+
+<figures/bg_nav2_costmaps.png, id=200, 1734.48pt x 1253.68375pt>
+File: figures/bg_nav2_costmaps.png Graphic file (type png)
+<use figures/bg_nav2_costmaps.png>
+Package pdftex.def Info: figures/bg_nav2_costmaps.png  used on input line 412.
+(pdftex.def)             Requested size: 386.96027pt x 279.6946pt.
+
+LaTeX Warning: Citation `dijkstra1959' on page 16 undefined on input line 418.
+
+
+LaTeX Warning: Citation `hart1968astar' on page 16 undefined on input line 418.
+
+[16]
+
+LaTeX Warning: Citation `fox1997dwa' on page 17 undefined on input line 422.
+
+[17 <./figures/bg_nav2_costmaps.png>]
+
+LaTeX Warning: Citation `yagfarov2018map' on page 18 undefined on input line 443.
+
+
+LaTeX Warning: Citation `wang2025occupancy' on page 18 undefined on input line 443.
+
+
+LaTeX Warning: Citation `zi2021metric' on page 18 undefined on input line 448.
+
+
+LaTeX Warning: Citation `zi2021metric' on page 18 undefined on input line 452.
+
+) (./main.bbl [18] [19]
 Underfull \hbox (badness 10000) in paragraph at lines 10--12
 []\T1/lmr/m/n/10.95 Yahboom, ``ROS-MAS-TER M3 Pro.'' []$\T1/lmtt/m/n/10.95 https : / / category . yahboom . net / products /
  []
 
-[18
+[20
 
-] [19]) [20] (./main.aux)
+] [21]) [22] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 6B8990E928D27E237A0A80D517E946C8;5125.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  6B8990E928D27E237A0A80D517E946C8;5125.
  ) 
 Here is how much of TeX's memory you used:
- 38211 strings out of 474222
- 863585 string characters out of 5748732
- 1947975 words of memory out of 5000000
- 59702 multiletter control sequences out of 15000+600000
- 657233 words of font info for 99 fonts, out of 8000000 for 9000
+ 38329 strings out of 474222
+ 866641 string characters out of 5748732
+ 1949975 words of memory out of 5000000
+ 59829 multiletter control sequences out of 15000+600000
+ 656914 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,19n,87p,1092b,2202s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,19n,87p,1101b,2202s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb>
-Output written on main.pdf (27 pages, 476083 bytes).
+Output written on main.pdf (28 pages, 1144381 bytes).
 PDF statistics:
- 624 PDF objects out of 1000 (max. 8388607)
- 541 compressed objects within 6 object streams
- 154 named destinations out of 1000 (max. 500000)
- 269 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 435 PDF objects out of 1000 (max. 8388607)
+ 343 compressed objects within 4 object streams
+ 155 named destinations out of 1000 (max. 500000)
+ 38 words of extra memory for PDF output out of 10000 (max. 10000000)
 

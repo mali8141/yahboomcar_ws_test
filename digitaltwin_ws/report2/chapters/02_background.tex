@@ -57,14 +57,19 @@ Each transform in the tree must be published by exactly one node. \Cref{fig:tf_t
 
 \subsection{Robot Description}
 \label{sec:bg_urdf}
-A robot's structure is described in the Unified Robot Description Format (URDF), an XML format usually written with the Xacro macro language to avoid repetition. A URDF consists of \emph{links}, rigid bodies with visual geometry, collision geometry and inertia, connected by \emph{joints}. The joint type defines the allowed motion: \emph{fixed} (none), \emph{revolute} (rotation between a lower and an upper limit), \emph{continuous} (unlimited rotation, as needed for wheels) and \emph{prismatic} (linear motion). The node \ros{robot\_state\_publisher} reads the URDF together with the current joint positions and publishes the resulting transforms to TF. The same description is used by the simulator to create the robot model.
+A robot's structure is described in the Unified Robot Description Format (URDF), an XML format usually written with the Xacro macro language to avoid repetition. A URDF consists of \emph{links}, rigid bodies with visual geometry, collision geometry and inertia, connected by \emph{joints}. The joint type defines the allowed motion: \emph{fixed} (none), \emph{revolute} (rotation between a lower and an upper limit), \emph{continuous} (unlimited rotation, as needed for wheels) and \emph{prismatic} (linear motion). The node \ros{robot\_state\_publisher} reads the URDF together with the current joint positions and publishes the resulting transforms to TF. The same description is used by the simulator to create the robot model. \Cref{fig:bg_robot_tf} shows the robot model of the M3~Pro with its main frames.
 
-\simshot{0.9\linewidth}{4.5cm}{Robot model of the M3~Pro in RViz2 with the TF frames displayed (Fixed Frame \ros{base\_link}, TF display with frame names on).}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\linewidth]{bg_robot_tf}
+\caption{Robot model of the M3~Pro in RViz2 with its main TF frames (Fixed Frame \ros{base\_link}; the model is drawn semi-transparent). Red, green and blue axes are $x$, $y$ and $z$; the yellow lines connect each frame to its parent.}
+\label{fig:bg_robot_tf}
+\end{figure}
 
 % ======================================================================
 \section{Robot Simulation with Gazebo}
 \label{sec:bg_gazebo}
-Gazebo is a physics-based simulator for robots \cite{koenig2004gazebo}. It steps a rigid-body physics engine forward in time, resolves contacts and friction between bodies, and generates sensor data from the simulated scene. A simulation is defined by a \emph{world} file in the Simulation Description Format (SDF), which contains the environment, lighting and physics settings; robots are added to the world from their URDF.
+Gazebo is a physics-based simulator for robots \cite{koenig2004gazebo}. It steps a rigid-body physics engine forward in time, resolves contacts and friction between bodies, and generates sensor data from the simulated scene. A simulation is defined by a \emph{world} file in the Simulation Description Format (SDF), which contains the environment, lighting and physics settings; robots are added to the world from their URDF. \Cref{fig:bg_gazebo_world} shows the world used in this thesis.
 
 \paragraph{Gazebo Classic and Gazebo Harmonic.} Gazebo Classic (version~11) is paired with ROS~2 Humble and loads ROS plugins directly into the simulator, for example a plugin that publishes a LiDAR scan as a ROS topic. Its successor, Gazebo Harmonic, is paired with ROS~2 Jazzy and runs independently of ROS. Functions such as drive models or pose output are provided by Gazebo \emph{systems}, and sensor data is passed to ROS~2 by a separate bridge process, \ros{ros\_gz\_bridge} \cite{gazebo_migration}. Moving a model from Classic to Harmonic therefore means replacing every ROS plugin with a Gazebo system or sensor and a bridge entry.
 
@@ -72,7 +77,12 @@ Gazebo is a physics-based simulator for robots \cite{koenig2004gazebo}. It steps
 
 \paragraph{Simulation time.} Gazebo publishes its own clock on \ros{/clock}. Nodes started with \ros{use\_sim\_time:=true} use this clock instead of the computer's clock, so that time stamps, filters and timeouts remain consistent even if the simulation runs slower than real time. The ratio between simulated and wall-clock time is the \emph{real-time factor}. A real-time factor below one does not change the results of a correctly configured system, but it makes every experiment take longer.
 
-\simshot{0.9\linewidth}{5cm}{Gazebo window with the maze world and the spawned robot (overview from above at an angle).}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\linewidth]{bg_gazebo_world}
+\caption{The simulation world in Gazebo Harmonic, seen from above: a 20\,m $\times$ 20\,m maze of coloured blocks on a checkerboard floor, with the robot in the centre.}
+\label{fig:bg_gazebo_world}
+\end{figure}
 
 % ======================================================================
 \section{Kinematics of a Mecanum-Wheeled Base}
@@ -138,11 +148,23 @@ A 2D LiDAR measures distances in one plane by rotating a laser range finder. One
 \end{equation}
 which can be transformed into the robot frame with the sensor's mounting transform from TF, $\mathbf{p}_i^{b} = \mathbf{R}^{b}_{s}\,\mathbf{p}_i^{s} + \mathbf{t}^{b}_{s}$. Ranges outside $[r_{\min}, r_{\max}]$ are invalid. A LiDAR only sees obstacles that intersect its scan plane; tables, overhanging objects or low obstacles below the plane are invisible to it.
 
-When the robot body blocks part of a sensor's view, scans of two sensors can be merged: the points of both scans are transformed into a common frame and sorted back into angular bins around the robot, keeping the nearest point per bin \cite{ballardini2014ira}. The result is a single scan without the blind regions of either sensor.
+When the robot body blocks part of a sensor's view, scans of two sensors can be merged: the points of both scans are transformed into a common frame and sorted back into angular bins around the robot, keeping the nearest point per bin \cite{ballardini2014ira}. The result is a single scan without the blind regions of either sensor (\cref{fig:bg_lidar}).
 
-\simshot{0.95\linewidth}{4.5cm}{RViz2, top view: the two raw scans \ros{/scan0} and \ros{/scan1} in different colours next to the merged scan \ros{/scan}, showing how each LiDAR covers the other's blind region.}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{bg_lidar}
+\caption{LiDAR scans in RViz2, top view, 1\,m grid. (a) and (b) show the two raw scans at the same moment: each sensor sees some walls that the other misses, because the robot body blocks part of its view. (c) shows the merged scan \ros{/scan} at another position, with walls on all sides.}
+\label{fig:bg_lidar}
+\end{figure}
 
 \subsection{RGB-D Camera}
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.95\linewidth]{bg_camera}
+\caption{Simulated RGB-D camera: (a) colour image and (b) depth image of the same view (brighter is farther; the sky above the walls returns no depth), and (c) the point cloud computed from the depth image, coloured by height.}
+\label{fig:bg_camera}
+\end{figure}
+
 An RGB-D camera provides a colour image and a depth image with a depth value $Z$ per pixel. Both follow the pinhole camera model \cite{hartley2003multiple}: a point $(X, Y, Z)$ in the camera's optical frame is projected to the pixel
 \begin{equation}
 u = f_x\,\frac{X}{Z} + c_x, \qquad v = f_y\,\frac{Y}{Z} + c_y,
@@ -152,9 +174,8 @@ where $f_x, f_y$ are the focal lengths in pixels and $(c_x, c_y)$ is the princip
 \begin{equation}
 X = \frac{(u - c_x)\,Z}{f_x}, \qquad Y = \frac{(v - c_y)\,Z}{f_y},
 \end{equation}
-which is how a depth image is converted into a point cloud. The horizontal field of view follows from the image width $w$ as $\mathrm{FOV} = 2\arctan\!\big(w / (2 f_x)\big)$. A typical RGB-D camera covers about $60^\circ$ horizontally, far less than the $360^\circ$ of a LiDAR, so a robot that relies only on its camera cannot see obstacles beside or behind it.
+which is how a depth image is converted into a point cloud (\cref{fig:bg_camera}). The horizontal field of view follows from the image width $w$ as $\mathrm{FOV} = 2\arctan\!\big(w / (2 f_x)\big)$. A typical RGB-D camera covers about $60^\circ$ horizontally, far less than the $360^\circ$ of a LiDAR, so a robot that relies only on its camera cannot see obstacles beside or behind it.
 
-\simshot{0.95\linewidth}{4cm}{Side by side: the simulated colour image \ros{/camera/color/image\_raw} and the depth image \ros{/camera/depth/image\_raw} (\ros{rqt\_image\_view}), plus the resulting point cloud in RViz2.}
 
 \subsection{Inertial Measurement Unit}
 An IMU contains a three-axis gyroscope and a three-axis accelerometer (and often a magnetometer). The gyroscope measures the angular rate, corrupted by a slowly varying bias $\mathbf{b}$ and noise $\mathbf{n}$: $\boldsymbol{\omega}_m = \boldsymbol{\omega} + \mathbf{b} + \mathbf{n}$. Integrating it gives an accurate short-term change of orientation, but the integrated bias makes the heading drift without bound. The accelerometer measures gravity plus linear acceleration; when the robot is not accelerating, it gives the direction of gravity and thus roll and pitch, but no heading. Orientation filters combine both: the Madgwick filter, used on the physical M3~Pro, corrects the integrated gyroscope orientation with a gradient-descent step towards the orientation that best explains the measured gravity direction \cite{madgwick2011}.
@@ -205,11 +226,16 @@ Ground robots usually represent the environment as a 2D \emph{occupancy grid} \c
 \begin{equation}
 l_t(c) = l_{t-1}(c) + \log\frac{p(c \mid \mathbf{z}_t, \mathbf{x}_t)}{1 - p(c \mid \mathbf{z}_t, \mathbf{x}_t)} - l_0 ,
 \end{equation}
-where the inverse sensor model $p(c \mid \mathbf{z}_t, \mathbf{x}_t)$ is high for the cell at the end of a laser beam and low for the cells the beam passes through, and $l_0$ is the prior \cite{thrun2005probabilistic}.
+where the inverse sensor model $p(c \mid \mathbf{z}_t, \mathbf{x}_t)$ is high for the cell at the end of a laser beam and low for the cells the beam passes through, and $l_0$ is the prior \cite{thrun2005probabilistic}. \Cref{fig:bg_slam_building} shows such a grid while it is being built.
 
 In ROS, a saved grid consists of an image and a YAML file. The image stores each cell as a grey value; \ros{map\_saver} writes free cells as 254, occupied cells as 0 and unknown cells as 205. The YAML file contains the resolution, the origin and two thresholds. When the map is loaded, the grey value is converted to an occupancy value $o = (255 - g)/255$; cells with $o$ above \ros{occupied\_thresh} become occupied and cells below \ros{free\_thresh} become free. The threshold must lie below $205$'s value of $o \approx 0.196$, otherwise unknown cells are loaded as free.
 
-\simshot{0.9\linewidth}{4.5cm}{slam\_toolbox building the occupancy grid in RViz2 while the robot drives through the maze (partially explored map, laser scan and robot model visible).}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\linewidth]{bg_slam_building}
+\caption{Occupancy grid built by slam\_toolbox while the robot drives through the maze: light grey cells are free, black cells are occupied and dark grey cells are still unknown.}
+\label{fig:bg_slam_building}
+\end{figure}
 
 \subsection{Graph-Based SLAM}
 \label{sec:bg_graphslam}
@@ -269,7 +295,7 @@ RTAB-Map (Real-Time Appearance-Based Mapping) is a graph-based SLAM library that
 \end{equation}
 where $\mathbf{K}$ is the camera matrix and $\pi$ the perspective division of \cref{eq:pinhole}. Wrong matches are removed with RANSAC \cite{fischler1981ransac}. Visual odometry fails when too few features can be matched, for example in front of plain walls or during fast rotations; it then loses track until it recognizes a known view again. ICP-based \emph{LiDAR odometry} works in the same way on consecutive laser scans.
 
-\paragraph{Loop-closure detection.} Each image is described by a \emph{bag of visual words}: its features are quantized into a vocabulary, and the image becomes a histogram of word occurrences. A Bayesian filter compares the current image with stored locations and estimates the probability that the robot is at a previously visited place \cite{labbe2013loop}. Repetitive textures, which produce the same visual words in different places, can make this filter accept wrong matches.
+\paragraph{Loop-closure detection.} Each image is described by a \emph{bag of visual words}: its features are quantized into a vocabulary, and the image becomes a histogram of word occurrences. A Bayesian filter compares the current image with stored locations and estimates the probability that the robot is at a previously visited place \cite{labbe2013loop}. \Cref{fig:bg_rtabmap_loop} shows an accepted loop closure. Repetitive textures, which produce the same visual words in different places, can make this filter accept wrong matches.
 
 \paragraph{Verification and registration.} A loop-closure candidate is accepted only if the relative pose between the two nodes can be computed reliably. RTAB-Map offers three registration strategies (parameter \ros{Reg/Strategy}): visual (0), using the matched features and requiring a minimum number of geometrically consistent matches (\emph{inliers}); ICP on laser scans (1); and visual followed by ICP refinement (2). In addition, a closure is rejected if accepting it would change the optimized graph by more than a set error.
 
@@ -277,7 +303,12 @@ where $\mathbf{K}$ is the camera matrix and $\pi$ the perspective division of \c
 
 \paragraph{Outputs and localization mode.} RTAB-Map stores the graph and all node data in a database file and projects the data into a 2D occupancy grid, either from the laser scans or from the depth images. The same database can later be loaded in \emph{localization mode}, in which the map is fixed and only the robot's pose is estimated by recognizing stored places. Unlike AMCL, this requires no initial pose: the robot can find its position from the camera image alone.
 
-\simshot{0.95\linewidth}{4.5cm}{\ros{rtabmap\_viz} during mapping: current camera image with detected ORB features, and a loop-closure match between the current image and a stored node.}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{bg_rtabmap_loop}
+\caption{Loop closure in the camera-only RTAB-Map database, shown in the RTAB-Map database viewer: node~1 (left, recorded 6.7\,s after the start) and node~746 (right, 852\,s) show the same place. The yellow dots are the detected visual features; they lie almost only on edges, while the plain wall surfaces provide none.}
+\label{fig:bg_rtabmap_loop}
+\end{figure}
 
 % ======================================================================
 \section{Adaptive Monte Carlo Localization}
@@ -292,6 +323,7 @@ in three steps:
   \item \textbf{Update.} Each particle is weighted by the likelihood $p(\mathbf{z}_t \mid \mathbf{x}_t, m)$ of the current laser scan. In the \emph{likelihood-field} model, every beam endpoint is projected into the map from the particle's pose and scored by its distance to the nearest occupied cell; particles whose projected scan fits the walls receive high weights.
   \item \textbf{Resampling.} A new particle set is drawn in proportion to the weights, so that unlikely hypotheses disappear and likely ones are duplicated.
 \end{enumerate}
+After a few cycles, the particles concentrate around the true pose (\cref{fig:bg_amcl}).
 
 \paragraph{Motion models.} The motion model must match the robot's kinematics. The \emph{differential} model decomposes each odometry increment into a rotation, a forward translation and a second rotation, and adds noise to these three components \cite{thrun2005probabilistic}. Sideways motion does not exist in this decomposition; it is interpreted as a combination of turning and driving and therefore predicted badly. The \emph{omnidirectional} model of Nav2 decomposes the increment into a translation in an arbitrary direction relative to the heading and a rotation, and adds an extra noise term for lateral motion. It is the appropriate model for a mecanum base.
 
@@ -303,7 +335,12 @@ where $z_{1-\delta}$ is the upper $1-\delta$ quantile of the standard normal dis
 
 AMCL needs an initial pose estimate; started without one, it spreads its particles over the whole map and may need a long time to converge. Its output is the \ros{map}$\rightarrow$\ros{odom} transform and the estimated pose with its covariance.
 
-\simshot{0.95\linewidth}{4.5cm}{AMCL particle cloud in RViz2: (a) widely spread right after the initial pose estimate, (b) converged after the robot has moved a short distance.}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{bg_amcl}
+\caption{AMCL particle cloud in RViz2 on the slam\_toolbox map, same map section and scale in both panels. Each green arrow is one pose hypothesis. (a) Right after the initial pose estimate, the particles spread over about 3\,m. (b) After the robot has driven a short distance, they have converged on the robot.}
+\label{fig:bg_amcl}
+\end{figure}
 
 % ======================================================================
 \section{Autonomous Navigation with Nav2}
@@ -349,7 +386,7 @@ For distances between the robot's inscribed radius $r_{ins}$ and the inflation r
 \begin{equation}
 c(d) = 252\, \exp\!\big(-\alpha\,(d - r_{ins})\big),
 \end{equation}
-where $\alpha$ is the \ros{cost\_scaling\_factor}; beyond the inflation radius the cost is zero. A small $\alpha$ keeps the cost high over the whole inflation radius, a large $\alpha$ lets it fall off quickly (\cref{fig:inflation}). The \emph{global costmap} covers the whole map and is used for planning; the \emph{local costmap} is a small window that moves with the robot and is used by the controller to react to obstacles that are not in the saved map.
+where $\alpha$ is the \ros{cost\_scaling\_factor}; beyond the inflation radius the cost is zero. A small $\alpha$ keeps the cost high over the whole inflation radius, a large $\alpha$ lets it fall off quickly (\cref{fig:inflation}). The \emph{global costmap} covers the whole map and is used for planning; the \emph{local costmap} is a small window that moves with the robot and is used by the controller to react to obstacles that are not in the saved map (\cref{fig:bg_nav2_costmaps}).
 
 \begin{figure}[ht]
 \centering
@@ -370,7 +407,12 @@ where $\alpha$ is the \ros{cost\_scaling\_factor}; beyond the inflation radius t
 \label{fig:inflation}
 \end{figure}
 
-\simshot{0.95\linewidth}{5cm}{RViz2 during navigation: global costmap with the inflated walls, local costmap window around the robot, and the planned global path to a goal.}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{bg_nav2_costmaps}
+\caption{Nav2 during navigation: the global costmap with the inflated walls (light blue and pink bands), the local costmap window around the robot with the obstacles currently seen by the LiDAR, the AMCL particles (green) and the planned global path (red line).}
+\label{fig:bg_nav2_costmaps}
+\end{figure}
 
 \subsection{Global Planning}
 The planner server computes a collision-free path from the current pose to the goal on the global costmap. The NavFn planner treats every cell as a node of a graph whose neighbours are the adjacent cells and whose edge costs grow with the cell costs; lethal cells are excluded. It then searches the shortest path with Dijkstra's algorithm \cite{dijkstra1959} or with A* \cite{hart1968astar}, which uses the straight-line distance to the goal as a heuristic to explore fewer cells. Unknown cells can be allowed or forbidden for planning.
