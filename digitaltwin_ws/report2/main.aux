@@ -8,108 +8,104 @@
 \@writefile{toc}{\contentsline {chapter}{Declaration of Authorship}{i}{chapter*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {chapter}{Abstract}{ii}{chapter*.2}\protected@file@percent }
 \citation{tao2019digital}
+\citation{koenig2004gazebo}
 \citation{yahboom_m3pro}
+\citation{kuhnhenne2026}
 \@writefile{toc}{\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
 \newlabel{ch:intro}{{1}{1}{Introduction}{chapter.1}{}}
 \newlabel{ch:intro@cref}{{[chapter][1][]1}{[1][1][]1}}
 \@writefile{toc}{\contentsline {section}{\numberline {1.1}Motivation}{1}{section.1.1}\protected@file@percent }
+\newlabel{sec:motivation}{{1.1}{1}{Motivation}{section.1.1}{}}
+\newlabel{sec:motivation@cref}{{[section][1][1]1.1}{[1][1][]1}}
 \@writefile{toc}{\contentsline {section}{\numberline {1.2}Problem Statement}{1}{section.1.2}\protected@file@percent }
-\citation{kuhnhenne2026}
-\@writefile{toc}{\contentsline {section}{\numberline {1.3}Objectives and Research Questions}{2}{section.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {1.4}Contributions}{2}{section.1.4}\protected@file@percent }
-\citation{tao2019digital}
-\citation{koenig2004gazebo}
-\citation{yagfarov2018map}
-\citation{zi2021metric}
-\citation{altawil2025}
-\citation{labbe2019rtabmap}
-\@writefile{toc}{\contentsline {section}{\numberline {1.5}Related Work}{3}{section.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Digital twins.}{3}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Robot simulation.}{3}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Evaluating 2D SLAM.}{3}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{LiDAR--camera fusion and camera-based SLAM.}{3}{section*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{This thesis.}{3}{section*.11}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {1.6}Thesis Structure}{4}{section.1.6}\protected@file@percent }
+\newlabel{sec:problem}{{1.2}{1}{Problem Statement}{section.1.2}{}}
+\newlabel{sec:problem@cref}{{[section][2][1]1.2}{[1][1][]1}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.3}Relation to Other Work on the Same Robot}{2}{section.1.3}\protected@file@percent }
+\newlabel{sec:related_robot}{{1.3}{2}{Relation to Other Work on the Same Robot}{section.1.3}{}}
+\newlabel{sec:related_robot@cref}{{[section][3][1]1.3}{[1][1][]2}}
+\@writefile{toc}{\contentsline {section}{\numberline {1.4}Thesis Structure}{2}{section.1.4}\protected@file@percent }
+\newlabel{sec:structure}{{1.4}{2}{Thesis Structure}{section.1.4}{}}
+\newlabel{sec:structure@cref}{{[section][4][1]1.4}{[1][2][]2}}
 \citation{macenski2022ros2}
 \citation{foote2013tf}
 \citation{rep103}
-\@writefile{toc}{\contentsline {chapter}{\numberline {2}Background}{5}{chapter.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {2}Background}{3}{chapter.2}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:background}{{2}{5}{Background}{chapter.2}{}}
-\newlabel{ch:background@cref}{{[chapter][2][]2}{[1][5][]5}}
-\@writefile{toc}{\contentsline {section}{\numberline {2.1}ROS 2}{5}{section.2.1}\protected@file@percent }
-\newlabel{sec:ros2}{{2.1}{5}{ROS 2}{section.2.1}{}}
-\newlabel{sec:ros2@cref}{{[section][1][2]2.1}{[1][5][]5}}
+\newlabel{ch:background}{{2}{3}{Background}{chapter.2}{}}
+\newlabel{ch:background@cref}{{[chapter][2][]2}{[1][3][]3}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.1}ROS 2}{3}{section.2.1}\protected@file@percent }
+\newlabel{sec:ros2}{{2.1}{3}{ROS 2}{section.2.1}{}}
+\newlabel{sec:ros2@cref}{{[section][1][2]2.1}{[1][3][]3}}
 \citation{rep105}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}Coordinate Frames and TF}{6}{subsection.2.1.1}\protected@file@percent }
-\newlabel{sec:bg_tf}{{2.1.1}{6}{Coordinate Frames and TF}{subsection.2.1.1}{}}
-\newlabel{sec:bg_tf@cref}{{[subsection][1][2,1]2.1.1}{[1][5][]6}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Main part of the TF tree of the digital twin. The labels name the node that publishes each transform; all transforms below \texttt  {base\_footprint} are fixed or joint transforms from the robot description. The arm consists of five links and a gripper.}}{6}{figure.caption.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.1}Coordinate Frames and TF}{4}{subsection.2.1.1}\protected@file@percent }
+\newlabel{sec:bg_tf}{{2.1.1}{4}{Coordinate Frames and TF}{subsection.2.1.1}{}}
+\newlabel{sec:bg_tf@cref}{{[subsection][1][2,1]2.1.1}{[1][3][]4}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.1}{\ignorespaces Main part of the TF tree of the digital twin. The labels name the node that publishes each transform; all transforms below \texttt  {base\_footprint} are fixed or joint transforms from the robot description. The arm consists of five links and a gripper.}}{4}{figure.caption.6}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:tf_tree}{{2.1}{6}{Main part of the TF tree of the digital twin. The labels name the node that publishes each transform; all transforms below \ros {base\_footprint} are fixed or joint transforms from the robot description. The arm consists of five links and a gripper}{figure.caption.12}{}}
-\newlabel{fig:tf_tree@cref}{{[figure][1][2]2.1}{[1][6][]6}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}Robot Description}{6}{subsection.2.1.2}\protected@file@percent }
-\newlabel{sec:bg_urdf}{{2.1.2}{6}{Robot Description}{subsection.2.1.2}{}}
-\newlabel{sec:bg_urdf@cref}{{[subsection][2][2,1]2.1.2}{[1][6][]6}}
+\newlabel{fig:tf_tree}{{2.1}{4}{Main part of the TF tree of the digital twin. The labels name the node that publishes each transform; all transforms below \ros {base\_footprint} are fixed or joint transforms from the robot description. The arm consists of five links and a gripper}{figure.caption.6}{}}
+\newlabel{fig:tf_tree@cref}{{[figure][1][2]2.1}{[1][4][]4}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.2}Robot Description}{4}{subsection.2.1.2}\protected@file@percent }
+\newlabel{sec:bg_urdf}{{2.1.2}{4}{Robot Description}{subsection.2.1.2}{}}
+\newlabel{sec:bg_urdf@cref}{{[subsection][2][2,1]2.1.2}{[1][4][]4}}
 \citation{koenig2004gazebo}
 \citation{gazebo_migration}
 \citation{taheri2015mecanum}
-\@writefile{toc}{\contentsline {section}{\numberline {2.2}Robot Simulation with Gazebo}{7}{section.2.2}\protected@file@percent }
-\newlabel{sec:bg_gazebo}{{2.2}{7}{Robot Simulation with Gazebo}{section.2.2}{}}
-\newlabel{sec:bg_gazebo@cref}{{[section][2][2]2.2}{[1][7][]7}}
-\@writefile{toc}{\contentsline {paragraph}{Gazebo Classic and Gazebo Harmonic.}{7}{section*.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Simulated sensors.}{7}{section*.15}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Simulation time.}{7}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.2}Robot Simulation with Gazebo}{5}{section.2.2}\protected@file@percent }
+\newlabel{sec:bg_gazebo}{{2.2}{5}{Robot Simulation with Gazebo}{section.2.2}{}}
+\newlabel{sec:bg_gazebo@cref}{{[section][2][2]2.2}{[1][5][]5}}
+\@writefile{toc}{\contentsline {paragraph}{Gazebo Classic and Gazebo Harmonic.}{5}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Simulated sensors.}{5}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Simulation time.}{5}{section*.10}\protected@file@percent }
 \citation{taheri2015mecanum}
-\@writefile{toc}{\contentsline {section}{\numberline {2.3}Kinematics of a Mecanum-Wheeled Base}{8}{section.2.3}\protected@file@percent }
-\newlabel{sec:mecanum}{{2.3}{8}{Kinematics of a Mecanum-Wheeled Base}{section.2.3}{}}
-\newlabel{sec:mecanum@cref}{{[section][3][2]2.3}{[1][7][]8}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Top view of a mecanum base with the roller directions of the four wheels (1 front-left, 2 front-right, 3 rear-left, 4 rear-right), and the motions it can perform without first turning.}}{8}{figure.caption.18}\protected@file@percent }
-\newlabel{fig:mecanum}{{2.2}{8}{Top view of a mecanum base with the roller directions of the four wheels (1 front-left, 2 front-right, 3 rear-left, 4 rear-right), and the motions it can perform without first turning}{figure.caption.18}{}}
-\newlabel{fig:mecanum@cref}{{[figure][2][2]2.2}{[1][8][]8}}
-\newlabel{eq:mecanum_ik}{{2.1}{8}{Kinematics of a Mecanum-Wheeled Base}{equation.2.3.1}{}}
-\newlabel{eq:mecanum_ik@cref}{{[equation][1][2]2.1}{[1][8][]8}}
-\newlabel{eq:mecanum_fk}{{2.2}{8}{Kinematics of a Mecanum-Wheeled Base}{equation.2.3.2}{}}
-\newlabel{eq:mecanum_fk@cref}{{[equation][2][2]2.2}{[1][8][]8}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.3}Kinematics of a Mecanum-Wheeled Base}{6}{section.2.3}\protected@file@percent }
+\newlabel{sec:mecanum}{{2.3}{6}{Kinematics of a Mecanum-Wheeled Base}{section.2.3}{}}
+\newlabel{sec:mecanum@cref}{{[section][3][2]2.3}{[1][5][]6}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.2}{\ignorespaces Top view of a mecanum base with the roller directions of the four wheels (1 front-left, 2 front-right, 3 rear-left, 4 rear-right), and the motions it can perform without first turning.}}{6}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:mecanum}{{2.2}{6}{Top view of a mecanum base with the roller directions of the four wheels (1 front-left, 2 front-right, 3 rear-left, 4 rear-right), and the motions it can perform without first turning}{figure.caption.12}{}}
+\newlabel{fig:mecanum@cref}{{[figure][2][2]2.2}{[1][6][]6}}
+\newlabel{eq:mecanum_ik}{{2.1}{6}{Kinematics of a Mecanum-Wheeled Base}{equation.2.3.1}{}}
+\newlabel{eq:mecanum_ik@cref}{{[equation][1][2]2.1}{[1][6][]6}}
+\newlabel{eq:mecanum_fk}{{2.2}{6}{Kinematics of a Mecanum-Wheeled Base}{equation.2.3.2}{}}
+\newlabel{eq:mecanum_fk@cref}{{[equation][2][2]2.2}{[1][6][]6}}
 \citation{ballardini2014ira}
 \citation{hartley2003multiple}
-\@writefile{toc}{\contentsline {section}{\numberline {2.4}Range, Depth and Inertial Sensing}{9}{section.2.4}\protected@file@percent }
-\newlabel{sec:bg_sensors}{{2.4}{9}{Range, Depth and Inertial Sensing}{section.2.4}{}}
-\newlabel{sec:bg_sensors@cref}{{[section][4][2]2.4}{[1][9][]9}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}2D LiDAR}{9}{subsection.2.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}RGB-D Camera}{9}{subsection.2.4.2}\protected@file@percent }
-\newlabel{eq:pinhole}{{2.4}{9}{RGB-D Camera}{equation.2.4.4}{}}
-\newlabel{eq:pinhole@cref}{{[equation][4][2]2.4}{[1][9][]9}}
+\@writefile{toc}{\contentsline {section}{\numberline {2.4}Range, Depth and Inertial Sensing}{7}{section.2.4}\protected@file@percent }
+\newlabel{sec:bg_sensors}{{2.4}{7}{Range, Depth and Inertial Sensing}{section.2.4}{}}
+\newlabel{sec:bg_sensors@cref}{{[section][4][2]2.4}{[1][7][]7}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.1}2D LiDAR}{7}{subsection.2.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.2}RGB-D Camera}{7}{subsection.2.4.2}\protected@file@percent }
+\newlabel{eq:pinhole}{{2.4}{7}{RGB-D Camera}{equation.2.4.4}{}}
+\newlabel{eq:pinhole@cref}{{[equation][4][2]2.4}{[1][7][]7}}
 \citation{madgwick2011}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.3}Inertial Measurement Unit}{10}{subsection.2.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2.5}Odometry and Sensor Fusion}{10}{section.2.5}\protected@file@percent }
-\newlabel{sec:bg_ekf}{{2.5}{10}{Odometry and Sensor Fusion}{section.2.5}{}}
-\newlabel{sec:bg_ekf@cref}{{[section][5][2]2.5}{[1][10][]10}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.1}Wheel Odometry}{10}{subsection.2.5.1}\protected@file@percent }
-\newlabel{eq:deadreckoning}{{2.6}{10}{Wheel Odometry}{equation.2.5.6}{}}
-\newlabel{eq:deadreckoning@cref}{{[equation][6][2]2.6}{[1][10][]10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4.3}Inertial Measurement Unit}{8}{subsection.2.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.5}Odometry and Sensor Fusion}{8}{section.2.5}\protected@file@percent }
+\newlabel{sec:bg_ekf}{{2.5}{8}{Odometry and Sensor Fusion}{section.2.5}{}}
+\newlabel{sec:bg_ekf@cref}{{[section][5][2]2.5}{[1][8][]8}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.1}Wheel Odometry}{8}{subsection.2.5.1}\protected@file@percent }
+\newlabel{eq:deadreckoning}{{2.6}{8}{Wheel Odometry}{equation.2.5.6}{}}
+\newlabel{eq:deadreckoning@cref}{{[equation][6][2]2.6}{[1][8][]8}}
 \citation{kalman1960}
 \citation{thrun2005probabilistic}
 \citation{moore2016ekf}
 \citation{elfes1989}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.2}Extended Kalman Filter}{11}{subsection.2.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2.6}Simultaneous Localization and Mapping}{11}{section.2.6}\protected@file@percent }
-\newlabel{sec:slam}{{2.6}{11}{Simultaneous Localization and Mapping}{section.2.6}{}}
-\newlabel{sec:slam@cref}{{[section][6][2]2.6}{[1][11][]11}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5.2}Extended Kalman Filter}{9}{subsection.2.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.6}Simultaneous Localization and Mapping}{9}{section.2.6}\protected@file@percent }
+\newlabel{sec:slam}{{2.6}{9}{Simultaneous Localization and Mapping}{section.2.6}{}}
+\newlabel{sec:slam@cref}{{[section][6][2]2.6}{[1][9][]9}}
 \citation{thrun2005probabilistic}
 \citation{grisetti2010tutorial}
 \citation{kummerle2011g2o}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.1}Occupancy-Grid Maps}{12}{subsection.2.6.1}\protected@file@percent }
-\newlabel{sec:bg_grid}{{2.6.1}{12}{Occupancy-Grid Maps}{subsection.2.6.1}{}}
-\newlabel{sec:bg_grid@cref}{{[subsection][1][2,6]2.6.1}{[1][11][]12}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.2}Graph-Based SLAM}{12}{subsection.2.6.2}\protected@file@percent }
-\newlabel{sec:bg_graphslam}{{2.6.2}{12}{Graph-Based SLAM}{subsection.2.6.2}{}}
-\newlabel{sec:bg_graphslam@cref}{{[subsection][2][2,6]2.6.2}{[1][12][]12}}
-\newlabel{eq:graphslam}{{2.13}{12}{Graph-Based SLAM}{equation.2.6.13}{}}
-\newlabel{eq:graphslam@cref}{{[equation][13][2]2.13}{[1][12][]12}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.1}Occupancy-Grid Maps}{10}{subsection.2.6.1}\protected@file@percent }
+\newlabel{sec:bg_grid}{{2.6.1}{10}{Occupancy-Grid Maps}{subsection.2.6.1}{}}
+\newlabel{sec:bg_grid@cref}{{[subsection][1][2,6]2.6.1}{[1][9][]10}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.2}Graph-Based SLAM}{10}{subsection.2.6.2}\protected@file@percent }
+\newlabel{sec:bg_graphslam}{{2.6.2}{10}{Graph-Based SLAM}{subsection.2.6.2}{}}
+\newlabel{sec:bg_graphslam@cref}{{[subsection][2][2,6]2.6.2}{[1][10][]10}}
+\newlabel{eq:graphslam}{{2.13}{10}{Graph-Based SLAM}{equation.2.6.13}{}}
+\newlabel{eq:graphslam@cref}{{[equation][13][2]2.13}{[1][10][]10}}
 \citation{besl1992icp}
 \citation{chen1992}
 \citation{olson2009csm}
@@ -117,109 +113,108 @@
 \citation{konolige2010spa}
 \citation{kuhnhenne2026}
 \citation{grisetti2007gmapping}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces Pose graph: nodes are robot poses, solid edges come from consecutive motion estimates, and the dashed edge from recognizing a previously visited place. Optimizing the graph distributes the accumulated drift over the loop.}}{13}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:posegraph}{{2.3}{13}{Pose graph: nodes are robot poses, solid edges come from consecutive motion estimates, and the dashed edge from recognizing a previously visited place. Optimizing the graph distributes the accumulated drift over the loop}{figure.caption.22}{}}
-\newlabel{fig:posegraph@cref}{{[figure][3][2]2.3}{[1][12][]13}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.3}Scan Matching and ICP}{13}{subsection.2.6.3}\protected@file@percent }
-\newlabel{sec:bg_icp}{{2.6.3}{13}{Scan Matching and ICP}{subsection.2.6.3}{}}
-\newlabel{sec:bg_icp@cref}{{[subsection][3][2,6]2.6.3}{[1][13][]13}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.4}slam\_toolbox}{13}{subsection.2.6.4}\protected@file@percent }
-\newlabel{sec:bg_slamtoolbox}{{2.6.4}{13}{slam\_toolbox}{subsection.2.6.4}{}}
-\newlabel{sec:bg_slamtoolbox@cref}{{[subsection][4][2,6]2.6.4}{[1][13][]13}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.3}{\ignorespaces Pose graph: nodes are robot poses, solid edges come from consecutive motion estimates, and the dashed edge from recognizing a previously visited place. Optimizing the graph distributes the accumulated drift over the loop.}}{11}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:posegraph}{{2.3}{11}{Pose graph: nodes are robot poses, solid edges come from consecutive motion estimates, and the dashed edge from recognizing a previously visited place. Optimizing the graph distributes the accumulated drift over the loop}{figure.caption.16}{}}
+\newlabel{fig:posegraph@cref}{{[figure][3][2]2.3}{[1][10][]11}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.3}Scan Matching and ICP}{11}{subsection.2.6.3}\protected@file@percent }
+\newlabel{sec:bg_icp}{{2.6.3}{11}{Scan Matching and ICP}{subsection.2.6.3}{}}
+\newlabel{sec:bg_icp@cref}{{[subsection][3][2,6]2.6.3}{[1][11][]11}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.4}slam\_toolbox}{11}{subsection.2.6.4}\protected@file@percent }
+\newlabel{sec:bg_slamtoolbox}{{2.6.4}{11}{slam\_toolbox}{subsection.2.6.4}{}}
+\newlabel{sec:bg_slamtoolbox@cref}{{[subsection][4][2,6]2.6.4}{[1][11][]11}}
 \citation{labbe2019rtabmap}
 \citation{rublee2011orb}
 \citation{fischler1981ransac}
 \citation{labbe2013loop}
 \citation{labbe2013loop}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.5}RTAB-Map}{14}{subsection.2.6.5}\protected@file@percent }
-\newlabel{sec:bg_rtabmap}{{2.6.5}{14}{RTAB-Map}{subsection.2.6.5}{}}
-\newlabel{sec:bg_rtabmap@cref}{{[subsection][5][2,6]2.6.5}{[1][14][]14}}
-\@writefile{toc}{\contentsline {paragraph}{Odometry.}{14}{section*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Loop-closure detection.}{14}{section*.24}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Verification and registration.}{14}{section*.25}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Memory management.}{14}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6.5}RTAB-Map}{12}{subsection.2.6.5}\protected@file@percent }
+\newlabel{sec:bg_rtabmap}{{2.6.5}{12}{RTAB-Map}{subsection.2.6.5}{}}
+\newlabel{sec:bg_rtabmap@cref}{{[subsection][5][2,6]2.6.5}{[1][12][]12}}
+\@writefile{toc}{\contentsline {paragraph}{Odometry.}{12}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Loop-closure detection.}{12}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Verification and registration.}{12}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Memory management.}{12}{section*.20}\protected@file@percent }
 \citation{dellaert1999mcl}
 \citation{thrun2005probabilistic}
 \citation{thrun2005probabilistic}
-\@writefile{toc}{\contentsline {paragraph}{Outputs and localization mode.}{15}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{15}{section.2.7}\protected@file@percent }
-\newlabel{sec:amcl}{{2.7}{15}{Adaptive Monte Carlo Localization}{section.2.7}{}}
-\newlabel{sec:amcl@cref}{{[section][7][2]2.7}{[1][15][]15}}
-\@writefile{toc}{\contentsline {paragraph}{Motion models.}{15}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Outputs and localization mode.}{13}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{13}{section.2.7}\protected@file@percent }
+\newlabel{sec:amcl}{{2.7}{13}{Adaptive Monte Carlo Localization}{section.2.7}{}}
+\newlabel{sec:amcl@cref}{{[section][7][2]2.7}{[1][13][]13}}
+\@writefile{toc}{\contentsline {paragraph}{Motion models.}{13}{section*.23}\protected@file@percent }
 \citation{fox2003kld}
 \citation{macenski2020marathon}
 \citation{colledanchise2018bt}
 \citation{lu2014layered}
-\@writefile{toc}{\contentsline {paragraph}{Adaptive sample size.}{16}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2.8}Autonomous Navigation with Nav2}{16}{section.2.8}\protected@file@percent }
-\newlabel{sec:nav2}{{2.8}{16}{Autonomous Navigation with Nav2}{section.2.8}{}}
-\newlabel{sec:nav2@cref}{{[section][8][2]2.8}{[1][16][]16}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.1}Costmaps}{16}{subsection.2.8.1}\protected@file@percent }
-\newlabel{sec:bg_costmap}{{2.8.1}{16}{Costmaps}{subsection.2.8.1}{}}
-\newlabel{sec:bg_costmap@cref}{{[subsection][1][2,8]2.8.1}{[1][16][]16}}
+\@writefile{toc}{\contentsline {paragraph}{Adaptive sample size.}{14}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.8}Autonomous Navigation with Nav2}{14}{section.2.8}\protected@file@percent }
+\newlabel{sec:nav2}{{2.8}{14}{Autonomous Navigation with Nav2}{section.2.8}{}}
+\newlabel{sec:nav2@cref}{{[section][8][2]2.8}{[1][14][]14}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.1}Costmaps}{14}{subsection.2.8.1}\protected@file@percent }
+\newlabel{sec:bg_costmap}{{2.8.1}{14}{Costmaps}{subsection.2.8.1}{}}
+\newlabel{sec:bg_costmap@cref}{{[subsection][1][2,8]2.8.1}{[1][14][]14}}
 \citation{dijkstra1959}
 \citation{hart1968astar}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified structure of Nav2. The behaviour tree coordinates the planner and controller servers, which work on a global and a local costmap; the localization provides the robot's pose in the map.}}{17}{figure.caption.32}\protected@file@percent }
-\newlabel{fig:nav2_arch}{{2.4}{17}{Simplified structure of Nav2. The behaviour tree coordinates the planner and controller servers, which work on a global and a local costmap; the localization provides the robot's pose in the map}{figure.caption.32}{}}
-\newlabel{fig:nav2_arch@cref}{{[figure][4][2]2.4}{[1][16][]17}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.2}Global Planning}{17}{subsection.2.8.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2.4}{\ignorespaces Simplified structure of Nav2. The behaviour tree coordinates the planner and controller servers, which work on a global and a local costmap; the localization provides the robot's pose in the map.}}{15}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:nav2_arch}{{2.4}{15}{Simplified structure of Nav2. The behaviour tree coordinates the planner and controller servers, which work on a global and a local costmap; the localization provides the robot's pose in the map}{figure.caption.26}{}}
+\newlabel{fig:nav2_arch@cref}{{[figure][4][2]2.4}{[1][14][]15}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.2}Global Planning}{15}{subsection.2.8.2}\protected@file@percent }
 \citation{fox1997dwa}
-\@writefile{lof}{\contentsline {figure}{\numberline {2.5}{\ignorespaces Inflation cost over the distance to the nearest obstacle for an inscribed radius of 0.15\,m and two values of the cost scaling factor $\alpha $ (inflation radius not applied).}}{18}{figure.caption.33}\protected@file@percent }
-\newlabel{fig:inflation}{{2.5}{18}{Inflation cost over the distance to the nearest obstacle for an inscribed radius of 0.15\,m and two values of the cost scaling factor $\alpha $ (inflation radius not applied)}{figure.caption.33}{}}
-\newlabel{fig:inflation@cref}{{[figure][5][2]2.5}{[1][17][]18}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.3}Local Control with DWB}{18}{subsection.2.8.3}\protected@file@percent }
-\newlabel{sec:bg_dwb}{{2.8.3}{18}{Local Control with DWB}{subsection.2.8.3}{}}
-\newlabel{sec:bg_dwb@cref}{{[subsection][3][2,8]2.8.3}{[1][18][]18}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2.5}{\ignorespaces Inflation cost over the distance to the nearest obstacle for an inscribed radius of 0.15\,m and two values of the cost scaling factor $\alpha $ (inflation radius not applied).}}{16}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:inflation}{{2.5}{16}{Inflation cost over the distance to the nearest obstacle for an inscribed radius of 0.15\,m and two values of the cost scaling factor $\alpha $ (inflation radius not applied)}{figure.caption.27}{}}
+\newlabel{fig:inflation@cref}{{[figure][5][2]2.5}{[1][15][]16}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.8.3}Local Control with DWB}{16}{subsection.2.8.3}\protected@file@percent }
+\newlabel{sec:bg_dwb}{{2.8.3}{16}{Local Control with DWB}{subsection.2.8.3}{}}
+\newlabel{sec:bg_dwb@cref}{{[subsection][3][2,8]2.8.3}{[1][16][]16}}
 \citation{yagfarov2018map}
 \citation{wang2025occupancy}
 \citation{zi2021metric}
 \citation{zi2021metric}
 \bibstyle{ieeetr}
 \bibdata{references}
-\@writefile{toc}{\contentsline {section}{\numberline {2.9}Evaluation Metrics}{19}{section.2.9}\protected@file@percent }
-\newlabel{sec:metrics}{{2.9}{19}{Evaluation Metrics}{section.2.9}{}}
-\newlabel{sec:metrics@cref}{{[section][9][2]2.9}{[1][19][]19}}
-\@writefile{toc}{\contentsline {paragraph}{Odometry and localization error.}{19}{section*.35}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Map quality.}{19}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2.9}Evaluation Metrics}{17}{section.2.9}\protected@file@percent }
+\newlabel{sec:metrics}{{2.9}{17}{Evaluation Metrics}{section.2.9}{}}
+\newlabel{sec:metrics@cref}{{[section][9][2]2.9}{[1][17][]17}}
+\@writefile{toc}{\contentsline {paragraph}{Odometry and localization error.}{17}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Map quality.}{17}{section*.30}\protected@file@percent }
 \bibcite{tao2019digital}{1}
-\bibcite{yahboom_m3pro}{2}
-\bibcite{kuhnhenne2026}{3}
-\bibcite{koenig2004gazebo}{4}
-\bibcite{yagfarov2018map}{5}
-\bibcite{zi2021metric}{6}
-\bibcite{altawil2025}{7}
-\bibcite{labbe2019rtabmap}{8}
-\bibcite{macenski2022ros2}{9}
-\bibcite{foote2013tf}{10}
-\bibcite{rep103}{11}
-\bibcite{rep105}{12}
-\bibcite{gazebo_migration}{13}
-\bibcite{taheri2015mecanum}{14}
-\bibcite{ballardini2014ira}{15}
-\bibcite{hartley2003multiple}{16}
-\bibcite{madgwick2011}{17}
-\bibcite{kalman1960}{18}
-\bibcite{thrun2005probabilistic}{19}
-\bibcite{moore2016ekf}{20}
-\bibcite{elfes1989}{21}
-\bibcite{grisetti2010tutorial}{22}
-\bibcite{kummerle2011g2o}{23}
-\bibcite{besl1992icp}{24}
-\bibcite{chen1992}{25}
-\bibcite{olson2009csm}{26}
-\bibcite{macenski2021slamtoolbox}{27}
-\bibcite{konolige2010spa}{28}
-\bibcite{grisetti2007gmapping}{29}
-\bibcite{rublee2011orb}{30}
-\bibcite{fischler1981ransac}{31}
-\bibcite{labbe2013loop}{32}
-\bibcite{dellaert1999mcl}{33}
-\bibcite{fox2003kld}{34}
-\bibcite{macenski2020marathon}{35}
-\bibcite{colledanchise2018bt}{36}
-\bibcite{lu2014layered}{37}
-\bibcite{dijkstra1959}{38}
-\bibcite{hart1968astar}{39}
-\bibcite{fox1997dwa}{40}
-\bibcite{wang2025occupancy}{41}
-\gdef \@abspage@last{29}
+\bibcite{koenig2004gazebo}{2}
+\bibcite{yahboom_m3pro}{3}
+\bibcite{kuhnhenne2026}{4}
+\bibcite{macenski2022ros2}{5}
+\bibcite{foote2013tf}{6}
+\bibcite{rep103}{7}
+\bibcite{rep105}{8}
+\bibcite{gazebo_migration}{9}
+\bibcite{taheri2015mecanum}{10}
+\bibcite{ballardini2014ira}{11}
+\bibcite{hartley2003multiple}{12}
+\bibcite{madgwick2011}{13}
+\bibcite{kalman1960}{14}
+\bibcite{thrun2005probabilistic}{15}
+\bibcite{moore2016ekf}{16}
+\bibcite{elfes1989}{17}
+\bibcite{grisetti2010tutorial}{18}
+\bibcite{kummerle2011g2o}{19}
+\bibcite{besl1992icp}{20}
+\bibcite{chen1992}{21}
+\bibcite{olson2009csm}{22}
+\bibcite{macenski2021slamtoolbox}{23}
+\bibcite{konolige2010spa}{24}
+\bibcite{grisetti2007gmapping}{25}
+\bibcite{labbe2019rtabmap}{26}
+\bibcite{rublee2011orb}{27}
+\bibcite{fischler1981ransac}{28}
+\bibcite{labbe2013loop}{29}
+\bibcite{dellaert1999mcl}{30}
+\bibcite{fox2003kld}{31}
+\bibcite{macenski2020marathon}{32}
+\bibcite{colledanchise2018bt}{33}
+\bibcite{lu2014layered}{34}
+\bibcite{dijkstra1959}{35}
+\bibcite{hart1968astar}{36}
+\bibcite{fox1997dwa}{37}
+\bibcite{yagfarov2018map}{38}
+\bibcite{wang2025occupancy}{39}
+\bibcite{zi2021metric}{40}
+\gdef \@abspage@last{27}

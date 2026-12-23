@@ -3,27 +3,15 @@
 \bibitem{tao2019digital}
 F.~Tao, H.~Zhang, A.~Liu, and A.~Y.~C. Nee, ``Digital twin in industry: State-of-the-art,'' {\em IEEE Transactions on Industrial Informatics}, vol.~15, no.~4, pp.~2405--2415, 2019.
 
+\bibitem{koenig2004gazebo}
+N.~Koenig and A.~Howard, ``Design and use paradigms for {Gazebo}, an open-source multi-robot simulator,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~2149--2154, 2004.
+
 \bibitem{yahboom_m3pro}
 Yahboom, ``{ROSMASTER M3 Pro}.'' \url{https://category.yahboom.net/products/rosmaster-m3-pro}.
 \newblock Accessed: 2026-12-14.
 
 \bibitem{kuhnhenne2026}
 R.~K.~R. Kuhnhenne, ``Acoustic-aware path planning for autonomous mobile robots using a {ROS} 2-integrated multimodal sensor kit,'' bachelor thesis, University of Siegen, 2026.
-
-\bibitem{koenig2004gazebo}
-N.~Koenig and A.~Howard, ``Design and use paradigms for {Gazebo}, an open-source multi-robot simulator,'' in {\em IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, pp.~2149--2154, 2004.
-
-\bibitem{yagfarov2018map}
-R.~Yagfarov, M.~Ivanou, and I.~Afanasyev, ``Map comparison of lidar-based {2D} {SLAM} algorithms using precise ground truth,'' in {\em 15th International Conference on Control, Automation, Robotics and Vision (ICARCV)}, pp.~1979--1983, 2018.
-
-\bibitem{zi2021metric}
-B.~Zi, J.~Santos, and H.~Zheng, ``A new metric for assessing the performance of {2D} lidar {SLAMs},'' in {\em 6th Collaborative European Research Conference}, pp.~64--77, CEUR Workshop Proceedings, 2021.
-
-\bibitem{altawil2025}
-B.~Al-Tawil, A.~Candemir, M.~Jung, and A.~Al-Hamadi, ``Mobile robot navigation with enhanced {2D} mapping and multi-sensor fusion,'' {\em Sensors}, vol.~25, no.~8, p.~2408, 2025.
-
-\bibitem{labbe2019rtabmap}
-M.~Labb{\'e} and F.~Michaud, ``{RTAB-Map} as an open-source lidar and visual simultaneous localization and mapping library for large-scale and long-term online operation,'' {\em Journal of Field Robotics}, vol.~36, no.~2, pp.~416--446, 2019.
 
 \bibitem{macenski2022ros2}
 S.~Macenski, T.~Foote, B.~Gerkey, C.~Lalancette, and W.~Woodall, ``Robot operating system 2: Design, architecture, and uses in the wild,'' {\em Science Robotics}, vol.~7, no.~66, p.~eabm6074, 2022.
@@ -91,6 +79,9 @@ K.~Konolige, G.~Grisetti, R.~K{\"u}mmerle, W.~Burgard, B.~Limketkai, and R.~Vinc
 \bibitem{grisetti2007gmapping}
 G.~Grisetti, C.~Stachniss, and W.~Burgard, ``Improved techniques for grid mapping with {Rao-Blackwellized} particle filters,'' {\em IEEE Transactions on Robotics}, vol.~23, no.~1, pp.~34--46, 2007.
 
+\bibitem{labbe2019rtabmap}
+M.~Labb{\'e} and F.~Michaud, ``{RTAB-Map} as an open-source lidar and visual simultaneous localization and mapping library for large-scale and long-term online operation,'' {\em Journal of Field Robotics}, vol.~36, no.~2, pp.~416--446, 2019.
+
 \bibitem{rublee2011orb}
 E.~Rublee, V.~Rabaud, K.~Konolige, and G.~Bradski, ``{ORB}: An efficient alternative to {SIFT} or {SURF},'' in {\em International Conference on Computer Vision (ICCV)}, pp.~2564--2571, 2011.
 
@@ -125,7 +116,13 @@ P.~E. Hart, N.~J. Nilsson, and B.~Raphael, ``A formal basis for the heuristic de
 \bibitem{fox1997dwa}
 D.~Fox, W.~Burgard, and S.~Thrun, ``The dynamic window approach to collision avoidance,'' {\em IEEE Robotics \& Automation Magazine}, vol.~4, no.~1, pp.~23--33, 1997.
 
+\bibitem{yagfarov2018map}
+R.~Yagfarov, M.~Ivanou, and I.~Afanasyev, ``Map comparison of lidar-based {2D} {SLAM} algorithms using precise ground truth,'' in {\em 15th International Conference on Control, Automation, Robotics and Vision (ICARCV)}, pp.~1979--1983, 2018.
+
 \bibitem{wang2025occupancy}
 Y.~Wang, L.~Zhao, and S.~Huang, ``Occupancy-{SLAM}: An efficient and robust algorithm for simultaneously optimizing robot poses and occupancy map,'' {\em IEEE Transactions on Robotics}, vol.~41, pp.~4057--4077, 2025.
+
+\bibitem{zi2021metric}
+B.~Zi, J.~Santos, and H.~Zheng, ``A new metric for assessing the performance of {2D} lidar {SLAMs},'' in {\em 6th Collaborative European Research Conference}, pp.~64--77, CEUR Workshop Proceedings, 2021.
 
 \end{thebibliography}
