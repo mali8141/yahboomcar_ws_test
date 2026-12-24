@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  24 DEC 2026 00:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  24 DEC 2026 16:08
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -793,21 +793,21 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [4] [5] (./main.lof
+ [4] (./main.lof
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [6
+) [5
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}])
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [7] (./main.lot)
+ [6] (./main.lot)
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [8
+ [7
 
 ] (./chapters/01_introduction.tex
 Chapter 1.
@@ -843,43 +843,43 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 98.
  [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figures/bg_gazebo_world.png>] [7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figures/bg_lidar.png, id=515, 952.68864pt x 252.945pt>
+<figures/bg_lidar.png, id=517, 952.68864pt x 252.945pt>
 File: figures/bg_lidar.png Graphic file (type png)
 <use figures/bg_lidar.png>
 Package pdftex.def Info: figures/bg_lidar.png  used on input line 153.
 (pdftex.def)             Requested size: 455.24411pt x 120.87187pt.
-<figures/bg_camera.png, id=516, 1052.16618pt x 281.853pt>
+<figures/bg_camera.png, id=518, 1052.16618pt x 281.853pt>
 File: figures/bg_camera.png Graphic file (type png)
 <use figures/bg_camera.png>
 Package pdftex.def Info: figures/bg_camera.png  used on input line 161.
 (pdftex.def)             Requested size: 432.48051pt x 115.85292pt.
  [8 <./figures/bg_lidar.png> <./figures/bg_camera.png>] [9] [10]
-<figures/bg_slam_building.png, id=560, 1075.01625pt x 1097.09875pt>
+<figures/bg_slam_building.png, id=561, 1075.01625pt x 1097.09875pt>
 File: figures/bg_slam_building.png Graphic file (type png)
 <use figures/bg_slam_building.png>
 Package pdftex.def Info: figures/bg_slam_building.png  used on input line 233.
 (pdftex.def)             Requested size: 273.14923pt x 278.76044pt.
  [11 <./figures/bg_slam_building.png>] [12] [13]
-<figures/bg_rtabmap_loop.png, id=613, 2039.62pt x 769.87625pt>
+<figures/bg_rtabmap_loop.png, id=615, 2039.62pt x 769.87625pt>
 File: figures/bg_rtabmap_loop.png Graphic file (type png)
 <use figures/bg_rtabmap_loop.png>
 Package pdftex.def Info: figures/bg_rtabmap_loop.png  used on input line 306.
 (pdftex.def)             Requested size: 455.24411pt x 171.82849pt.
  [14 <./figures/bg_rtabmap_loop.png>]
-<figures/bg_amcl.png, id=630, 867.24pt x 368.577pt>
+<figures/bg_amcl.png, id=632, 867.24pt x 368.577pt>
 File: figures/bg_amcl.png Graphic file (type png)
 <use figures/bg_amcl.png>
 Package pdftex.def Info: figures/bg_amcl.png  used on input line 338.
 (pdftex.def)             Requested size: 455.24411pt x 193.47769pt.
  [15 <./figures/bg_amcl.png>] [16]
-<figures/bg_nav2_costmaps.png, id=655, 1734.48pt x 1253.68375pt>
+<figures/bg_nav2_costmaps.png, id=656, 1734.48pt x 1253.68375pt>
 File: figures/bg_nav2_costmaps.png Graphic file (type png)
 <use figures/bg_nav2_costmaps.png>
 Package pdftex.def Info: figures/bg_nav2_costmaps.png  used on input line 410.
 (pdftex.def)             Requested size: 386.96027pt x 279.6946pt.
  [17 <./figures/bg_nav2_costmaps.png>] [18]) (./chapters/03_robot.tex [19]
 Chapter 3.
-<figures/robot_photo.jpg, id=699, 879.285pt x 953.5625pt>
+<figures/robot_photo.jpg, id=701, 879.285pt x 953.5625pt>
 File: figures/robot_photo.jpg Graphic file (type jpg)
 <use figures/robot_photo.jpg>
 Package pdftex.def Info: figures/robot_photo.jpg  used on input line 12.
@@ -892,76 +892,43 @@ Underfull \hbox (badness 1342) in paragraph at lines 54--55
  []
 
 [21 <./figures/robot_photo.jpg>] [22]
-<figures/hw_pipeline.png, id=742, 1085.05376pt x 259.97125pt>
+<figures/hw_pipeline.png, id=743, 1085.05376pt x 259.97125pt>
 File: figures/hw_pipeline.png Graphic file (type png)
 <use figures/hw_pipeline.png>
 Package pdftex.def Info: figures/hw_pipeline.png  used on input line 95.
 (pdftex.def)             Requested size: 455.24411pt x 109.07213pt.
 ) (./chapters/04_digital_twin.tex [23 <./figures/hw_pipeline.png (PNG copy)>] [24]
 Chapter 4.
-<figures/sw_pipeline.png, id=759, 1155.31625pt x 231.86626pt>
-File: figures/sw_pipeline.png Graphic file (type png)
-<use figures/sw_pipeline.png>
-Package pdftex.def Info: figures/sw_pipeline.png  used on input line 22.
-(pdftex.def)             Requested size: 455.24411pt x 91.36504pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 45--45
-[]|\T1/lmr/m/n/10.95 One script per ex-per-i-ment, named \T1/lmtt/m/n/10.95 <task>_-<method>_-
- []
-
 [25
 
-] [26 <./figures/sw_pipeline.png (PNG copy)>]
-
-LaTeX Warning: Reference `app:rviz' on page 27 undefined on input line 85.
-
-[27]
-
-LaTeX Warning: Reference `sec:ekf' on page 28 undefined on input line 109.
-
-[28]
-
-LaTeX Warning: Reference `sec:nav_amcl' on page 29 undefined on input line 111.
-
-
-LaTeX Warning: Reference `sec:exp_holonomic' on page 29 undefined on input line 113.
-
-
-LaTeX Warning: Reference `sec:ekf' on page 29 undefined on input line 122.
-
-[29] [30]
-
-LaTeX Warning: Reference `sec:nav_camera_only' on page 31 undefined on input line 164.
-
-<figures/camera_before.png, id=809, 639.38875pt x 597.23125pt>
+] [26] [27] [28]
+<figures/camera_before.png, id=793, 639.38875pt x 597.23125pt>
 File: figures/camera_before.png Graphic file (type png)
 <use figures/camera_before.png>
-Package pdftex.def Info: figures/camera_before.png  used on input line 174.
+Package pdftex.def Info: figures/camera_before.png  used on input line 142.
 (pdftex.def)             Requested size: 204.85846pt x 191.35483pt.
-<figures/camera_after.png, id=810, 633.36626pt x 587.19376pt>
+<figures/camera_after.png, id=794, 633.36626pt x 587.19376pt>
 File: figures/camera_after.png Graphic file (type png)
 <use figures/camera_after.png>
-Package pdftex.def Info: figures/camera_after.png  used on input line 175.
+Package pdftex.def Info: figures/camera_after.png  used on input line 143.
 (pdftex.def)             Requested size: 204.85846pt x 189.9218pt.
-
-LaTeX Warning: Reference `sec:ekf' on page 31 undefined on input line 181.
-
-[31 <./figures/camera_before.png (PNG copy)> <./figures/camera_after.png (PNG copy)>]
-
-LaTeX Warning: Reference `fig:map_eval' on page 1 undefined on input line 187.
-
-
-LaTeX Warning: Reference `ch:experiments' on page 32 undefined on input line 187.
-
-
-LaTeX Warning: Reference `ch:mapping' on page 32 undefined on input line 189.
-
-[32]
-Underfull \hbox (badness 2875) in paragraph at lines 225--225
-[]|\T1/lmr/m/n/10.95 RTAB-Map map-ping with the cam-era as the
- []
-
-[33]) (./main.bbl [34]
+ [29 <./figures/camera_before.png (PNG copy)> <./figures/camera_after.png (PNG copy)>] [30] [31]
+<figures/fft_monitor.png, id=818, 722.7pt x 505.89pt>
+File: figures/fft_monitor.png Graphic file (type png)
+<use figures/fft_monitor.png>
+Package pdftex.def Info: figures/fft_monitor.png  used on input line 225.
+(pdftex.def)             Requested size: 386.96027pt x 270.87619pt.
+<figures/waterfall_3d.png, id=824, 794.97pt x 542.025pt>
+File: figures/waterfall_3d.png Graphic file (type png)
+<use figures/waterfall_3d.png>
+Package pdftex.def Info: figures/waterfall_3d.png  used on input line 236.
+(pdftex.def)             Requested size: 341.43307pt x 232.80154pt.
+<figures/bands_2d.png, id=825, 722.7pt x 794.97pt>
+File: figures/bands_2d.png Graphic file (type png)
+<use figures/bands_2d.png>
+Package pdftex.def Info: figures/bands_2d.png  used on input line 243.
+(pdftex.def)             Requested size: 355.08984pt x 390.59404pt.
+) (./main.bbl [32] [33 <./figures/fft_monitor.png> <./figures/waterfall_3d.png>] [34 <./figures/bands_2d.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 4--6
 []\T1/lmr/m/n/10.95 Yahboom, ``ROS-MAS-TER M3 Pro.'' []$\T1/lmtt/m/n/10.95 https : / / www . yahboom . store / products /
  []
@@ -978,26 +945,22 @@ Underfull \hbox (badness 5504) in paragraph at lines 133--135
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 4619849555C83D81CA737D76523C5989;9455.
+(rerunfilecheck)             Checksum: B49C97DA7E3F906BDE802B1D57995CB0;9300.
  ) 
 Here is how much of TeX's memory you used:
- 38660 strings out of 474222
- 872749 string characters out of 5748732
- 1946975 words of memory out of 5000000
- 60073 multiletter control sequences out of 15000+600000
- 657233 words of font info for 99 fonts, out of 8000000 for 9000
+ 38779 strings out of 474222
+ 874943 string characters out of 5748732
+ 1947975 words of memory out of 5000000
+ 60200 multiletter control sequences out of 15000+600000
+ 660231 words of font info for 100 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,19n,87p,1092b,2202s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (47 pages, 2204701 bytes).
+</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (46 pages, 2828322 bytes).
 PDF statistics:
- 1029 PDF objects out of 1200 (max. 8388607)
- 896 compressed objects within 9 object streams
- 226 named destinations out of 1000 (max. 500000)
- 542 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1045 PDF objects out of 1200 (max. 8388607)
+ 902 compressed objects within 10 object streams
+ 216 named destinations out of 1000 (max. 500000)
+ 544 words of extra memory for PDF output out of 10000 (max. 10000000)
 

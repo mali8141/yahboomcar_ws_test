@@ -257,83 +257,92 @@
 \@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Topics of the physical robot used by the mapping and navigation software \cite  {kuhnhenne2026}.}}{24}{table.caption.32}\protected@file@percent }
 \newlabel{tab:robot_topics}{{3.1}{24}{Topics of the physical robot used by the mapping and navigation software \cite {kuhnhenne2026}}{table.caption.32}{}}
 \newlabel{tab:robot_topics@cref}{{[table][1][3]3.1}{[1][23][]24}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {4}Digital Twin Design and Implementation}{25}{chapter.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Design and Implementation of the Digital Twin}{25}{chapter.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{ch:twin}{{4}{25}{Digital Twin Design and Implementation}{chapter.4}{}}
+\newlabel{ch:twin}{{4}{25}{Design and Implementation of the Digital Twin}{chapter.4}{}}
 \newlabel{ch:twin@cref}{{[chapter][4][]4}{[1][25][]25}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.1}Requirements}{25}{section.4.1}\protected@file@percent }
-\newlabel{sec:twin_requirements}{{4.1}{25}{Requirements}{section.4.1}{}}
-\newlabel{sec:twin_requirements@cref}{{[section][1][4]4.1}{[1][25][]25}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.2}Architecture}{25}{section.4.2}\protected@file@percent }
-\newlabel{sec:twin_architecture}{{4.2}{25}{Architecture}{section.4.2}{}}
-\newlabel{sec:twin_architecture@cref}{{[section][2][4]4.2}{[1][25][]25}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Architecture of the digital twin. Gazebo replaces the robot hardware; the sensor topics feed the same fusion, SLAM and navigation software as on the physical robot.}}{26}{figure.caption.33}\protected@file@percent }
-\newlabel{fig:sw_pipeline}{{4.1}{26}{Architecture of the digital twin. Gazebo replaces the robot hardware; the sensor topics feed the same fusion, SLAM and navigation software as on the physical robot}{figure.caption.33}{}}
-\newlabel{fig:sw_pipeline@cref}{{[figure][1][4]4.1}{[1][25][]26}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Design Goals and Architecture}{25}{section.4.1}\protected@file@percent }
+\newlabel{sec:twin_architecture}{{4.1}{25}{Design Goals and Architecture}{section.4.1}{}}
+\newlabel{sec:twin_architecture@cref}{{[section][1][4]4.1}{[1][25][]25}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Architecture of the digital twin. Gazebo replaces the robot hardware, and the bridge publishes the simulated data on the topics of the physical robot. Scan merging, the EKF, SLAM, localization and Nav2 are the same software as on the real robot. The true pose is used only for evaluation.}}{26}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:twin_architecture}{{4.1}{26}{Architecture of the digital twin. Gazebo replaces the robot hardware, and the bridge publishes the simulated data on the topics of the physical robot. Scan merging, the EKF, SLAM, localization and Nav2 are the same software as on the real robot. The true pose is used only for evaluation}{figure.caption.33}{}}
+\newlabel{fig:twin_architecture@cref}{{[figure][1][4]4.1}{[1][25][]26}}
 \@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Structure of the \texttt  {digitaltwin\_ws} workspace.}}{26}{table.caption.34}\protected@file@percent }
 \newlabel{tab:workspace}{{4.1}{26}{Structure of the \ros {digitaltwin\_ws} workspace}{table.caption.34}{}}
-\newlabel{tab:workspace@cref}{{[table][1][4]4.1}{[1][25][]26}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Simulation Bring-Up}{26}{subsection.4.2.1}\protected@file@percent }
-\newlabel{sec:twin_bringup}{{4.2.1}{26}{Simulation Bring-Up}{subsection.4.2.1}{}}
-\newlabel{sec:twin_bringup@cref}{{[subsection][1][4,2]4.2.1}{[1][26][]26}}
-\@writefile{toc}{\contentsline {paragraph}{Frame aliasing.}{27}{section*.35}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Gazebo sensor frames and the URDF frames they are aliased to.}}{27}{table.caption.36}\protected@file@percent }
-\newlabel{tab:frame_alias}{{4.2}{27}{Gazebo sensor frames and the URDF frames they are aliased to}{table.caption.36}{}}
-\newlabel{tab:frame_alias@cref}{{[table][2][4]4.2}{[1][27][]27}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.3}Robot Model}{27}{section.4.3}\protected@file@percent }
-\newlabel{sec:twin_model}{{4.3}{27}{Robot Model}{section.4.3}{}}
-\newlabel{sec:twin_model@cref}{{[section][3][4]4.3}{[1][27][]27}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.4}Base Motion}{28}{section.4.4}\protected@file@percent }
-\newlabel{sec:twin_motion}{{4.4}{28}{Base Motion}{section.4.4}{}}
-\newlabel{sec:twin_motion@cref}{{[section][4][4]4.4}{[1][27][]28}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.1}Physical Mecanum Simulation with ros2\_control}{28}{subsection.4.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.2}Kinematic Planar Motion in Gazebo Classic}{28}{subsection.4.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.3}Wheel Friction}{28}{subsection.4.4.3}\protected@file@percent }
+\newlabel{tab:workspace@cref}{{[table][1][4]4.1}{[1][26][]26}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Robot Model}{26}{section.4.2}\protected@file@percent }
+\newlabel{sec:twin_model}{{4.2}{26}{Robot Model}{section.4.2}{}}
+\newlabel{sec:twin_model@cref}{{[section][2][4]4.2}{[1][26][]26}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Base Motion}{27}{section.4.3}\protected@file@percent }
+\newlabel{sec:twin_motion}{{4.3}{27}{Base Motion}{section.4.3}{}}
+\newlabel{sec:twin_motion@cref}{{[section][3][4]4.3}{[1][27][]27}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.1}Physical Wheel Simulation}{27}{subsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.2}Kinematic Planar Motion}{27}{subsection.4.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.3}Differential Drive in Gazebo Harmonic}{27}{subsection.4.3.3}\protected@file@percent }
+\newlabel{sec:twin_motion_harmonic}{{4.3.3}{27}{Differential Drive in Gazebo Harmonic}{subsection.4.3.3}{}}
+\newlabel{sec:twin_motion_harmonic@cref}{{[subsection][3][4,3]4.3.3}{[1][27][]27}}
 \citation{kuhnhenne2026}
 \citation{kuhnhenne2026}
 \citation{kuhnhenne2026}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.4}Motion in Gazebo Harmonic}{29}{subsection.4.4.4}\protected@file@percent }
-\newlabel{sec:twin_motion_harmonic}{{4.4.4}{29}{Motion in Gazebo Harmonic}{subsection.4.4.4}{}}
-\newlabel{sec:twin_motion_harmonic@cref}{{[subsection][4][4,4]4.4.4}{[1][28][]29}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.5}Migration to ROS 2 Jazzy and Gazebo Harmonic}{29}{section.4.5}\protected@file@percent }
-\newlabel{sec:twin_migration}{{4.5}{29}{Migration to ROS 2 Jazzy and Gazebo Harmonic}{section.4.5}{}}
-\newlabel{sec:twin_migration@cref}{{[section][5][4]4.5}{[1][29][]29}}
+\citation{tminiplus}
 \citation{ballardini2014ira}
-\citation{rep103}
-\@writefile{toc}{\contentsline {section}{\numberline {4.6}Sensor Simulation}{30}{section.4.6}\protected@file@percent }
-\newlabel{sec:twin_sensors}{{4.6}{30}{Sensor Simulation}{section.4.6}{}}
-\newlabel{sec:twin_sensors@cref}{{[section][6][4]4.6}{[1][29][]30}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.1}Dual LiDAR}{30}{subsection.4.6.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Simulated LiDAR configuration.}}{30}{table.caption.37}\protected@file@percent }
-\newlabel{tab:lidar_sim}{{4.3}{30}{Simulated LiDAR configuration}{table.caption.37}{}}
-\newlabel{tab:lidar_sim@cref}{{[table][3][4]4.3}{[1][30][]30}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.2}RGB-D Camera}{30}{subsection.4.6.2}\protected@file@percent }
-\newlabel{sec:twin_camera}{{4.6.2}{30}{RGB-D Camera}{subsection.4.6.2}{}}
-\newlabel{sec:twin_camera@cref}{{[subsection][2][4,6]4.6.2}{[1][30][]30}}
-\@writefile{toc}{\contentsline {paragraph}{Image orientation.}{31}{section*.38}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Simulated camera image in \texttt  {rqt\_image\_view}. Before the correction, the image appeared upright only with the viewer rotated by 90$^\circ $; afterwards the 640$\times $480 image is upright.}}{31}{figure.caption.39}\protected@file@percent }
-\newlabel{fig:camera_orientation}{{4.2}{31}{Simulated camera image in \ros {rqt\_image\_view}. Before the correction, the image appeared upright only with the viewer rotated by 90$^\circ $; afterwards the 640$\times $480 image is upright}{figure.caption.39}{}}
-\newlabel{fig:camera_orientation@cref}{{[figure][2][4]4.2}{[1][31][]31}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6.3}IMU, Odometry and Ground Truth}{31}{subsection.4.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Migration to ROS 2 Jazzy and Gazebo Harmonic}{28}{section.4.4}\protected@file@percent }
+\newlabel{sec:twin_migration}{{4.4}{28}{Migration to ROS 2 Jazzy and Gazebo Harmonic}{section.4.4}{}}
+\newlabel{sec:twin_migration@cref}{{[section][4][4]4.4}{[1][28][]28}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.5}Sensor Simulation}{28}{section.4.5}\protected@file@percent }
+\newlabel{sec:twin_sensors}{{4.5}{28}{Sensor Simulation}{section.4.5}{}}
+\newlabel{sec:twin_sensors@cref}{{[section][5][4]4.5}{[1][28][]28}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5.1}LiDARs}{28}{subsection.4.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Configuration of the simulated LiDARs.}}{29}{table.caption.35}\protected@file@percent }
+\newlabel{tab:lidar_sim}{{4.2}{29}{Configuration of the simulated LiDARs}{table.caption.35}{}}
+\newlabel{tab:lidar_sim@cref}{{[table][2][4]4.2}{[1][28][]29}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5.2}RGB-D Camera}{29}{subsection.4.5.2}\protected@file@percent }
+\newlabel{sec:twin_camera}{{4.5.2}{29}{RGB-D Camera}{subsection.4.5.2}{}}
+\newlabel{sec:twin_camera@cref}{{[subsection][2][4,5]4.5.2}{[1][28][]29}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Image of the simulated camera in \texttt  {rqt\_image\_view} before and after the orientation correction.}}{29}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:camera_orientation}{{4.2}{29}{Image of the simulated camera in \ros {rqt\_image\_view} before and after the orientation correction}{figure.caption.36}{}}
+\newlabel{fig:camera_orientation@cref}{{[figure][2][4]4.2}{[1][29][]29}}
 \citation{kuhnhenne2026}
-\@writefile{toc}{\contentsline {section}{\numberline {4.7}Simulation World}{32}{section.4.7}\protected@file@percent }
-\newlabel{sec:twin_world}{{4.7}{32}{Simulation World}{section.4.7}{}}
-\newlabel{sec:twin_world@cref}{{[section][7][4]4.7}{[1][32][]32}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.8}Simulation Speed}{32}{section.4.8}\protected@file@percent }
-\newlabel{sec:sim_speed}{{4.8}{32}{Simulation Speed}{section.4.8}{}}
-\newlabel{sec:sim_speed@cref}{{[section][8][4]4.8}{[1][32][]32}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.9}Pipeline Scripts}{32}{section.4.9}\protected@file@percent }
-\newlabel{sec:pipelines}{{4.9}{32}{Pipeline Scripts}{section.4.9}{}}
-\newlabel{sec:pipelines@cref}{{[section][9][4]4.9}{[1][32][]32}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5.3}IMU, Odometry and Ground Truth}{30}{subsection.4.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.6}Simulation World}{30}{section.4.6}\protected@file@percent }
+\newlabel{sec:twin_world}{{4.6}{30}{Simulation World}{section.4.6}{}}
+\newlabel{sec:twin_world@cref}{{[section][6][4]4.6}{[1][30][]30}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.7}Running the Twin}{30}{section.4.7}\protected@file@percent }
+\newlabel{sec:twin_running}{{4.7}{30}{Running the Twin}{section.4.7}{}}
+\newlabel{sec:twin_running@cref}{{[section][7][4]4.7}{[1][30][]30}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7.1}Simulation Start-Up}{30}{subsection.4.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7.2}Pipeline Scripts}{30}{subsection.4.7.2}\protected@file@percent }
+\newlabel{sec:pipelines}{{4.7.2}{30}{Pipeline Scripts}{subsection.4.7.2}{}}
+\newlabel{sec:pipelines@cref}{{[subsection][2][4,7]4.7.2}{[1][30][]30}}
 \citation{kuhnhenne2026}
-\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Pipeline scripts of the digital twin.}}{33}{table.caption.40}\protected@file@percent }
-\newlabel{tab:pipelines}{{4.4}{33}{Pipeline scripts of the digital twin}{table.caption.40}{}}
-\newlabel{tab:pipelines@cref}{{[table][4][4]4.4}{[1][33][]33}}
-\@writefile{toc}{\contentsline {paragraph}{Use with the physical robot's software.}{33}{section*.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4.10}Simulated Audio (Optional)}{33}{section.4.10}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Gazebo sensor frames and the URDF frames they are mapped to.}}{31}{table.caption.37}\protected@file@percent }
+\newlabel{tab:frame_alias}{{4.3}{31}{Gazebo sensor frames and the URDF frames they are mapped to}{table.caption.37}{}}
+\newlabel{tab:frame_alias@cref}{{[table][3][4]4.3}{[1][30][]31}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Pipeline scripts of the digital twin.}}{31}{table.caption.38}\protected@file@percent }
+\newlabel{tab:pipelines}{{4.4}{31}{Pipeline scripts of the digital twin}{table.caption.38}{}}
+\newlabel{tab:pipelines@cref}{{[table][4][4]4.4}{[1][31][]31}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7.3}Simulation Speed}{31}{subsection.4.7.3}\protected@file@percent }
+\newlabel{sec:sim_speed}{{4.7.3}{31}{Simulation Speed}{subsection.4.7.3}{}}
+\newlabel{sec:sim_speed@cref}{{[subsection][3][4,7]4.7.3}{[1][31][]31}}
+\citation{kuhnhenne2026}
 \bibstyle{ieeetr}
 \bibdata{references}
+\@writefile{toc}{\contentsline {section}{\numberline {4.8}Audio Monitoring Tools}{32}{section.4.8}\protected@file@percent }
+\newlabel{sec:twin_audio}{{4.8}{32}{Audio Monitoring Tools}{section.4.8}{}}
+\newlabel{sec:twin_audio@cref}{{[section][8][4]4.8}{[1][31][]32}}
+\@writefile{toc}{\contentsline {paragraph}{Playback.}{32}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Live frequency analysis.}{32}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Offline analysis.}{32}{section*.42}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Window of \texttt  {fft\_monitor} with the robot close to source S1: spectrum with the detected peaks and the tones of each source as dashed lines (top), and spectrogram of the last 40\,s (bottom).}}{33}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:fft_monitor}{{4.3}{33}{Window of \ros {fft\_monitor} with the robot close to source S1: spectrum with the detected peaks and the tones of each source as dashed lines (top), and spectrogram of the last 40\,s (bottom)}{figure.caption.41}{}}
+\newlabel{fig:fft_monitor@cref}{{[figure][3][4]4.3}{[1][32][]33}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Waterfall plot of a recorded drive past the three sources S0--S2, created by \texttt  {acoustic\_waterfall}. The highest level of each source's band is marked.}}{33}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:waterfall}{{4.4}{33}{Waterfall plot of a recorded drive past the three sources S0--S2, created by \ros {acoustic\_waterfall}. The highest level of each source's band is marked}{figure.caption.43}{}}
+\newlabel{fig:waterfall@cref}{{[figure][4][4]4.4}{[1][32][]33}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Band plots of the same drive: spectrogram with the selected bands (top), band level over time with the loudest point of each band (middle), and band level over the distance to the band's source (bottom).}}{34}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:bands}{{4.5}{34}{Band plots of the same drive: spectrogram with the selected bands (top), band level over time with the loudest point of each band (middle), and band level over the distance to the band's source (bottom)}{figure.caption.44}{}}
+\newlabel{fig:bands@cref}{{[figure][5][4]4.5}{[1][32][]34}}
 \bibcite{yahboom_m3pro}{1}
 \bibcite{kuhnhenne2026}{2}
 \bibcite{tao2019digital}{3}
@@ -377,4 +386,4 @@
 \bibcite{tminiplus}{41}
 \bibcite{orbbec_dabai}{42}
 \bibcite{yahboom_study}{43}
-\gdef \@abspage@last{47}
+\gdef \@abspage@last{46}

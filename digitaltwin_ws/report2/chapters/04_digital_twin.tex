@@ -1,30 +1,61 @@
-\chapter{Digital Twin Design and Implementation}
+\chapter{Design and Implementation of the Digital Twin}
 \label{ch:twin}
 
-This chapter describes how the digital twin of the M3~Pro was built: the requirements it must meet, the robot model, the simulation of the base motion and the sensors, and the scripts that make each pipeline reproducible.
+This chapter describes how the digital twin of the ROSMASTER M3~Pro was designed and built. It starts with the design goals and the overall architecture, followed by the robot model, the simulation of the base motion and of the sensors, and the simulation world. The last sections describe how the twin is started and used in practice, and the audio monitoring tools developed on top of it.
 
-\section{Requirements}
-\label{sec:twin_requirements}
-The twin was designed to meet four requirements:
-\begin{enumerate}[label=\textbf{R\arabic*}]
-  \item \textbf{Same interface.} All topics in \cref{tab:robot_topics} exist with the same names, message types and frame conventions, so that the manufacturer's nodes and new nodes run unchanged in simulation and on hardware.
-  \item \textbf{Same sensors.} Two LiDARs at the real mounting positions, an RGB-D camera, an IMU and wheel odometry, with ranges and rates close to the physical sensors.
-  \item \textbf{Same motion.} The base accepts $(v_x, v_y, \omega_z)$ commands on \ros{/cmd\_vel}, including lateral motion.
-  \item \textbf{Measurable.} The true pose of the robot is available, so that odometry, maps and localization can be evaluated quantitatively.
-\end{enumerate}
-
-\section{Architecture}
+\section{Design Goals and Architecture}
 \label{sec:twin_architecture}
-\Cref{fig:sw_pipeline} shows the architecture of the twin. Compared with the physical robot (\cref{fig:hw_pipeline}), the driver, serial link, control board and motors are replaced by a Gazebo motion plugin, and the physical sensors by simulated sensors defined in the URDF. Everything downstream of the sensor topics (sensor fusion, SLAM and Nav2) is the same software that runs on the real robot.
+The starting point was the manufacturer's software, which cannot run without the robot hardware. When only the robot description was started, the model could be displayed in RViz2, but no sensor topics existed and velocity commands on \ros{/cmd\_vel} had no receiver, because the drivers that talk to the control board were missing. A first temporary node that simply integrated the velocity commands made the model move in RViz2, but it produced neither sensor data nor realistic motion (Appendix~A). A physics simulation of the complete robot was therefore needed.
+
+The twin was designed with four goals. First, it must provide the same software interface as the physical robot: every topic in \cref{tab:robot_topics} must exist with the same name, message type and coordinate frame, so that the same software can run in simulation and on the hardware. Second, it must reproduce the robot's sensors, the two LiDARs at their real mounting positions, the RGB-D camera, the IMU and the wheel odometry, with ranges and rates close to the real ones. Third, it must reproduce the robot's motion in response to velocity commands. Fourth, it must provide the true pose of the robot, so that odometry, maps and localization can be evaluated quantitatively.
+
+\Cref{fig:twin_architecture} shows the resulting architecture. Gazebo replaces the robot hardware: a drive system moves the robot in response to \ros{/cmd\_vel}, and simulated sensors generate the sensor data. The bridge \ros{ros\_gz\_bridge} publishes this data on the topics of the physical robot. Everything downstream of these topics, scan merging, sensor fusion, SLAM, localization and Nav2, is the same software that is used on the real robot (\cref{fig:hw_pipeline}).
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\linewidth]{sw_pipeline}
-\caption{Architecture of the digital twin. Gazebo replaces the robot hardware; the sensor topics feed the same fusion, SLAM and navigation software as on the physical robot.}
-\label{fig:sw_pipeline}
+\begin{tikzpicture}[>=stealth, font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=0.8cm, fill=white},
+  topic/.style={font=\ttfamily\scriptsize, align=left}]
+  % Gazebo block
+  \node[draw, dashed, rounded corners=3pt, minimum width=4.2cm, minimum height=5.6cm, label={[font=\footnotesize\bfseries]below:Gazebo Harmonic}] (gz) at (0,0) {};
+  \node[box, minimum width=3.6cm] (drive) at (0,2.0) {Drive system\\(DiffDrive, odometry)};
+  \node[box, minimum width=3.6cm] (lidar) at (0,0.75) {2 GPU LiDARs};
+  \node[box, minimum width=3.6cm] (cam) at (0,-0.35) {RGB-D camera};
+  \node[box, minimum width=3.6cm] (imu) at (0,-1.35) {IMU};
+  \node[box, minimum width=3.6cm] (pose) at (0,-2.35) {Pose publisher};
+  % bridge
+  \node[box, minimum height=5.2cm, minimum width=1.2cm] (bridge) at (3.3,0) {\rotatebox{90}{\ros{ros\_gz\_bridge}}};
+  % topics
+  \node[topic, anchor=west] (t_odom) at (4.3,2.0) {/odom\_raw};
+  \node[topic, anchor=west] (t_scan) at (4.3,0.75) {/scan0, /scan1};
+  \node[topic, anchor=west] (t_cam) at (4.3,-0.35) {/camera/color/...\\/camera/depth/...};
+  \node[topic, anchor=west] (t_imu) at (4.3,-1.35) {/imu/data\_raw};
+  \node[topic, anchor=west] (t_gt) at (4.3,-2.35) {/ground\_truth/...};
+  % processing
+  \node[box] (merge) at (8.4,0.75) {Scan merger\\$\rightarrow$ \ros{/scan}};
+  \node[box] (ekf) at (8.4,2.0) {EKF\\$\rightarrow$ \ros{/odom}};
+  \node[box, minimum width=2.6cm] (nav) at (11.3,0.75) {SLAM,\\localization,\\Nav2};
+  \node[box] (eval) at (8.4,-2.35) {Evaluation only};
+  \foreach \s in {drive,lidar,cam,imu,pose} \draw[->] (\s.east) -- (\s.east -| bridge.west);
+  \draw[->] (bridge.east |- t_odom) -- (t_odom.west);
+  \draw[->] (bridge.east |- t_scan) -- (t_scan.west);
+  \draw[->] (bridge.east |- t_cam) -- (t_cam.west);
+  \draw[->] (bridge.east |- t_imu) -- (t_imu.west);
+  \draw[->] (bridge.east |- t_gt) -- (t_gt.west);
+  \draw[->] (t_scan.east) -- (merge.west);
+  \draw[->] (t_odom.east) -- (t_odom.east -| ekf.west);
+  \draw[->] (t_imu.east) -| (7.2,1.75) -- (7.2,1.75 -| ekf.west);
+  \draw[->] (merge.east) -- (nav.west);
+  \draw[->] (ekf.east) -| ($(nav.north)+(-0.4,0)$);
+  \draw[->] (t_cam.east) -| ($(nav.south)+(-0.4,0)$);
+  \draw[->] (t_gt.east) -- (eval.west);
+  \draw[->] (nav.north) |- (0,3.3) node[pos=0.75, above] {\ros{/cmd\_vel}} -- (drive.north);
+\end{tikzpicture}
+\caption{Architecture of the digital twin. Gazebo replaces the robot hardware, and the bridge publishes the simulated data on the topics of the physical robot. Scan merging, the EKF, SLAM, localization and Nav2 are the same software as on the real robot. The true pose is used only for evaluation.}
+\label{fig:twin_architecture}
 \end{figure}
 
-The simulation software is kept in a separate workspace, \ros{digitaltwin\_ws}, while the manufacturer's original software is kept unchanged in \ros{realworld\_ws} as a reference. \Cref{tab:workspace} summarizes the structure of \ros{digitaltwin\_ws}.
+The simulation software is kept in its own workspace, \ros{digitaltwin\_ws}, while the manufacturer's software is kept unchanged in a second workspace, \ros{realworld\_ws}, as a reference. \Cref{tab:workspace} summarizes the structure of \ros{digitaltwin\_ws}.
 
 \begin{table}[ht]
 \centering
@@ -34,35 +65,107 @@ The simulation software is kept in a separate workspace, \ros{digitaltwin\_ws}, 
 \toprule
 Folder & Content \\
 \midrule
-\ros{src/description/} & Robot model \ros{yahboom\_M3Pro\_description}: URDF/Xacro, meshes, Gazebo world, launch files \\
+\ros{src/description/} & Robot model \ros{yahboom\_M3Pro\_description}: URDF/Xacro files, meshes, Gazebo worlds, launch files \\
 \ros{src/lidar/} & \ros{ira\_laser\_tools} for merging the two LiDAR scans \\
-\ros{src/slam/} & SLAM configuration (\ros{slam\_engine}) and saved maps \\
+\ros{src/slam/} & SLAM configurations (\ros{slam\_engine}) and saved maps \\
 \ros{src/M3Pro\_navigation/} & Nav2 configuration and launch files \\
-\ros{pipelines/} & One script per experiment, named \ros{<task>\_<method>\_<sensors>.sh} \\
+\ros{src/sim\_audio/} & Simulated microphone audio and audio monitoring tools \\
+\ros{pipelines/} & One start script per experiment \\
 \ros{docs/} & One Markdown document per implemented feature \\
-\ros{report/} & This thesis (LaTeX) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Simulation Bring-Up}
-\label{sec:twin_bringup}
-The launch file \ros{gazebo\_display.launch.py} starts the complete simulation in a fixed order:
-\begin{enumerate}
-  \item It sets \ros{GZ\_SIM\_RESOURCE\_PATH}, so that Gazebo can resolve the \ros{package://} mesh paths of the URDF.
-  \item It includes \ros{rsp.launch.py}, which processes \ros{M3Pro.urdf.xacro} and publishes the result on \ros{robot\_description} through \ros{robot\_state\_publisher}.
-  \item It starts \ros{gz sim} with the maze world.
-  \item After a delay that lets Gazebo load the world, \ros{ros\_gz\_sim create} reads \ros{robot\_description} and spawns the robot 0.05\,m above the ground at the origin.
-  \item It starts \ros{joint\_state\_publisher} for the passive joints (wheels, camera, arm), so that RViz2 can resolve the full TF tree.
-  \item It starts \ros{ros\_gz\_bridge} and \ros{ros\_gz\_image} to bridge the sensor topics to ROS~2, together with the frame aliases described below.
-\end{enumerate}
-Because \ros{yahboom\_M3Pro\_description} is a Python package, every folder needed at run time (\ros{worlds/}, \ros{config/}, \ros{launch/}) had to be listed explicitly in the \ros{data\_files} of \ros{setup.py}; otherwise \ros{colcon build} does not install it and the launch file cannot find it.
+\section{Robot Model}
+\label{sec:twin_model}
+The twin is based on the robot description supplied by the manufacturer in the package \ros{yahboom\_M3Pro\_description}. It was exported from a CAD model and contains the meshes, masses and inertias of all links, but it was intended for visualization and had to be corrected before it could be simulated. Two mesh references used a wrong package name, so that the model did not load in RViz2 (Appendix~A). The four wheel joints were defined as revolute joints with lower and upper limits of zero, which fixes the wheels in place; they were changed to continuous joints, which allow unlimited rotation. Finally, the arm base joint was placed at a height of zero, which put the arm inside the chassis. Its height was set to 0.191\,m, derived from the vertex coordinates of the chassis mesh.
 
-\paragraph{Frame aliasing.} Gazebo Harmonic writes sensor frame names as \ros{<model>/<link>/<sensor>} into the bridged message headers, while \ros{robot\_state\_publisher} uses the plain URDF link names. Static identity transforms map the Gazebo names back to the URDF frames expected by the rest of the stack (\cref{tab:frame_alias}). Because Gazebo merges the zero-inertia root link into its child, the IMU declared on \ros{base\_link} appears under \ros{base\_footprint}.
+The simulation-specific parts of the model are kept in separate Xacro files, each with one purpose: the drive, the wheel friction, the LiDARs, the camera, the IMU and the ground-truth pose. The main file, \ros{M3Pro.urdf.xacro}, includes them. This keeps the manufacturer's geometry separate from the additions made for the simulation.
+
+\section{Base Motion}
+\label{sec:twin_motion}
+Reproducing the motion of the mecanum base turned out to be the most difficult part of the twin. Three approaches were used over the course of the project.
+
+\subsection{Physical Wheel Simulation}
+The physically most faithful approach is to drive the four wheel joints individually, using the \ros{mecanum\_drive\_controller} of \ros{ros2\_control}, and to let the physics engine produce the motion of the chassis from the contact between wheels and ground. This approach was implemented first, and the controller produced correct wheel speeds. The chassis, however, did not move as expected. Gazebo models the wheel--ground contact as friction at a contact point and cannot represent the angled rollers of a mecanum wheel, so a simulated wheel cannot generate the diagonal force of a real one (Section~\ref{sec:mecanum}). This is a limitation of the physics engine rather than of the configuration, and the approach was abandoned.
+
+\subsection{Kinematic Planar Motion}
+In the first version of the twin, which used Gazebo Classic, the base was therefore moved kinematically with the plugin \ros{libgazebo\_ros\_planar\_move}. The plugin applies the commanded planar velocity $(v_x, v_y, \omega_z)$ directly to the chassis, without modelling the rollers. The resulting motion was holonomic: forward and lateral motion, diagonal motion and rotation on the spot were all verified with commands on \ros{/cmd\_vel}.
+
+With a kinematic drive, the wheels are passive bodies that are dragged along with the chassis. With Gazebo's default wheel friction ($\mu = 1$), they stuck to the ground when the robot accelerated, and together with the high centre of mass of the base, this made the chassis tip backwards. With friction close to zero, the tipping disappeared, but the robot slid sideways and no longer followed the commanded velocity. A friction coefficient of $\mu = 0.5$ for all four wheels avoided both effects and was kept. It is an empirically tuned simulation parameter, not a physical friction coefficient.
+
+\subsection{Differential Drive in Gazebo Harmonic}
+\label{sec:twin_motion_harmonic}
+After the migration to Gazebo Harmonic (Section~\ref{sec:twin_migration}), the planar-move plugin of Gazebo Classic was no longer available. In the current twin, the base is driven by Gazebo Harmonic's differential-drive system, applied to all four wheel joints, with a wheel separation of 0.293\,m and a wheel radius of 0.04\,m. The system publishes the wheel odometry at 50\,Hz, which is bridged to \ros{/odom\_raw}, the topic of the physical robot.
+
+A differential-drive system only uses the forward velocity $v_x$ and the yaw rate $\omega_z$ of a command and ignores the lateral velocity $v_y$. The current twin therefore moves like a skid-steer robot: it can drive forward and backward and turn, but it cannot move sideways. The navigation configuration is set up accordingly, with lateral velocity disabled in the controller and the differential motion model in AMCL (Chapter~6). The same configuration is used by Kuhnhenne \cite{kuhnhenne2026} with this twin. For the mapping and localization pipelines compared in this thesis, the restriction is not critical, because all of them run on the same base and its odometry. Restoring holonomic motion in Gazebo Harmonic, for example with its mecanum-drive system, is left for future work (Chapter~8).
+
+\section{Migration to ROS 2 Jazzy and Gazebo Harmonic}
+\label{sec:twin_migration}
+The twin was first built for ROS~2 Humble and Gazebo Classic, the versions supplied with the robot. It was later migrated to ROS~2 Jazzy and Gazebo Harmonic, which are also used for the updated software of the physical robot \cite{kuhnhenne2026}. In Gazebo Harmonic, the simulator runs independently of ROS~2, so the migration changed how the robot is connected to ROS. The sensors were redefined as native Gazebo sensors, and their data is passed to ROS~2 by \ros{ros\_gz\_bridge} and, for images, \ros{ros\_gz\_image}. All bridged topics are remapped explicitly to the topic names of the physical robot. The robot is spawned with \ros{ros\_gz\_sim create}, which reads the robot description from its ROS topic. Finally, the odometry transform published by Gazebo can be switched off, so that an EKF can publish it instead, as on the physical robot (Chapter~5). Kuhnhenne \cite{kuhnhenne2026}, who uses the migrated twin, also describes the migration.
+
+% TODO: add one sentence stating which parts of the migration were done by you and which by Kuhnhenne.
+
+\section{Sensor Simulation}
+\label{sec:twin_sensors}
+\subsection{LiDARs}
+The two LiDARs are simulated as Gazebo GPU LiDAR sensors on the frames \ros{laser0\_frame} and \ros{laser1\_frame}, at the mounting positions of the physical robot, diagonally opposite on the chassis (\cref{fig:robot_lidar_layout}). \Cref{tab:lidar_sim} lists their configuration, which follows the data sheet of the T-Mini Plus \cite{tminiplus}. Each sensor publishes a 360$^\circ$ scan on \ros{/scan0} or \ros{/scan1}.
 
 \begin{table}[ht]
 \centering
-\caption{Gazebo sensor frames and the URDF frames they are aliased to.}
+\caption{Configuration of the simulated LiDARs.}
+\label{tab:lidar_sim}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Property & Value \\
+\midrule
+Position of \ros{laser0\_frame} $(x, y, z)$ & $(-0.116, 0.092, 0.125)$\,m (rear left) \\
+Position of \ros{laser1\_frame} $(x, y, z)$ & $(0.108, -0.091, 0.125)$\,m (front right) \\
+Angular resolution & 1$^\circ$ (360 samples per revolution) \\
+Range & 0.05--12\,m \\
+Update rate & 10\,Hz \\
+Noise & Gaussian, $\sigma = 0.01$\,m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two scans are merged by the \ros{laserscan\_multi\_merger} node of \ros{ira\_laser\_tools} \cite{ballardini2014ira}, which is also used on the physical robot. It transforms the points of both scans into the \ros{base\_link} frame and combines them into a single scan with 1$^\circ$ bins, published on \ros{/scan} (\cref{fig:bg_lidar}). The range of the merged scan is limited to 4\,m, which is sufficient for the corridors of the simulation world and removes isolated distant returns.
+
+\subsection{RGB-D Camera}
+\label{sec:twin_camera}
+The manufacturer's robot description contains a camera link with its mesh, but no sensor. A simulated RGB-D camera was added to this link with a resolution of 640$\times$480 pixels, a horizontal field of view of about 60$^\circ$, a depth range of 0.1--10\,m and an update rate of 15\,Hz. Its colour image, depth image and camera intrinsics are remapped to \ros{/camera/color/image\_raw}, \ros{/camera/depth/image\_raw} and \ros{/camera/color/camera\_info}. Because colour and depth come from the same simulated sensor, they share the same intrinsics, so one \ros{camera\_info} topic is valid for both. A separate optical frame, \ros{camera\_color\_optical\_frame}, follows the ROS convention for optical frames (Section~\ref{sec:bg_tf}).
+
+When the camera was used for RTAB-Map, its image turned out to be rotated by 90$^\circ$ (\cref{fig:camera_orientation}). The camera link inherits a roll of 90$^\circ$ from the CAD export, and Gazebo renders a camera along the axes of its link, so the image was rendered on its side. The optical frame was rotated in the same way, so geometric computations remained consistent, but the image did not match that of the real camera. The roll was undone by an additional pose inside the sensor definition, and the rotation of the optical frame was corrected so that, combined with the link rotation, it follows the ROS convention exactly.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{camera_before}\caption{Before the correction}\end{subfigure}\hfill
+\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{camera_after}\caption{After the correction}\end{subfigure}
+\caption{Image of the simulated camera in \ros{rqt\_image\_view} before and after the orientation correction.}
+\label{fig:camera_orientation}
+\end{figure}
+
+\subsection{IMU, Odometry and Ground Truth}
+The IMU is simulated at 100\,Hz with Gaussian noise ($\sigma = 0.009$) and published on \ros{/imu/data\_raw}; the wheel odometry of the drive system is published on \ros{/odom\_raw}. Both names match the physical robot. Unlike a real IMU, the simulated IMU reports an absolute orientation that does not drift, which has to be taken into account when it is fused with the odometry (Chapter~5).
+
+The true pose of the robot is provided by Gazebo's pose publisher and republished as odometry on \ros{/ground\_truth/M3Pro/odom} by a small node developed by Kuhnhenne \cite{kuhnhenne2026}. It is used only to evaluate the pipelines and never by the navigation software itself.
+
+\section{Simulation World}
+\label{sec:twin_world}
+All experiments use the maze world shown in \cref{fig:bg_gazebo_world}. It measures 20\,m $\times$ 20\,m and is enclosed by four 2\,m high walls. Inside, 36 rectangular blocks, 1\,m high, form corridors and rooms of different sizes. All obstacles stand on the floor, and each has a single plain colour. The floor is a checkerboard of 0.5\,m tiles. Six landmark pillars, each made of two stacked coloured boxes, were added to give the camera more distinctive features. They have no collision geometry, but both the camera and the GPU LiDARs see them, because these sensors work on the rendered scene (Section~\ref{sec:bg_gazebo}).
+
+Apart from the landmarks, the world offers little visual texture: most image features come from the floor pattern, which looks the same in many places. This makes the world a demanding test case for camera-based mapping and localization, as Chapter~5 shows.
+
+\section{Running the Twin}
+\label{sec:twin_running}
+\subsection{Simulation Start-Up}
+The simulation is started by the launch file \ros{gazebo\_display.launch.py}. It first sets the resource path through which Gazebo finds the robot's meshes, then publishes the processed robot description with \ros{robot\_state\_publisher} and starts Gazebo with the maze world. After a short delay, which gives Gazebo time to load the world, the robot is spawned at the origin. Finally, the bridges for the sensor topics are started.
+
+Gazebo Harmonic names sensor frames after the model, link and sensor, for example \ros{M3Pro/laser0\_frame/laser0}, while \ros{robot\_state\_publisher} uses the plain link names of the URDF. Static transforms therefore map each Gazebo sensor frame onto the corresponding URDF frame (\cref{tab:frame_alias}), so that the bridged sensor data fits into the TF tree of \cref{fig:tf_tree}.
+
+\begin{table}[ht]
+\centering
+\caption{Gazebo sensor frames and the URDF frames they are mapped to.}
 \label{tab:frame_alias}
 \begin{tabular}{@{}ll@{}}
 \toprule
@@ -76,135 +179,9 @@ Gazebo frame & URDF frame \\
 \end{tabular}
 \end{table}
 
-One rule was followed for the world file: it is only saved from the Gazebo GUI while no robot is spawned. Otherwise Gazebo stores a static copy of the robot in the world, which conflicts with the dynamic spawn of the next launch.
-
-\section{Robot Model}
-\label{sec:twin_model}
-The twin is based on the URDF supplied by the manufacturer in \ros{yahboom\_M3Pro\_description}, which was exported from SolidWorks and contains the meshes, link masses and inertias. Several errors had to be corrected before it could be simulated:
-\begin{itemize}
-  \item \textbf{Package paths.} Two mesh references used a wrong package name, so the model did not load in RViz2 (Appendix~\ref{app:rviz}).
-  \item \textbf{Wheel joints.} The wheel joints were defined as revolute joints with lower and upper limits of zero and zero effort and velocity limits, which fixes the wheel in place. A revolute joint with limits of $\pm 1$\,rad would allow only about $114.6^\circ$ of rotation. All four wheel joints were changed to \emph{continuous} joints with effort and velocity limits of 10, which allow unlimited rotation in both directions.
-  \item \textbf{Arm base height.} The \ros{arm\_base\_Joint} was placed at $z = 0$, which put the arm inside the chassis. Its height was set to $z = 0.191$\,m, derived from the vertex coordinates of the chassis mesh.
-\end{itemize}
-
-The model is organized into small Xacro files, each with one responsibility (base motion, wheel friction, LiDARs, camera), which are included and instantiated in the main file \ros{M3Pro.urdf.xacro}.
-
-\section{Base Motion}
-\label{sec:twin_motion}
-\subsection{Physical Mecanum Simulation with ros2\_control}
-The physically correct way to simulate a mecanum base is to actuate the four wheel joints with \ros{ros2\_control}'s \ros{mecanum\_drive\_controller} and let the physics engine produce the net motion from the wheel--ground contact. This approach was implemented first. Several problems had to be solved before the controller reached the active state and produced correct wheel velocity commands: the wheel joints had to be continuous, XML comments containing \texttt{--} had to be removed from \ros{robot\_description} because they broke the argument parser of \ros{gazebo\_ros2\_control}, the clock plugin had to be loaded so that simulation time advanced, and the wheel collision meshes had to be replaced by simple cylinders with friction parameters.
-
-Even then, the chassis did not translate. Gazebo models wheel--ground contact as point friction and cannot represent the angled rollers of a mecanum wheel, so plain cylinders cannot produce the diagonal force that a real mecanum wheel generates. This is a limitation of the physics engine, not of the configuration, and the approach was abandoned.
-
-\subsection{Kinematic Planar Motion in Gazebo Classic}
-The base was therefore driven kinematically with the Gazebo Classic plugin \ros{libgazebo\_ros\_planar\_move}, which subscribes to \ros{/cmd\_vel} and applies the commanded planar velocity $(v_x, v_y, \omega_z)$ directly to the chassis. Roller contact is not modelled, but the resulting motion is holonomic, as required by R3. Forward and backward motion, lateral motion and rotation in place were verified by publishing commands on \ros{/cmd\_vel}. The plugin also publishes odometry and the \ros{odom}$\rightarrow$\ros{base\_link} transform.
-
-\subsection{Wheel Friction}
-With Gazebo's default friction ($\mu_1 = \mu_2 = 1$), the chassis reared up when the robot accelerated. Under a kinematic drive the wheels are passive collision bodies: the plugin moves the chassis, while the wheels stick to the ground. Together with the high, rearward centre of mass of the base link, this produced a pitch torque. Increasing the wheel mass does not help, because mass is not the cause. The friction coefficients of all four wheels were first reduced to near zero. This removed the tipping, but the robot then slid sideways and did not track the commanded velocity cleanly, especially for lateral and combined motions.
-
-Values between the two extremes were tested, and $\mu_1 = \mu_2 = 0.50$ (\ros{M3Pro.wheel\_friction.xacro}) was kept: it prevents the sliding without bringing back the tipping. This value is an empirically tuned simulation parameter that depends on the model's mass distribution, collision geometry and physics settings; it is not a physical friction coefficient.
-
-\subsection{Motion in Gazebo Harmonic}
-\label{sec:twin_motion_harmonic}
-After the migration to ROS~2 Jazzy and Gazebo Harmonic (Section~\ref{sec:twin_migration}), the Classic plugin was no longer available. The base is now driven by Gazebo Harmonic's \ros{DiffDrive} system (\ros{gz-sim-diff-drive-system}) on all four wheel joints, with a wheel separation of 0.293\,m, a wheel radius of 0.04\,m and odometry published at 50\,Hz. The odometry is bridged to \ros{/odom\_raw}, the topic name of the physical robot. The \ros{odom}$\rightarrow$\ros{base\_footprint} transform is either bridged from Gazebo or, in the RTAB-Map pipelines, published by an EKF instead (\ros{bridge\_tf:=false}, Section~\ref{sec:ekf}).
-
-\ros{DiffDrive} reads only the forward velocity $v_x$ and the yaw rate $\omega_z$ from \ros{/cmd\_vel}; it ignores the lateral velocity $v_y$. \textbf{In its current state, the twin therefore moves like a skid-steer robot and does not reproduce the holonomic motion of the physical robot.} Requirement R3 is met by the Gazebo Classic version but not by the current Harmonic version. The Nav2 configuration currently reflects this: lateral velocity is disabled in the controller, and AMCL uses the differential motion model (Section~\ref{sec:nav_amcl}). Kuhnhenne's thesis \cite{kuhnhenne2026}, which uses the same Harmonic twin, describes the same plugin and also sets $v_y = 0$.
-
-\todo{Decide how to handle the missing lateral motion. Option A: restore holonomic motion, e.g.\ with Gazebo Harmonic's \ros{MecanumDrive} system or the \ros{VelocityControl} system on the base link, and set \ros{max\_vel\_y} and \ros{OmniMotionModel} again in \ros{yahboom\_M3Pro.yaml} (both were set in the repository until the commit of 30~Sep~2026). Then the holonomic experiment in Section~\ref{sec:exp_holonomic} becomes possible. Option B: keep \ros{DiffDrive}, state this as a limitation, and remove the holonomic claims from the title, abstract and research questions.}
-
-\section{Migration to ROS 2 Jazzy and Gazebo Harmonic}
-\label{sec:twin_migration}
-The twin was first built for ROS~2 Humble and Gazebo Classic, matching the software supplied with the robot. It was later migrated to ROS~2 Jazzy and Gazebo Harmonic, the combination used by the updated software of the physical robot \cite{kuhnhenne2026}. The main changes were:
-\begin{itemize}
-  \item Sensors are defined as native Gazebo sensors and bridged to ROS~2 with \ros{ros\_gz\_bridge} and \ros{ros\_gz\_image}, instead of ROS plugins inside Gazebo.
-  \item Bridged topics are explicitly remapped to the topic names of the physical robot (\cref{tab:robot_topics}).
-  \item The robot is spawned by \ros{ros\_gz\_sim create}, which reads the \ros{robot\_description} topic.
-  \item Gazebo's own odometry transform can be disabled (\ros{bridge\_tf:=false}), so that an EKF can publish \ros{odom}$\rightarrow$\ros{base\_footprint} instead (Section~\ref{sec:ekf}).
-\end{itemize}
-
-\todo{Describe here only the migration steps you carried out yourself and cite \cite{kuhnhenne2026} for the rest (see the contribution statement in Chapter~\ref{ch:intro}).}
-
-\section{Sensor Simulation}
-\label{sec:twin_sensors}
-\subsection{Dual LiDAR}
-The two LiDARs are defined in \ros{M3Pro.lidar\_links.xacro} as Gazebo \ros{gpu\_lidar} sensors on the frames \ros{laser0\_frame} and \ros{laser1\_frame}, placed at the mounting positions of the physical robot, diagonally opposite on the chassis (\cref{tab:lidar_sim}). Each publishes a 360$^\circ$ \ros{LaserScan} on \ros{/scan0} and \ros{/scan1}.
-
-\begin{table}[ht]
-\centering
-\caption{Simulated LiDAR configuration.}
-\label{tab:lidar_sim}
-\begin{tabular}{@{}ll@{}}
-\toprule
-Property & Value \\
-\midrule
-\ros{laser0\_frame} position $(x, y, z)$ & $(-0.116, 0.092, 0.125)$\,m \\
-\ros{laser1\_frame} position $(x, y, z)$ & $(0.108, -0.091, 0.125)$\,m \\
-Horizontal samples & 360 per revolution (1$^\circ$) \\
-Range & 0.05--12.0\,m \\
-Update rate & 10\,Hz (simulation time) \\
-Noise & Gaussian, $\sigma = 0.01$\,m \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Because \ros{gpu\_lidar} works on the rendered scene, it also detects objects that have visual geometry but no collision geometry, such as the landmark pillars of the world (Section~\ref{sec:twin_world}).
-
-The scans are merged with the \ros{laserscan\_multi\_merger} node of \ros{ira\_laser\_tools} \cite{ballardini2014ira}, which was already part of the manufacturer's software. The node transforms the points of both scans into a common frame using TF and re-bins them into a single scan, keeping the nearest return per angular bin. In RViz2, the merged scan covers the regions that each individual scan misses because of the chassis. The merger publishes the combined scan on \ros{/scan}, the topic name used on the physical robot, in the \ros{base\_link} frame with 1$^\circ$ bins and a range of 0.05--4.0\,m (\ros{laserscan\_merge.yaml}). Early versions published on a separate topic, \ros{/scan\_multi}. The manufacturer's additional filter node, \ros{yahboom\_laser\_filter}, is part of the workspace but is not used by any pipeline.
-
-\subsection{RGB-D Camera}
-\label{sec:twin_camera}
-The manufacturer's URDF contains a \ros{Camera} link with mesh and inertia, but no sensor. A simulated RGB-D sensor was added in \ros{M3Pro.camera\_links.xacro} with a resolution of 640$\times$480 pixels, a horizontal field of view of about 60$^\circ$, a clipping range of 0.1--10\,m and an update rate of 15\,Hz. A separate optical frame, \ros{camera\_color\_optical\_frame}, follows the ROS optical convention ($z$ forward, $x$ right, $y$ down) \cite{rep103}.
-
-In Gazebo Classic, the camera used \ros{libgazebo\_ros\_camera}, whose topics appeared under a duplicated namespace (\ros{/camera/camera/...}). In Gazebo Harmonic, the camera was reimplemented as a native \ros{rgbd\_camera} sensor, and its topics are remapped explicitly to the hardware names:
-\begin{itemize}
-  \item \ros{/camera/image} $\rightarrow$ \ros{/camera/color/image\_raw}
-  \item \ros{/camera/depth\_image} $\rightarrow$ \ros{/camera/depth/image\_raw} (32-bit float, metres)
-  \item \ros{/camera/camera\_info} $\rightarrow$ \ros{/camera/color/camera\_info}
-\end{itemize}
-This removed the duplicated namespace. Colour and depth images come from the same sensor with the same resolution and intrinsics, so one \ros{camera\_info} topic is valid for both; point clouds are generated from the depth image where needed (Section~\ref{sec:nav_camera_only}).
-
-\paragraph{Image orientation.} During the RTAB-Map work, the camera image turned out to be rotated by 90$^\circ$ (\cref{fig:camera_orientation}). The \ros{Camera} link inherits a roll of $90^\circ$ (\ros{rpy="1.5708 0 0"}) from the SolidWorks export. Gazebo renders a camera along its link's $+x$ axis with the image's up direction along $+z$, so the image was rendered on its side. The original optical-frame rotation (\ros{rpy="-1.5708 0 -1.5708"}) did not cancel this roll; combined with the link rotation, it produced an optical frame whose $x$ axis pointed down and $y$ axis left. Because image and transform were rotated in the same way, geometric consumers were still self-consistent, but the image did not match that of the real camera. Two corrections were made and verified numerically:
-\begin{enumerate}
-  \item A sensor pose \ros{<pose>0 0 0 -1.5708 0 0</pose>} inside the \ros{<sensor>} block undoes the inherited roll, so the image is rendered upright.
-  \item The optical joints were changed to \ros{rpy="3.14159 -1.5708 0"}, which, combined with the link rotation, gives exactly the REP-103 optical convention.
-\end{enumerate}
-
-\begin{figure}[ht]
-\centering
-\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{camera_before}\caption{Before correction}\end{subfigure}\hfill
-\begin{subfigure}{0.45\linewidth}\centering\includegraphics[width=\linewidth]{camera_after}\caption{After correction}\end{subfigure}
-\caption{Simulated camera image in \ros{rqt\_image\_view}. Before the correction, the image appeared upright only with the viewer rotated by 90$^\circ$; afterwards the 640$\times$480 image is upright.}
-\label{fig:camera_orientation}
-\end{figure}
-
-\subsection{IMU, Odometry and Ground Truth}
-An IMU sensor (\ros{M3Pro.imu.xacro}) runs at 100\,Hz with Gaussian noise ($\sigma = 0.009$) and is bridged to \ros{/imu/data\_raw}; wheel odometry is bridged to \ros{/odom\_raw}. Both names match the physical robot. The Gazebo IMU also reports an absolute orientation that does not drift, unlike a real IMU; this is taken into account in the EKF configuration (Section~\ref{sec:ekf}).
-
-The true pose of the robot is taken from Gazebo's \ros{PosePublisher} system and republished as odometry on \ros{/ground\_truth/M3Pro/odom} by the \ros{ground\_truth\_publisher} node \cite{kuhnhenne2026}. It is used only for evaluation, never by the navigation stack (R4).
-
-\section{Simulation World}
-\label{sec:twin_world}
-All experiments use the world \ros{maze\_visualFeatures.world} (\cref{fig:map_eval}a in Chapter~\ref{ch:experiments}). It is a 20\,m $\times$ 20\,m maze, enclosed by four 2\,m high border walls and divided by 36 rectangular blocks, 1\,m high, that form corridors and rooms. All obstacles stand on the floor; there are no overhanging objects. Each wall and block has a single plain colour, and the floor is a checkerboard of 1600 tiles of 0.5\,m. Six landmark pillars (two stacked coloured boxes of $0.3 \times 0.3 \times 0.8$\,m) were added to give the camera distinctive features. They have no collision geometry, so the robot can drive through them, but both the camera and the rendering-based LiDAR see them. Apart from these landmarks, the obstacle layout is identical to the original \ros{maze.world}.
-
-The world therefore has little visual texture: most features come from the repeating floor pattern, which looks the same in many places. As Chapter~\ref{ch:mapping} shows, this strongly affects the camera-based pipelines.
-
-\todo{Add a screenshot of the maze in Gazebo and of the robot model in Gazebo.}
-
-\section{Simulation Speed}
-\label{sec:sim_speed}
-On the development laptop, the simulation runs at about 0.3$\times$ real time. All sensor rates measured in wall-clock time are reduced by the same factor: wheel odometry at about 16\,Hz instead of 50\,Hz, the camera at about 4.6\,Hz instead of 15\,Hz and the LiDARs at about 3.3\,Hz instead of 10\,Hz. Because all rates scale together, the cause is the simulation speed, not an individual sensor. All nodes use simulation time (\ros{use\_sim\_time:=true}), so SLAM and Nav2 see correct timing; experiments simply take about three times longer in wall-clock time.
-
-\section{Pipeline Scripts}
+\subsection{Pipeline Scripts}
 \label{sec:pipelines}
-Each pipeline (for example LiDAR mapping) needs several processes started in the right order: Gazebo, the scan merger, the SLAM or localization node, Nav2 and RViz2. Starting them by hand was repetitive and error-prone, and Gazebo processes often kept running after \texttt{Ctrl+C}, which caused port conflicts and duplicate nodes in the next run.
-
-Every pipeline is therefore started by one shell script in \ros{pipelines/}. Each script:
-\begin{itemize}
-  \item kills processes left over from earlier runs before starting (pre-flight cleanup);
-  \item starts each component with \texttt{setsid} in its own process group, with a delay so that the topics and transforms it needs are available;
-  \item registers a \texttt{cleanup} function for \texttt{SIGINT}, \texttt{SIGTERM}, \texttt{SIGHUP} and \texttt{EXIT}, which terminates all process groups and, as a fallback, the known Gazebo processes by name.
-\end{itemize}
-\Cref{tab:pipelines} lists the main scripts.
+Each experiment needs several programs started in the right order, for example Gazebo, the scan merger, a SLAM or localization node, Nav2 and RViz2. Starting them by hand was repetitive and error-prone, and Gazebo processes often kept running after they were stopped, which caused duplicate nodes in the next run. Every pipeline is therefore started by a single shell script in \ros{pipelines/}, named after its task, method and sensors (\cref{tab:pipelines}). Each script first stops processes left over from earlier runs, then starts every component in its own process group, waiting until the topics and transforms it needs are available, and finally stops all of them reliably when the script is ended.
 
 \begin{table}[ht]
 \centering
@@ -214,22 +191,56 @@ Every pipeline is therefore started by one shell script in \ros{pipelines/}. Eac
 \toprule
 Script & Function \\
 \midrule
-\ros{mapping\_slamtoolbox\_lidar.sh} & Gazebo, LiDAR merger, slam\_toolbox and RViz2 \\
-\ros{mapping\_rtabmap\_camera\_lidar.sh} & RTAB-Map mapping with camera, LiDAR, EKF odometry and IMU \\
-\ros{mapping\_rtabmap\_camera\_only.sh} & RTAB-Map mapping with the camera as the only exteroceptive sensor; options \texttt{--odom visual}, \texttt{--no-loop-closure} \\
-\ros{navigation\_amcl\_lidar.sh} & AMCL and Nav2 on the slam\_toolbox map (other maps via \ros{MAP\_PATH}) \\
-\ros{navigation\_rtabmap\_camera\_lidar.sh} & RTAB-Map localization (camera + LiDAR) and Nav2; options \texttt{--eval}, \texttt{--unknown-start}, \texttt{--db} \\
-\ros{navigation\_rtabmap\_camera\_only.sh} & RTAB-Map localization (camera only) and Nav2; additionally \texttt{--viz} \\
-\ros{run\_sim\_backend.sh} & Gazebo and simulated sensors as a back end for the physical robot's software in \ros{realworld\_ws} \\
+\ros{mapping\_slamtoolbox\_lidar.sh} & Mapping with slam\_toolbox and the merged LiDAR scan \\
+\ros{mapping\_rtabmap\_camera\_lidar.sh} & Mapping with RTAB-Map, camera and LiDAR \\
+\ros{mapping\_rtabmap\_camera\_only.sh} & Mapping with RTAB-Map and the camera only \\
+\ros{navigation\_amcl\_lidar.sh} & Localization with AMCL and navigation with Nav2 \\
+\ros{navigation\_rtabmap\_camera\_lidar.sh} & Localization with RTAB-Map (camera and LiDAR) and Nav2 \\
+\ros{navigation\_rtabmap\_camera\_only.sh} & Localization with RTAB-Map (camera only) and Nav2 \\
+\ros{run\_sim\_backend.sh} & Simulation as a back end for the physical robot's software \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-All scripts are started from \ros{digitaltwin\_ws/} and read the workspace path from a machine-specific \ros{.env} file. Each saved map is stored in a folder named after the pipeline that built it (\ros{saved\_maps/slamtoolbox\_lidar/}, \ros{rtabmap\_camera\_lidar/}, \ros{rtabmap\_camera\_only/}). The RTAB-Map databases (up to 1.3\,GB) exceed GitHub's file-size limit and are kept outside the repository. One pitfall was found in the cleanup step: \texttt{pkill -f} matches the whole command line, so after the scripts were renamed to \ros{*\_rtabmap\_*.sh}, the pattern \texttt{rtabmap} also killed the script itself. The scripts now match only RTAB-Map's own programs (\texttt{rtabmap\_(slam|odom|util|viz|launch)}).
+Because the twin publishes the same topics as the physical robot, the software of the physical robot in \ros{realworld\_ws} can also run against the simulation. The script \ros{run\_sim\_backend.sh} starts the simulation, and the start script of the physical robot is then run in a simulation mode. This confirms that the twin can stand in for the hardware.
 
-\paragraph{Use with the physical robot's software.} Because the twin publishes the same topics as the real robot, the physical robot's workspace \ros{realworld\_ws} can run against the simulation: \ros{run\_sim\_backend.sh} starts Gazebo, and the real-robot start script is run with \texttt{--sim}. In this mode Gazebo's odometry transform is disabled, because the real robot's EKF publishes it.
+\subsection{Simulation Speed}
+\label{sec:sim_speed}
+On the development laptop, the simulation runs at about 0.3 times real time. All sensor rates measured in wall-clock time are reduced by the same factor: the wheel odometry arrives at about 16\,Hz instead of 50\,Hz, the camera at about 4.6\,Hz instead of 15\,Hz and the LiDARs at about 3.3\,Hz instead of 10\,Hz. Since all nodes use the simulation clock (Section~\ref{sec:bg_gazebo}), SLAM, localization and Nav2 still see the correct timing; the experiments simply take about three times longer.
 
-\section{Simulated Audio (Optional)}
-The workspace contains a package \ros{sim\_audio} that publishes simulated microphone-array audio on \ros{uma16/audio}, in the same message format as the physical UMA-16 array. An offline tool, \ros{audio\_field\_builder}, generates a grid of audio waveforms over the map; at run time, \ros{sim\_audio\_publisher} looks up the robot's position and interpolates the waveforms of the four nearest grid points. This approach is described in detail by Kuhnhenne \cite{kuhnhenne2026}, who used it to evaluate acoustic anomaly detection.
+\section{Audio Monitoring Tools}
+\label{sec:twin_audio}
+For his acoustic patrol application, Kuhnhenne \cite{kuhnhenne2026} extended the twin with simulated microphone audio. An offline tool computes the audio signal of a set of virtual sound sources on a grid of points over the map, and at run time a publisher interpolates this signal at the robot's position and publishes it on \ros{uma16/audio}, in the same format as the real microphone array. In this thesis, three tools were developed on top of this audio stream to make it audible and measurable. All three work unchanged with the simulated audio and with the real microphone array.
 
-\todo{Decide whether the simulated audio work stays in this thesis. Kuhnhenne's thesis presents the probe-field builder and \ros{sim\_audio\_publisher} as his work, and \ros{docs/07-sim-audio-field.md} describes the same design. Describe here only what you implemented yourself (e.g.\ the sound source in the maze, laptop-speaker playback, FFT monitoring, acoustic image) and cite him for the rest; otherwise remove this section.}
+\paragraph{Playback.} The node \ros{audio\_speaker} plays one channel of the audio stream through the computer's speakers, so that the operator can hear what the robot hears while driving. Because the audio arrives in chunks at slightly irregular intervals, while the sound card consumes samples at an exact rate, the node buffers 300\,ms of audio before playback starts and limits the buffer to 1\,s, dropping the oldest samples if it grows further. It also publishes the level of each chunk in dBFS, so that the increase in loudness when the robot approaches a source can be plotted.
+
+\paragraph{Live frequency analysis.} The node \ros{fft\_monitor} computes the spectrum of each audio chunk. Each chunk of $N = 8192$ samples at $f_s = 48$\,kHz is multiplied by a Hann window and transformed with a real FFT, which gives a frequency resolution of
+\begin{equation}
+\Delta f = \frac{f_s}{N} = \frac{48\,000\,\mathrm{Hz}}{8192} \approx 5.86\,\mathrm{Hz}.
+\end{equation}
+The amplitude spectrum is expressed in dBFS, so that a full-scale sine reads 0\,dBFS. The node detects the strongest peaks, publishes the spectrum, the strongest peak and, if the positions of the sound sources are known, the level of each source, and shows the live spectrum and a spectrogram (\cref{fig:fft_monitor}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{fft_monitor}
+\caption{Window of \ros{fft\_monitor} with the robot close to source S1: spectrum with the detected peaks and the tones of each source as dashed lines (top), and spectrogram of the last 40\,s (bottom).}
+\label{fig:fft_monitor}
+\end{figure}
+
+\paragraph{Offline analysis.} The tool \ros{acoustic\_waterfall} analyses a recorded drive offline. It reads a ROS~2 bag containing the audio stream and the true pose of the robot, computes the spectrum of every chunk in the same way as \ros{fft\_monitor}, and assigns each chunk the robot position at which it was recorded. For selected frequency bands, it determines the band level over time and over the distance to the corresponding source, and the point at which each band was loudest. The results are written as a three-dimensional waterfall plot (\cref{fig:waterfall}), as band-level plots (\cref{fig:bands}) and as tables.
+
+\Cref{fig:waterfall,fig:bands} show the analysis of a drive of about 155\,s past the three sources of the test scene. Each band reaches its highest level when the robot passes its source, at a distance of 0.14--0.35\,m, so the loudest point of a band marks the position of its source. Over distance, the level of all three bands falls by about 40\,dB per decade, which corresponds to the $1/r^2$ amplitude scaling with which the audio field is generated \cite{kuhnhenne2026}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\linewidth]{waterfall_3d}
+\caption{Waterfall plot of a recorded drive past the three sources S0--S2, created by \ros{acoustic\_waterfall}. The highest level of each source's band is marked.}
+\label{fig:waterfall}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{bands_2d}
+\caption{Band plots of the same drive: spectrogram with the selected bands (top), band level over time with the loudest point of each band (middle), and band level over the distance to the band's source (bottom).}
+\label{fig:bands}
+\end{figure}
