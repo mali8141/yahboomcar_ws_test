@@ -8,3 +8,10 @@
 \contentsline {table}{\numberline {4.2}{\ignorespaces Configuration of the simulated LiDARs.}}{29}{table.caption.35}%
 \contentsline {table}{\numberline {4.3}{\ignorespaces Gazebo sensor frames and the URDF frames they are mapped to.}}{31}{table.caption.37}%
 \contentsline {table}{\numberline {4.4}{\ignorespaces Pipeline scripts of the digital twin.}}{31}{table.caption.38}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Mapping pipelines implemented on the digital twin.}}{35}{table.caption.45}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Main slam\_toolbox parameters.}}{35}{table.caption.46}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Differences between the real-robot RTAB-Map scripts and the digital-twin scripts.}}{36}{table.caption.47}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Main RTAB-Map parameters of the full-fusion mapping pipeline.}}{37}{table.caption.48}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Gazebo wheel odometry (\texttt {/odom\_raw}) compared with ground truth.}}{37}{table.caption.51}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Loop-closure verification in camera-only mapping.}}{40}{table.caption.57}%
