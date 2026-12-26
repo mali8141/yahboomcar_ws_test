@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  24 DEC 2026 16:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.30)  26 DEC 2026 21:32
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -756,12 +756,11 @@ Package caption Info: End \AtBeginDocument code.
 Package pgfplots notification 'compat/show suggested version=true': you might benefit from \pgfplotsset{compat=1.18} (current compat level: 1.17).
 
 Package hyperref Info: Link coloring OFF on input line 48.
-(./main.out) (./main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 65.
- (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 65.
@@ -795,30 +794,41 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 ] [2
 
-] (./main.toc [3
-
-] [4])
+]
+No file main.toc.
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [5] (./main.lof
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4.
- (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [6
+[3
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}] [7])
+]
+No file main.lof.
 \tf@lof=\write6
 \openout6 = `main.lof'.
 
- [8] (./main.lot)
+[4
+
+]
+No file main.lot.
 \tf@lot=\write7
 \openout7 = `main.lot'.
 
- [9
+[5
 
 ] (./chapters/01_introduction.tex
 Chapter 1.
+
+LaTeX Warning: Citation `tao2019digital' on page 1 undefined on input line 6.
+
+
+LaTeX Warning: Citation `koenig2004gazebo' on page 1 undefined on input line 6.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 1 undefined on input line 14.
+
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
@@ -827,187 +837,674 @@ l.15
       [1
 
 
-]) (./chapters/02_background.tex [2]
+]
+
+LaTeX Warning: Reference `ch:background' on page 2 undefined on input line 21.
+
+) (./chapters/02_background.tex [2]
 Chapter 2.
+
+LaTeX Warning: Citation `macenski2022ros2' on page 3 undefined on input line 9.
+
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 11.
 (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [3
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 11.
+ (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}] [4]
-<figures/bg_robot_tf.png, id=574, 1130.2225pt x 832.10875pt>
+LaTeX Warning: Citation `foote2013tf' on page 3 undefined on input line 21.
+
+
+LaTeX Warning: Citation `rep103' on page 3 undefined on input line 21.
+
+[3
+
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+LaTeX Warning: Citation `rep105' on page 4 undefined on input line 23.
+
+
+LaTeX Warning: Reference `fig:tf_tree' on page 1 undefined on input line 29.
+
+
+LaTeX Warning: Reference `fig:bg_robot_tf' on page 1 undefined on input line 60.
+
+[4{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+<figures/bg_robot_tf.png, id=75, 1130.2225pt x 832.10875pt>
 File: figures/bg_robot_tf.png Graphic file (type png)
 <use figures/bg_robot_tf.png>
 Package pdftex.def Info: figures/bg_robot_tf.png  used on input line 64.
 (pdftex.def)             Requested size: 341.43307pt x 251.37402pt.
-<figures/bg_gazebo_world.png, id=578, 943.525pt x 950.55125pt>
+
+
+LaTeX Warning: Citation `koenig2004gazebo' on page 5 undefined on input line 72.
+
+
+LaTeX Warning: Reference `fig:bg_gazebo_world' on page 1 undefined on input line 72.
+
+<figures/bg_gazebo_world.png, id=77, 943.525pt x 950.55125pt>
 File: figures/bg_gazebo_world.png Graphic file (type png)
 <use figures/bg_gazebo_world.png>
 Package pdftex.def Info: figures/bg_gazebo_world.png  used on input line 76.
 (pdftex.def)             Requested size: 282.24911pt x 284.35533pt.
- [5 <./figures/bg_robot_tf.png>]
+[5 <./figures/bg_robot_tf.png>]
+
+LaTeX Warning: Reference `fig:mecanum' on page 1 undefined on input line 88.
+
+
+LaTeX Warning: Citation `taheri2015mecanum' on page 6 undefined on input line 88.
+
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 98.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 98.
- [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figures/bg_gazebo_world.png>] [7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figures/bg_lidar.png, id=613, 952.68864pt x 252.945pt>
+
+LaTeX Warning: Citation `taheri2015mecanum' on page 6 undefined on input line 116.
+
+[6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} <./figures/bg_gazebo_world.png>]
+
+LaTeX Warning: Reference `sec:amcl' on page 7 undefined on input line 137.
+
+
+LaTeX Warning: Reference `sec:nav2' on page 7 undefined on input line 137.
+
+[7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}]
+
+LaTeX Warning: Citation `ballardini2014ira' on page 8 undefined on input line 149.
+
+
+LaTeX Warning: Reference `fig:bg_lidar' on page 1 undefined on input line 149.
+
+<figures/bg_lidar.png, id=112, 952.68864pt x 252.945pt>
 File: figures/bg_lidar.png Graphic file (type png)
 <use figures/bg_lidar.png>
 Package pdftex.def Info: figures/bg_lidar.png  used on input line 153.
 (pdftex.def)             Requested size: 455.24411pt x 120.87187pt.
-<figures/bg_camera.png, id=614, 1052.16618pt x 281.853pt>
+<figures/bg_camera.png, id=113, 1052.16618pt x 281.853pt>
 File: figures/bg_camera.png Graphic file (type png)
 <use figures/bg_camera.png>
 Package pdftex.def Info: figures/bg_camera.png  used on input line 161.
 (pdftex.def)             Requested size: 432.48051pt x 115.85292pt.
- [8 <./figures/bg_lidar.png> <./figures/bg_camera.png>] [9] [10]
-<figures/bg_slam_building.png, id=659, 1075.01625pt x 1097.09875pt>
+
+LaTeX Warning: Citation `hartley2003multiple' on page 8 undefined on input line 166.
+
+
+LaTeX Warning: Reference `eq:pinhole' on page 1 undefined on input line 171.
+
+
+LaTeX Warning: Reference `fig:bg_camera' on page 1 undefined on input line 175.
+
+[8 <./figures/bg_lidar.png> <./figures/bg_camera.png>]
+
+LaTeX Warning: Citation `madgwick2011' on page 9 undefined on input line 179.
+
+
+LaTeX Warning: Reference `eq:mecanum_fk' on page 1 undefined on input line 185.
+
+
+LaTeX Warning: Citation `kalman1960' on page 9 undefined on input line 197.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 9 undefined on input line 197.
+
+[9]
+
+LaTeX Warning: Citation `moore2016ekf' on page 10 undefined on input line 210.
+
+
+LaTeX Warning: Citation `elfes1989' on page 10 undefined on input line 223.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 10 undefined on input line 227.
+
+
+LaTeX Warning: Reference `fig:bg_slam_building' on page 1 undefined on input line 227.
+
+[10]
+<figures/bg_slam_building.png, id=147, 1075.01625pt x 1097.09875pt>
 File: figures/bg_slam_building.png Graphic file (type png)
 <use figures/bg_slam_building.png>
 Package pdftex.def Info: figures/bg_slam_building.png  used on input line 233.
 (pdftex.def)             Requested size: 273.14923pt x 278.76044pt.
- [11 <./figures/bg_slam_building.png>] [12] [13]
-<figures/bg_rtabmap_loop.png, id=711, 2039.62pt x 769.87625pt>
+
+
+LaTeX Warning: Citation `grisetti2010tutorial' on page 11 undefined on input line 240.
+
+
+LaTeX Warning: Reference `fig:posegraph' on page 1 undefined on input line 240.
+
+
+LaTeX Warning: Citation `kummerle2011g2o' on page 11 undefined on input line 246.
+
+[11 <./figures/bg_slam_building.png>]
+
+LaTeX Warning: Citation `besl1992icp' on page 12 undefined on input line 272.
+
+
+LaTeX Warning: Citation `chen1992' on page 12 undefined on input line 278.
+
+
+LaTeX Warning: Citation `olson2009csm' on page 12 undefined on input line 278.
+
+
+LaTeX Warning: Citation `macenski2021slamtoolbox' on page 12 undefined on input line 282.
+
+
+LaTeX Warning: Citation `konolige2010spa' on page 12 undefined on input line 282.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 12 undefined on input line 284.
+
+
+LaTeX Warning: Citation `grisetti2007gmapping' on page 12 undefined on input line 284.
+
+
+LaTeX Warning: Citation `labbe2019rtabmap' on page 12 undefined on input line 288.
+
+[12]
+
+LaTeX Warning: Citation `rublee2011orb' on page 13 undefined on input line 290.
+
+
+LaTeX Warning: Reference `eq:pinhole' on page 1 undefined on input line 294.
+
+
+LaTeX Warning: Citation `fischler1981ransac' on page 13 undefined on input line 294.
+
+
+LaTeX Warning: Citation `labbe2013loop' on page 13 undefined on input line 296.
+
+
+LaTeX Warning: Reference `fig:bg_rtabmap_loop' on page 1 undefined on input line 296.
+
+
+LaTeX Warning: Citation `labbe2013loop' on page 13 undefined on input line 300.
+
+[13]
+<figures/bg_rtabmap_loop.png, id=179, 2039.62pt x 769.87625pt>
 File: figures/bg_rtabmap_loop.png Graphic file (type png)
 <use figures/bg_rtabmap_loop.png>
 Package pdftex.def Info: figures/bg_rtabmap_loop.png  used on input line 306.
 (pdftex.def)             Requested size: 455.24411pt x 171.82849pt.
- [14 <./figures/bg_rtabmap_loop.png>]
-<figures/bg_amcl.png, id=728, 867.24pt x 368.577pt>
+
+
+LaTeX Warning: Citation `dellaert1999mcl' on page 14 undefined on input line 314.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 14 undefined on input line 314.
+
+
+LaTeX Warning: Reference `fig:bg_amcl' on page 1 undefined on input line 324.
+
+
+LaTeX Warning: Citation `thrun2005probabilistic' on page 14 undefined on input line 326.
+
+[14 <./figures/bg_rtabmap_loop.png>]
+
+LaTeX Warning: Citation `fox2003kld' on page 15 undefined on input line 328.
+
+<figures/bg_amcl.png, id=191, 867.24pt x 368.577pt>
 File: figures/bg_amcl.png Graphic file (type png)
 <use figures/bg_amcl.png>
 Package pdftex.def Info: figures/bg_amcl.png  used on input line 338.
 (pdftex.def)             Requested size: 455.24411pt x 193.47769pt.
- [15 <./figures/bg_amcl.png>] [16]
-<figures/bg_nav2_costmaps.png, id=754, 1734.48pt x 1253.68375pt>
+
+LaTeX Warning: Citation `macenski2020marathon' on page 15 undefined on input line 346.
+
+
+LaTeX Warning: Reference `fig:nav2_arch' on page 1 undefined on input line 346.
+
+
+LaTeX Warning: Citation `colledanchise2018bt' on page 15 undefined on input line 346.
+
+[15 <./figures/bg_amcl.png>]
+
+LaTeX Warning: Citation `lu2014layered' on page 16 undefined on input line 377.
+
+
+LaTeX Warning: Reference `fig:inflation' on page 1 undefined on input line 387.
+
+
+LaTeX Warning: Reference `fig:bg_nav2_costmaps' on page 1 undefined on input line 387.
+
+[16]
+<figures/bg_nav2_costmaps.png, id=209, 1734.48pt x 1253.68375pt>
 File: figures/bg_nav2_costmaps.png Graphic file (type png)
 <use figures/bg_nav2_costmaps.png>
 Package pdftex.def Info: figures/bg_nav2_costmaps.png  used on input line 410.
 (pdftex.def)             Requested size: 386.96027pt x 279.6946pt.
- [17 <./figures/bg_nav2_costmaps.png>] [18]) (./chapters/03_robot.tex [19]
+
+
+LaTeX Warning: Citation `dijkstra1959' on page 17 undefined on input line 416.
+
+
+LaTeX Warning: Citation `hart1968astar' on page 17 undefined on input line 416.
+
+[17 <./figures/bg_nav2_costmaps.png>]
+
+LaTeX Warning: Citation `fox1997dwa' on page 18 undefined on input line 420.
+
+
+LaTeX Warning: Citation `yagfarov2018map' on page 18 undefined on input line 441.
+
+
+LaTeX Warning: Citation `wang2025occupancy' on page 18 undefined on input line 441.
+
+[18]
+
+LaTeX Warning: Citation `zi2021metric' on page 19 undefined on input line 446.
+
+
+LaTeX Warning: Citation `zi2021metric' on page 19 undefined on input line 450.
+
+) (./chapters/03_robot.tex [19]
 Chapter 3.
-<figures/robot_photo.jpg, id=798, 879.285pt x 953.5625pt>
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 4.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 20 undefined on input line 4.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 8.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 8.
+
+
+LaTeX Warning: Citation `openelab_m3pro' on page 20 undefined on input line 8.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 8.
+
+
+LaTeX Warning: Reference `fig:robot_photo' on page 1 undefined on input line 8.
+
+
+LaTeX Warning: Reference `fig:robot_architecture' on page 1 undefined on input line 8.
+
+<figures/robot_photo.jpg, id=238, 879.285pt x 953.5625pt>
 File: figures/robot_photo.jpg Graphic file (type jpg)
 <use figures/robot_photo.jpg>
 Package pdftex.def Info: figures/robot_photo.jpg  used on input line 12.
 (pdftex.def)             Requested size: 250.38564pt x 271.53534pt.
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 42.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 20 undefined on input line 42.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 20 undefined on input line 42.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 20 undefined on input line 42.
+
+
+LaTeX Warning: Reference `sec:mecanum' on page 20 undefined on input line 47.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 20 undefined on input line 47.
+
+
+LaTeX Warning: Citation `openelab_m3pro' on page 20 undefined on input line 47.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 20 undefined on input line 47.
+
 [20
 
 ]
+
+LaTeX Warning: Citation `tminiplus' on page 21 undefined on input line 54.
+
+
+LaTeX Warning: Citation `openelab_m3pro' on page 21 undefined on input line 54.
+
+
 Underfull \hbox (badness 1342) in paragraph at lines 54--55
 []\T1/lmr/m/n/10.95 Two time-of-flight laser scan-ners with a
  []
 
-[21 <./figures/robot_photo.jpg>] [22]
-<figures/hw_pipeline.png, id=840, 1085.05376pt x 259.97125pt>
+
+LaTeX Warning: Citation `orbbec_dabai' on page 21 undefined on input line 55.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 21 undefined on input line 56.
+
+[21 <./figures/robot_photo.jpg>]
+
+LaTeX Warning: Reference `fig:robot_lidar_layout' on page 1 undefined on input line 62.
+
+
+LaTeX Warning: Reference `sec:bg_sensors' on page 22 undefined on input line 62.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 22 undefined on input line 62.
+
+
+LaTeX Warning: Citation `openelab_m3pro' on page 22 undefined on input line 85.
+
+
+LaTeX Warning: Citation `yahboom_m3pro' on page 22 undefined on input line 85.
+
+
+LaTeX Warning: Citation `openelab_m3pro' on page 22 undefined on input line 85.
+
+
+LaTeX Warning: Reference `fig:robot_photo' on page 1 undefined on input line 85.
+
+[22]
+
+LaTeX Warning: Citation `yahboom_study' on page 23 undefined on input line 89.
+
+
+LaTeX Warning: Reference `fig:hw_pipeline' on page 1 undefined on input line 91.
+
+
+LaTeX Warning: Reference `sec:bg_sensors' on page 23 undefined on input line 91.
+
+
+LaTeX Warning: Reference `sec:bg_ekf' on page 23 undefined on input line 91.
+
+<figures/hw_pipeline.png, id=261, 1085.05376pt x 259.97125pt>
 File: figures/hw_pipeline.png Graphic file (type png)
 <use figures/hw_pipeline.png>
 Package pdftex.def Info: figures/hw_pipeline.png  used on input line 95.
 (pdftex.def)             Requested size: 455.24411pt x 109.07213pt.
+
+LaTeX Warning: Reference `tab:robot_topics' on page 1 undefined on input line 100.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 23 undefined on input line 104.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 23 undefined on input line 104.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 23 undefined on input line 125.
+
 ) (./chapters/04_digital_twin.tex [23 <./figures/hw_pipeline.png (PNG copy)>] [24]
 Chapter 4.
+
+LaTeX Warning: Reference `tab:robot_topics' on page 1 undefined on input line 10.
+
+
+LaTeX Warning: Reference `fig:twin_architecture' on page 1 undefined on input line 12.
+
+
+LaTeX Warning: Reference `fig:hw_pipeline' on page 1 undefined on input line 12.
+
 [25
 
-] [26] [27] [28]
-<figures/camera_before.png, id=891, 639.38875pt x 597.23125pt>
+]
+
+LaTeX Warning: Reference `tab:workspace' on page 1 undefined on input line 58.
+
+[26]
+
+LaTeX Warning: Reference `sec:mecanum' on page 27 undefined on input line 90.
+
+
+LaTeX Warning: Reference `sec:twin_migration' on page 27 undefined on input line 99.
+
+[27]
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 28 undefined on input line 101.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 28 undefined on input line 105.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 28 undefined on input line 105.
+
+
+LaTeX Warning: Reference `fig:robot_lidar_layout' on page 1 undefined on input line 112.
+
+
+LaTeX Warning: Reference `tab:lidar_sim' on page 1 undefined on input line 112.
+
+
+LaTeX Warning: Citation `tminiplus' on page 28 undefined on input line 112.
+
+
+LaTeX Warning: Citation `ballardini2014ira' on page 28 undefined on input line 132.
+
+
+LaTeX Warning: Reference `fig:bg_lidar' on page 1 undefined on input line 132.
+
+
+LaTeX Warning: Reference `sec:bg_tf' on page 28 undefined on input line 136.
+
+[28]
+
+LaTeX Warning: Reference `fig:camera_orientation' on page 1 undefined on input line 138.
+
+<figures/camera_before.png, id=307, 639.38875pt x 597.23125pt>
 File: figures/camera_before.png Graphic file (type png)
 <use figures/camera_before.png>
 Package pdftex.def Info: figures/camera_before.png  used on input line 142.
 (pdftex.def)             Requested size: 204.85846pt x 191.35483pt.
-<figures/camera_after.png, id=892, 633.36626pt x 587.19376pt>
+<figures/camera_after.png, id=308, 633.36626pt x 587.19376pt>
 File: figures/camera_after.png Graphic file (type png)
 <use figures/camera_after.png>
 Package pdftex.def Info: figures/camera_after.png  used on input line 143.
 (pdftex.def)             Requested size: 204.85846pt x 189.9218pt.
- [29 <./figures/camera_before.png (PNG copy)> <./figures/camera_after.png (PNG copy)>] [30] [31]
-<figures/fft_monitor.png, id=914, 722.7pt x 505.89pt>
+[29 <./figures/camera_before.png (PNG copy)> <./figures/camera_after.png (PNG copy)>]
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 30 undefined on input line 151.
+
+
+LaTeX Warning: Reference `fig:bg_gazebo_world' on page 1 undefined on input line 155.
+
+
+LaTeX Warning: Reference `sec:bg_gazebo' on page 30 undefined on input line 155.
+
+
+LaTeX Warning: Reference `tab:frame_alias' on page 1 undefined on input line 164.
+
+
+LaTeX Warning: Reference `fig:tf_tree' on page 1 undefined on input line 164.
+
+
+LaTeX Warning: Reference `tab:pipelines' on page 1 undefined on input line 184.
+
+[30]
+
+LaTeX Warning: Reference `sec:bg_gazebo' on page 31 undefined on input line 209.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 31 undefined on input line 213.
+
+[31]
+
+LaTeX Warning: Reference `fig:fft_monitor' on page 1 undefined on input line 221.
+
+<figures/fft_monitor.png, id=333, 722.7pt x 505.89pt>
 File: figures/fft_monitor.png Graphic file (type png)
 <use figures/fft_monitor.png>
 Package pdftex.def Info: figures/fft_monitor.png  used on input line 225.
 (pdftex.def)             Requested size: 282.24911pt x 197.57419pt.
- [32 <./figures/fft_monitor.png>]
-<figures/waterfall_3d.png, id=928, 794.97pt x 542.025pt>
+
+LaTeX Warning: Reference `fig:waterfall' on page 1 undefined on input line 230.
+
+
+LaTeX Warning: Reference `fig:bands' on page 1 undefined on input line 230.
+
+[32 <./figures/fft_monitor.png>]
+
+LaTeX Warning: Reference `fig:bands' on page 1 undefined on input line 232.
+
+
+LaTeX Warning: Reference `fig:waterfall' on page 1 undefined on input line 232.
+
+
+LaTeX Warning: Citation `kuhnhenne2026' on page 33 undefined on input line 232.
+
+<figures/waterfall_3d.png, id=344, 794.97pt x 542.025pt>
 File: figures/waterfall_3d.png Graphic file (type png)
 <use figures/waterfall_3d.png>
 Package pdftex.def Info: figures/waterfall_3d.png  used on input line 236.
 (pdftex.def)             Requested size: 341.43307pt x 232.80154pt.
-<figures/bands_2d.png, id=929, 722.7pt x 794.97pt>
+<figures/bands_2d.png, id=345, 722.7pt x 794.97pt>
 File: figures/bands_2d.png Graphic file (type png)
 <use figures/bands_2d.png>
 Package pdftex.def Info: figures/bands_2d.png  used on input line 243.
 (pdftex.def)             Requested size: 355.08984pt x 390.59404pt.
 ) (./chapters/05_mapping.tex [33 <./figures/waterfall_3d.png>] [34 <./figures/bands_2d.png>]
 Chapter 5.
+
+LaTeX Warning: Reference `sec:slam' on page 35 undefined on input line 4.
+
+
+LaTeX Warning: Reference `tab:mappers' on page 1 undefined on input line 4.
+
+
+LaTeX Warning: Reference `sec:bg_slamtoolbox' on page 35 undefined on input line 23.
+
+
+LaTeX Warning: Reference `sec:twin_sensors' on page 35 undefined on input line 25.
+
+
+LaTeX Warning: Reference `sec:rangemin' on page 35 undefined on input line 25.
+
+
+LaTeX Warning: Reference `fig:bg_slam_building' on page 1 undefined on input line 27.
+
+
+LaTeX Warning: Reference `ch:background' on page 35 undefined on input line 27.
+
+
+LaTeX Warning: Reference `fig:maps_final' on page 1 undefined on input line 27.
+
 [35
 
 ]
 
-LaTeX Warning: Reference `sec:exp_maps' on page 36 undefined on input line 46.
+LaTeX Warning: Reference `sec:bg_rtabmap' on page 36 undefined on input line 31.
 
 
-LaTeX Warning: Reference `fig:map_eval' on page 1 undefined on input line 46.
+LaTeX Warning: Citation `kuhnhenne2026' on page 36 undefined on input line 34.
 
-[36] [37]
-<figures/rtab_fusion_raw_odom.png, id=972, 2124.93875pt x 1281.78876pt>
+
+LaTeX Warning: Reference `sec:ekf' on page 36 undefined on input line 34.
+
+
+LaTeX Warning: Reference `fig:rtab_ekf' on page 1 undefined on input line 40.
+
+
+LaTeX Warning: Reference `sec:twin_motion_harmonic' on page 36 undefined on input line 42.
+
+
+LaTeX Warning: Reference `sec:bg_ekf' on page 36 undefined on input line 44.
+
+[36]
+
+LaTeX Warning: Reference `tab:odom_error' on page 1 undefined on input line 46.
+
+
+LaTeX Warning: Reference `fig:odom_comparison' on page 1 undefined on input line 46.
+
+<figures/odom_comparison.png, id=373, 794.97pt x 332.08064pt>
+File: figures/odom_comparison.png Graphic file (type png)
+<use figures/odom_comparison.png>
+Package pdftex.def Info: figures/odom_comparison.png  used on input line 50.
+(pdftex.def)             Requested size: 455.24411pt x 190.17468pt.
+
+LaTeX Warning: Reference `fig:odom_comparison' on page 1 undefined on input line 57.
+
+
+LaTeX Warning: Reference `fig:odom_comparison' on page 1 undefined on input line 57.
+
+[37 <./figures/odom_comparison.png>]
+
+LaTeX Warning: Reference `fig:rtab_ekf' on page 1 undefined on input line 77.
+
+
+LaTeX Warning: Reference `fig:rtab_ekf' on page 1 undefined on input line 77.
+
+<figures/rtab_fusion_raw_odom.png, id=382, 2124.93875pt x 1281.78876pt>
 File: figures/rtab_fusion_raw_odom.png Graphic file (type png)
 <use figures/rtab_fusion_raw_odom.png>
-Package pdftex.def Info: figures/rtab_fusion_raw_odom.png  used on input line 132.
+Package pdftex.def Info: figures/rtab_fusion_raw_odom.png  used on input line 81.
 (pdftex.def)             Requested size: 223.07211pt x 134.5429pt.
-<figures/rtab_fusion_ekf.png, id=973, 2124.93875pt x 1281.78876pt>
+<figures/rtab_fusion_ekf.png, id=383, 2124.93875pt x 1281.78876pt>
 File: figures/rtab_fusion_ekf.png Graphic file (type png)
 <use figures/rtab_fusion_ekf.png>
-Package pdftex.def Info: figures/rtab_fusion_ekf.png  used on input line 133.
+Package pdftex.def Info: figures/rtab_fusion_ekf.png  used on input line 82.
 (pdftex.def)             Requested size: 223.07211pt x 134.5429pt.
- [38 <./figures/rtab_fusion_raw_odom.png (PNG copy)> <./figures/rtab_fusion_ekf.png (PNG copy)>]
-<figures/grid_no_rangemin.png, id=981, 857.2025pt x 853.1875pt>
+
+LaTeX Warning: Reference `fig:rangemin' on page 1 undefined on input line 89.
+
+
+LaTeX Warning: Reference `fig:rangemin' on page 1 undefined on input line 89.
+
+<figures/grid_no_rangemin.png, id=384, 857.2025pt x 853.1875pt>
 File: figures/grid_no_rangemin.png Graphic file (type png)
 <use figures/grid_no_rangemin.png>
-Package pdftex.def Info: figures/grid_no_rangemin.png  used on input line 146.
+Package pdftex.def Info: figures/grid_no_rangemin.png  used on input line 93.
 (pdftex.def)             Requested size: 204.85846pt x 203.89694pt.
-<figures/grid_rangemin.png, id=982, 871.255pt x 873.2625pt>
+<figures/grid_rangemin.png, id=385, 871.255pt x 873.2625pt>
 File: figures/grid_rangemin.png Graphic file (type png)
 <use figures/grid_rangemin.png>
-Package pdftex.def Info: figures/grid_rangemin.png  used on input line 147.
+Package pdftex.def Info: figures/grid_rangemin.png  used on input line 94.
 (pdftex.def)             Requested size: 204.85846pt x 205.3233pt.
 
+LaTeX Warning: Reference `fig:maps_final' on page 1 undefined on input line 99.
 
-LaTeX Warning: Reference `sec:exp_maps' on page 39 undefined on input line 152.
+[38 <./figures/rtab_fusion_raw_odom.png (PNG copy)> <./figures/rtab_fusion_ekf.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:cam_visual_odom' on page 1 undefined on input line 106.
 
 
-LaTeX Warning: Reference `fig:map_eval' on page 1 undefined on input line 152.
+LaTeX Warning: Citation `kuhnhenne2026' on page 39 undefined on input line 106.
 
-<figures/cam_only_visual_odom.png, id=985, 2116.90875pt x 1280.785pt>
+<figures/cam_only_visual_odom.png, id=394, 2116.90875pt x 1280.785pt>
 File: figures/cam_only_visual_odom.png Graphic file (type png)
 <use figures/cam_only_visual_odom.png>
-Package pdftex.def Info: figures/cam_only_visual_odom.png  used on input line 163.
-(pdftex.def)             Requested size: 364.19667pt x 220.34935pt.
+Package pdftex.def Info: figures/cam_only_visual_odom.png  used on input line 110.
+(pdftex.def)             Requested size: 318.66948pt x 192.79347pt.
 
-LaTeX Warning: Reference `sec:nav_camera_only' on page 39 undefined on input line 169.
+LaTeX Warning: Reference `sec:ekf' on page 39 undefined on input line 115.
+
+
+LaTeX Warning: Reference `fig:cam_false_loop' on page 1 undefined on input line 118.
 
 [39 <./figures/grid_no_rangemin.png (PNG copy)> <./figures/grid_rangemin.png (PNG copy)>]
-<figures/cam_only_false_loop.png, id=993, 2027.575pt x 1207.51125pt>
+<figures/cam_only_false_loop.png, id=402, 2027.575pt x 1207.51125pt>
 File: figures/cam_only_false_loop.png Graphic file (type png)
 <use figures/cam_only_false_loop.png>
-Package pdftex.def Info: figures/cam_only_false_loop.png  used on input line 176.
-(pdftex.def)             Requested size: 364.19667pt x 216.88202pt.
-
-Underfull \hbox (badness 2229) in paragraph at lines 181--182
-[]\T1/lmr/m/n/10.95 To test this hy-poth-e-sis, the maze was mapped with loop-closure de-tec-tion dis-abled
- []
+Package pdftex.def Info: figures/cam_only_false_loop.png  used on input line 122.
+(pdftex.def)             Requested size: 318.66948pt x 189.77867pt.
 
 
-Underfull \hbox (badness 1132) in paragraph at lines 181--182
-\T1/lmr/m/n/10.95 (\T1/lmtt/m/n/10.95 --no-loop-closure\T1/lmr/m/n/10.95 ); the map then stayed in-tact. Loop-closure ver-i-fi-ca-tion was then
- []
+LaTeX Warning: Reference `tab:loop_params' on page 1 undefined on input line 127.
 
-[40 <./figures/cam_only_visual_odom.png (PNG copy)>]
-<figures/cam_only_final.png, id=1000, 855.195pt x 853.1875pt>
-File: figures/cam_only_final.png Graphic file (type png)
-<use figures/cam_only_final.png>
-Package pdftex.def Info: figures/cam_only_final.png  used on input line 203.
-(pdftex.def)             Requested size: 227.62206pt x 227.08302pt.
-) (./main.bbl [41 <./figures/cam_only_false_loop.png (PNG copy)> <./figures/cam_only_final.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:maps_final' on page 1 undefined on input line 144.
+
+[40 <./figures/cam_only_visual_odom.png (PNG copy)> <./figures/cam_only_false_loop.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:maps_final' on page 1 undefined on input line 148.
+
+
+./chapters/05_mapping.tex:152: LaTeX Error: File `maps_final' not found.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.152 ...udegraphics[width=\linewidth]{maps_final}
+                                                  
+I could not locate the file with any of these extensions:
+.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPEG,.JBIG2,.JB2,.eps
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+) (./main.bbl [41]
 Underfull \hbox (badness 10000) in paragraph at lines 4--6
 []\T1/lmr/m/n/10.95 Yahboom, ``ROS-MAS-TER M3 Pro.'' []$\T1/lmtt/m/n/10.95 https : / / www . yahboom . store / products /
  []
@@ -1028,22 +1525,31 @@ L3 programming layer <2024-01-22>
 
 LaTeX Warning: There were undefined references.
 
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: B41EAA9C0D571448C8CAFD14AB11ECAC;11373.
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `main.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  E65AFF0DB55B06A0AE485D166AF73415;11256.
  ) 
 Here is how much of TeX's memory you used:
- 39030 strings out of 474222
- 880258 string characters out of 5748732
- 1948975 words of memory out of 5000000
- 60404 multiletter control sequences out of 15000+600000
- 674470 words of font info for 113 fonts, out of 8000000 for 9000
+ 38941 strings out of 474222
+ 879197 string characters out of 5748732
+ 1943975 words of memory out of 5000000
+ 60340 multiletter control sequences out of 15000+600000
+ 660231 words of font info for 100 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,19n,87p,1092b,2204s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,19n,87p,1101b,2204s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmmib10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (55 pages, 7156436 bytes).
+Output written on main.pdf (51 pages, 7270515 bytes).
 PDF statistics:
- 1214 PDF objects out of 1440 (max. 8388607)
- 1052 compressed objects within 11 object streams
- 252 named destinations out of 1000 (max. 500000)
- 675 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 666 PDF objects out of 1000 (max. 8388607)
+ 517 compressed objects within 6 object streams
+ 241 named destinations out of 1000 (max. 500000)
+ 123 words of extra memory for PDF output out of 10000 (max. 10000000)
 

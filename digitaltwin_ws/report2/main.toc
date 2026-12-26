@@ -29,7 +29,7 @@
 \contentsline {paragraph}{Loop-closure detection.}{13}{section*.15}%
 \contentsline {paragraph}{Verification and registration.}{13}{section*.16}%
 \contentsline {paragraph}{Memory management.}{13}{section*.17}%
-\contentsline {paragraph}{Outputs and localization mode.}{14}{section*.18}%
+\contentsline {paragraph}{Outputs and localization mode.}{13}{section*.18}%
 \contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{14}{section.2.7}%
 \contentsline {paragraph}{Motion models.}{15}{section*.20}%
 \contentsline {paragraph}{Adaptive sample size.}{15}{section*.21}%
@@ -70,16 +70,11 @@
 \contentsline {paragraph}{Offline analysis.}{33}{section*.42}%
 \contentsline {chapter}{\numberline {5}Mapping Pipelines}{35}{chapter.5}%
 \contentsline {section}{\numberline {5.1}LiDAR Mapping with slam\_toolbox}{35}{section.5.1}%
-\contentsline {section}{\numberline {5.2}RTAB-Map Full Sensor Fusion}{36}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Adapting the Real-Robot Configuration}{36}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Pipeline}{36}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Odometry Error and EKF Fusion}{37}{subsection.5.2.3}%
-\contentsline {paragraph}{Problem.}{37}{section*.49}%
-\contentsline {paragraph}{Measurement against ground truth.}{37}{section*.50}%
-\contentsline {paragraph}{Solution.}{38}{section*.52}%
-\contentsline {subsection}{\numberline {5.2.4}Filtering LiDAR Hits on the Robot Body}{38}{subsection.5.2.4}%
-\contentsline {section}{\numberline {5.3}Camera-Only Mapping}{39}{section.5.3}%
+\contentsline {section}{\numberline {5.2}Camera and LiDAR Mapping with RTAB-Map}{36}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Adapting the Physical Robot's Configuration}{36}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Heading Error of the Wheel Odometry}{36}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}LiDAR Hits on the Robot Body}{38}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Camera-Only Mapping}{38}{section.5.3}%
 \contentsline {subsection}{\numberline {5.3.1}Visual Odometry}{39}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}EKF Odometry}{40}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}False Loop Closures}{40}{subsection.5.3.3}%
-\contentsline {subsection}{\numberline {5.3.4}Result}{41}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.2}False Loop Closures}{39}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Resulting Maps}{41}{section.5.4}%
