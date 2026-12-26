@@ -1,0 +1,4 @@
+label,map_offset_x,map_offset_y,map_offset_yaw_deg,mean_m,median_m,max_m,rmse_m,mean_abs_yaw_deg
+amcl,0.192,-0.079,-0.44,0.123,0.143,0.225,0.140,1.31
+rtabmap_camera_lidar,-0.045,0.153,-0.55,0.435,0.414,0.833,0.478,2.23
+rtabmap_camera_only,-0.090,0.326,-1.56,0.093,0.048,0.341,0.136,0.60

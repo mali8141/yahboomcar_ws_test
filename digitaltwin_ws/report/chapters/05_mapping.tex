@@ -1,7 +1,7 @@
 \chapter{Mapping Pipelines}
 \label{ch:mapping}
 
-This chapter describes the three mapping pipelines built on the digital twin. They use the SLAM methods introduced in Section~\ref{sec:slam}, but differ in which sensors observe the environment (\cref{tab:mappers}). This makes it possible to study what each sensor contributes to the map, and later to localization and navigation on that map (Chapter~6). In all pipelines, the robot was driven through the maze by keyboard teleoperation, and the finished map was saved as a PGM image with a YAML file, the format that Nav2 loads.
+This chapter describes the three mapping pipelines built on the digital twin. They use the SLAM methods introduced in Section~\ref{sec:slam}, but differ in which sensors observe the environment (\cref{tab:mappers}). This makes it possible to study what each sensor contributes to the map, and later to localization and navigation on that map (Chapter~\ref{ch:navigation}). In all pipelines, the robot was driven through the maze by keyboard teleoperation, and the finished map was saved as a PGM image with a YAML file, the format that Nav2 loads.
 
 \begin{table}[ht]
 \centering
@@ -112,7 +112,7 @@ In the strictest configuration, which corresponds to the camera-only script of t
 \label{fig:cam_visual_odom}
 \end{figure}
 
-The camera-only pipeline therefore uses the EKF of Section~\ref{sec:ekf} as odometry, while the camera remains the only sensor that observes the environment. This is the same set of sensors that camera-only navigation uses (Chapter~6), so map and navigation are consistent. Visual odometry can still be selected as an option.
+The camera-only pipeline therefore uses the EKF of Section~\ref{sec:ekf} as odometry, while the camera remains the only sensor that observes the environment. This is the same set of sensors that camera-only navigation uses (Chapter~\ref{ch:navigation}), so map and navigation are consistent. Visual odometry can still be selected as an option.
 
 \subsection{False Loop Closures}
 With EKF odometry, the first part of the map was consistent, but after some time it suddenly bent: walls that had been mapped correctly appeared again, rotated (\cref{fig:cam_false_loop}). A sudden break, rather than gradual drift, indicates that a wrong loop closure was accepted. With LiDAR, every visual candidate is also checked by ICP; without it, the decision depends only on the number of geometrically consistent feature matches. With the default threshold of 10 matches, two different places with similar floor patterns could be matched. When the maze was mapped again with loop-closure detection disabled, the map stayed intact, which confirmed this explanation.
@@ -145,7 +145,7 @@ With these settings, the camera-only map of the maze is complete and consistent 
 
 \section{Resulting Maps}
 \label{sec:map_results}
-\Cref{fig:maps_final} shows the three saved maps side by side. All three reproduce the layout of the maze and can be loaded by Nav2. The slam\_toolbox map has the cleanest walls; the camera + LiDAR map contains the rotated region described above; and the camera-only map, built without any range sensor, is nonetheless complete and consistent. These maps are used for localization and navigation in Chapter~6, and their accuracy is measured against the ground truth of the twin in Chapter~7.
+\Cref{fig:maps_final} shows the three saved maps side by side. All three reproduce the layout of the maze and can be loaded by Nav2. The slam\_toolbox map has the cleanest walls; the camera + LiDAR map contains the rotated region described above; and the camera-only map, built without any range sensor, is nonetheless complete and consistent. These maps are used for localization and navigation in Chapter~\ref{ch:navigation}, and their accuracy is measured against the ground truth of the twin in Chapter~\ref{ch:experiments}.
 
 \begin{figure}[ht]
 \centering

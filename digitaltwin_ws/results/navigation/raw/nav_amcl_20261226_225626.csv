@@ -1,0 +1,6 @@
+label,leg,goal_x,goal_y,result,time,recoveries,path_length,final_error
+amcl,1,4.2,5.0,succeeded,39.5,0,6.83,0.396
+amcl,2,5.0,-3.2,succeeded,56.8,0,10.62,0.049
+amcl,3,-5.0,-5.0,succeeded,62.0,0,11.15,0.190
+amcl,4,-4.2,4.6,succeeded,55.6,0,10.20,0.272
+amcl,5,0.0,0.0,succeeded,33.3,0,6.35,0.175

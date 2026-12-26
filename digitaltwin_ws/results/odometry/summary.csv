@@ -1,0 +1,3 @@
+source,final_pos_err_m,max_pos_err_m,rmse_pos_m,final_yaw_err_deg,max_abs_yaw_err_deg
+Wheel odometry,1.162,1.176,0.783,26.0,28.1
+EKF (wheels + IMU),0.084,0.108,0.069,-0.5,2.0
