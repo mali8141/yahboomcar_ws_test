@@ -51,6 +51,17 @@ NC='\033[0m' # No Color
 MAP_PATH="$(ros2 pkg prefix saved_maps)/share/saved_maps/slamtoolbox_lidar/map_maze.yaml"
 NAV2_LOG="/tmp/nav2_$(date +%s).log"
 
+# Options:
+#   --eval   also start tools/localization_error_logger.py (ground-truth error CSV)
+RUN_EVAL=false
+for arg in "$@"; do
+    case "$arg" in
+        --eval) RUN_EVAL=true ;;
+        *) echo -e "${RED}Unknown option: $arg${NC}"; exit 1 ;;
+    esac
+done
+EVAL_CSV="/tmp/loc_error_amcl_$(date +%Y%m%d_%H%M%S).csv"
+
 #############################
 #### Pre-flight cleanup  ####
 #############################
@@ -74,10 +85,16 @@ sleep 1
 cleanup() {
     echo ""
     echo -e "${YELLOW}Shutting down all nodes...${NC}"
+    # SIGINT first so the error logger can print its summary
+    for pid in "${PIDS[@]}"; do
+        kill -INT "-$pid" 2>/dev/null || true
+    done
+    sleep 3
     for pid in "${PIDS[@]}"; do
         # negative pid kills the whole process group (setsid gave each its own)
         kill -TERM "-$pid" 2>/dev/null || true
     done
+    $RUN_EVAL && echo -e "${GREEN}Localization error log: $EVAL_CSV${NC}"
 
     # gz sim and Nav2's composed-node container can survive the group kill
     # above, so force them directly as a safety net.
@@ -131,6 +148,13 @@ sleep 8
 echo -e "${GREEN}[4/4] Starting RViz2...${NC}"
 setsid ros2 launch nav2_bringup rviz_launch.py use_sim_time:=true &
 PIDS+=($!)
+
+if $RUN_EVAL; then
+    echo -e "${GREEN}[eval] Starting localization error logger -> $EVAL_CSV${NC}"
+    setsid python3 "$DIGITALTWIN_WS/tools/localization_error_logger.py" \
+        --ros-args -p use_sim_time:=true -p csv_path:="$EVAL_CSV" -p label:=amcl &
+    PIDS+=($!)
+fi
 
 echo -e "${GREEN}Press Ctrl+C in this terminal to stop everything.${NC}"
 wait

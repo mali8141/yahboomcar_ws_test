@@ -328,7 +328,7 @@ fi
 
 if $RUN_EVAL; then
     echo -e "${GREEN}[eval] Starting localization error logger -> $EVAL_CSV${NC}"
-    setsid python3 "$DIGITALTWIN_WS/localization_error_logger.py" \
+    setsid python3 "$DIGITALTWIN_WS/tools/localization_error_logger.py" \
         --ros-args -p use_sim_time:=true -p csv_path:="$EVAL_CSV" -p label:="rtabmap_$MODE" &
     PIDS+=($!)
 fi

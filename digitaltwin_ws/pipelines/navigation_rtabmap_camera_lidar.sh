@@ -90,7 +90,7 @@ NAV2_PARAMS="/tmp/nav2_params_rtabmap_$(date +%s).yaml"
 EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
 RTAB_LOG="/tmp/rtabmap_localization_$(date +%s).log"
 NAV2_LOG="/tmp/nav2_visual_$(date +%s).log"
-EVAL_CSV="/tmp/loc_error_rtabmap_$(date +%Y%m%d_%H%M%S).csv"
+EVAL_CSV="/tmp/loc_error_rtabmap_camera_lidar_$(date +%Y%m%d_%H%M%S).csv"
 
 #############################
 #### Pre-flight checks   ####
@@ -259,8 +259,8 @@ PIDS+=($!)
 
 if $RUN_EVAL; then
     echo -e "${GREEN}[eval] Starting localization error logger -> $EVAL_CSV${NC}"
-    setsid python3 "$DIGITALTWIN_WS/localization_error_logger.py" \
-        --ros-args -p use_sim_time:=true -p csv_path:="$EVAL_CSV" -p label:=rtabmap &
+    setsid python3 "$DIGITALTWIN_WS/tools/localization_error_logger.py" \
+        --ros-args -p use_sim_time:=true -p csv_path:="$EVAL_CSV" -p label:=rtabmap_camera_lidar &
     PIDS+=($!)
 fi
 
