@@ -32,3 +32,4 @@
 \contentsline {figure}{\numberline {5.4}{\ignorespaces Camera-only mapping with visual odometry. Repeated loss of tracking along walls with little texture duplicates walls at different positions and angles.}}{40}{figure.caption.50}%
 \contentsline {figure}{\numberline {5.5}{\ignorespaces Camera-only map after a false loop closure was accepted: the map, consistent until then, bends, and walls appear twice at different angles.}}{40}{figure.caption.51}%
 \contentsline {figure}{\numberline {5.6}{\ignorespaces Saved maps of the maze from the three pipelines, shown at the same scale (white: free, black: occupied, grey: unknown).}}{41}{figure.caption.53}%
+\addvspace {10\p@ }

@@ -102,7 +102,7 @@ A differential-drive system only uses the forward velocity $v_x$ and the yaw rat
 
 \section{Migration to ROS 2 Jazzy and Gazebo Harmonic}
 \label{sec:twin_migration}
-The twin was first built for ROS~2 Humble and Gazebo Classic, the versions supplied with the robot. It was later migrated to ROS~2 Jazzy and Gazebo Harmonic, which are also used for the updated software of the physical robot \cite{kuhnhenne2026}. In Gazebo Harmonic, the simulator runs independently of ROS~2, so the migration changed how the robot is connected to ROS. The sensors were redefined as native Gazebo sensors, and their data is passed to ROS~2 by \ros{ros\_gz\_bridge} and, for images, \ros{ros\_gz\_image}. All bridged topics are remapped explicitly to the topic names of the physical robot. The robot is spawned with \ros{ros\_gz\_sim create}, which reads the robot description from its ROS topic. Finally, the odometry transform published by Gazebo can be switched off, so that an EKF can publish it instead, as on the physical robot (Chapter~5). Kuhnhenne \cite{kuhnhenne2026}, who uses the migrated twin, also describes the migration.
+The twin was first built for ROS~2 Humble and Gazebo Classic, the versions supplied with the robot. It was later migrated to ROS~2 Jazzy and Gazebo Harmonic, which are also used for the updated software of the physical robot \cite{kuhnhenne2026}. In Gazebo Harmonic, the simulator runs independently of ROS~2, so the migration changed how the robot is connected to ROS. The sensors were redefined as native Gazebo sensors, and their data is passed to ROS~2 by \ros{ros\_gz\_bridge} and, for images, \ros{ros\_gz\_image}. All bridged topics are remapped explicitly to the topic names of the physical robot. The robot is spawned with \ros{ros\_gz\_sim create}, which reads the robot description from its ROS topic. Finally, the odometry transform published by Gazebo can be switched off, so that an EKF can publish it instead, as on the physical robot (Chapter~\ref{ch:mapping}). Kuhnhenne \cite{kuhnhenne2026}, who uses the migrated twin, also describes the migration.
 
 % TODO: add one sentence stating which parts of the migration were done by you and which by Kuhnhenne.
 
@@ -146,7 +146,7 @@ When the camera was used for RTAB-Map, its image turned out to be rotated by 90$
 \end{figure}
 
 \subsection{IMU, Odometry and Ground Truth}
-The IMU is simulated at 100\,Hz with Gaussian noise ($\sigma = 0.009$) and published on \ros{/imu/data\_raw}; the wheel odometry of the drive system is published on \ros{/odom\_raw}. Both names match the physical robot. Unlike a real IMU, the simulated IMU reports an absolute orientation that does not drift, which has to be taken into account when it is fused with the odometry (Chapter~5).
+The IMU is simulated at 100\,Hz with Gaussian noise ($\sigma = 0.009$) and published on \ros{/imu/data\_raw}; the wheel odometry of the drive system is published on \ros{/odom\_raw}. Both names match the physical robot. Unlike a real IMU, the simulated IMU reports an absolute orientation that does not drift, which has to be taken into account when it is fused with the odometry (Chapter~\ref{ch:mapping}).
 
 The true pose of the robot is provided by Gazebo's pose publisher and republished as odometry on \ros{/ground\_truth/M3Pro/odom} by a small node developed by Kuhnhenne \cite{kuhnhenne2026}. It is used only to evaluate the pipelines and never by the navigation software itself.
 
@@ -154,7 +154,7 @@ The true pose of the robot is provided by Gazebo's pose publisher and republishe
 \label{sec:twin_world}
 All experiments use the maze world shown in \cref{fig:bg_gazebo_world}. It measures 20\,m $\times$ 20\,m and is enclosed by four 2\,m high walls. Inside, 36 rectangular blocks, 1\,m high, form corridors and rooms of different sizes. All obstacles stand on the floor, and each has a single plain colour. The floor is a checkerboard of 0.5\,m tiles. Six landmark pillars, each made of two stacked coloured boxes, were added to give the camera more distinctive features. They have no collision geometry, but both the camera and the GPU LiDARs see them, because these sensors work on the rendered scene (Section~\ref{sec:bg_gazebo}).
 
-Apart from the landmarks, the world offers little visual texture: most image features come from the floor pattern, which looks the same in many places. This makes the world a demanding test case for camera-based mapping and localization, as Chapter~5 shows.
+Apart from the landmarks, the world offers little visual texture: most image features come from the floor pattern, which looks the same in many places. This makes the world a demanding test case for camera-based mapping and localization, as Chapter~\ref{ch:mapping} shows.
 
 \section{Running the Twin}
 \label{sec:twin_running}
