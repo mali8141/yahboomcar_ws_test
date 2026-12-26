@@ -33,3 +33,8 @@
 \contentsline {figure}{\numberline {5.5}{\ignorespaces Camera-only map after a false loop closure was accepted: the map, consistent until then, bends, and walls appear twice at different angles.}}{40}{figure.caption.51}%
 \contentsline {figure}{\numberline {5.6}{\ignorespaces Saved maps of the maze from the three pipelines, shown at the same scale (white: free, black: occupied, grey: unknown).}}{41}{figure.caption.53}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces The slam\_toolbox map as loaded by the Nav2 map server. (a) With \texttt {free\_thresh} 0.25, all unknown cells, including the unobserved patches in the centre and the inside of the obstacles, are loaded as free space (white). (b) With 0.196, they remain unknown (grey).}}{44}{figure.caption.56}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Navigation with RTAB-Map localization (camera + LiDAR) in RViz2: the RTAB-Map grid with the inflated global costmap, the local costmap around the robot (bright colours) and the planned path to the goal (red line).}}{45}{figure.caption.57}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Local costmap in camera-only navigation, built from the depth point cloud. The LiDAR scans, which are not used in this configuration, are drawn as red points for comparison: they show the walls on both sides of the robot, whereas the costmap contains only the short piece of wall that the camera sees.}}{45}{figure.caption.58}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}}{49}{figure.caption.62}%

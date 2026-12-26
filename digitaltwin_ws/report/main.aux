@@ -404,22 +404,75 @@
 \@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Localization and navigation configurations.}}{42}{table.caption.54}\protected@file@percent }
 \newlabel{tab:nav_configs}{{6.1}{42}{Localization and navigation configurations}{table.caption.54}{}}
 \newlabel{tab:nav_configs@cref}{{[table][1][6]6.1}{[1][42][]42}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}AMCL Localization with LiDAR}{42}{section.6.1}\protected@file@percent }
-\newlabel{sec:nav_amcl}{{6.1}{42}{AMCL Localization with LiDAR}{section.6.1}{}}
-\newlabel{sec:nav_amcl@cref}{{[section][1][6]6.1}{[1][42][]42}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Nav2 parameters used in all configurations (\texttt  {M3Pro\_navigation/param/yahboom\_M3Pro.yaml}).}}{43}{table.caption.55}\protected@file@percent }
-\newlabel{tab:nav2_params}{{6.2}{43}{Nav2 parameters used in all configurations (\ros {M3Pro\_navigation/param/yahboom\_M3Pro.yaml})}{table.caption.55}{}}
-\newlabel{tab:nav2_params@cref}{{[table][2][6]6.2}{[1][42][]43}}
-\@writefile{toc}{\contentsline {paragraph}{Map loading.}{43}{section*.56}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}RTAB-Map Localization}{43}{section.6.2}\protected@file@percent }
-\newlabel{sec:nav_rtab}{{6.2}{43}{RTAB-Map Localization}{section.6.2}{}}
-\newlabel{sec:nav_rtab@cref}{{[section][2][6]6.2}{[1][43][]43}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Common Navigation Configuration}{42}{section.6.1}\protected@file@percent }
+\newlabel{sec:nav_common}{{6.1}{42}{Common Navigation Configuration}{section.6.1}{}}
+\newlabel{sec:nav_common@cref}{{[section][1][6]6.1}{[1][42][]42}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}AMCL Localization with LiDAR}{43}{section.6.2}\protected@file@percent }
+\newlabel{sec:nav_amcl}{{6.2}{43}{AMCL Localization with LiDAR}{section.6.2}{}}
+\newlabel{sec:nav_amcl@cref}{{[section][2][6]6.2}{[1][43][]43}}
+\@writefile{toc}{\contentsline {paragraph}{Map loading.}{43}{section*.55}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}RTAB-Map Localization}{43}{section.6.3}\protected@file@percent }
+\newlabel{sec:nav_rtab}{{6.3}{43}{RTAB-Map Localization}{section.6.3}{}}
+\newlabel{sec:nav_rtab@cref}{{[section][3][6]6.3}{[1][43][]43}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces The slam\_toolbox map as loaded by the Nav2 map server. (a) With \texttt  {free\_thresh} 0.25, all unknown cells, including the unobserved patches in the centre and the inside of the obstacles, are loaded as free space (white). (b) With 0.196, they remain unknown (grey).}}{44}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:nav_freethresh}{{6.1}{44}{The slam\_toolbox map as loaded by the Nav2 map server. (a) With \ros {free\_thresh} 0.25, all unknown cells, including the unobserved patches in the centre and the inside of the obstacles, are loaded as free space (white). (b) With 0.196, they remain unknown (grey)}{figure.caption.56}{}}
+\newlabel{fig:nav_freethresh@cref}{{[figure][1][6]6.1}{[1][43][]44}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}Camera-Only Navigation}{44}{section.6.4}\protected@file@percent }
+\newlabel{sec:nav_camera_only}{{6.4}{44}{Camera-Only Navigation}{section.6.4}{}}
+\newlabel{sec:nav_camera_only@cref}{{[section][4][6]6.4}{[1][44][]44}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Navigation with RTAB-Map localization (camera + LiDAR) in RViz2: the RTAB-Map grid with the inflated global costmap, the local costmap around the robot (bright colours) and the planned path to the goal (red line).}}{45}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:nav_rtab}{{6.2}{45}{Navigation with RTAB-Map localization (camera + LiDAR) in RViz2: the RTAB-Map grid with the inflated global costmap, the local costmap around the robot (bright colours) and the planned path to the goal (red line)}{figure.caption.57}{}}
+\newlabel{fig:nav_rtab@cref}{{[figure][2][6]6.2}{[1][44][]45}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Local costmap in camera-only navigation, built from the depth point cloud. The LiDAR scans, which are not used in this configuration, are drawn as red points for comparison: they show the walls on both sides of the robot, whereas the costmap contains only the short piece of wall that the camera sees.}}{45}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:nav_cam_costmap}{{6.3}{45}{Local costmap in camera-only navigation, built from the depth point cloud. The LiDAR scans, which are not used in this configuration, are drawn as red points for comparison: they show the walls on both sides of the robot, whereas the costmap contains only the short piece of wall that the camera sees}{figure.caption.58}{}}
+\newlabel{fig:nav_cam_costmap@cref}{{[figure][3][6]6.3}{[1][45][]45}}
+\citation{kuhnhenne2026}
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{47}{chapter.7}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{ch:experiments}{{7}{47}{Experiments and Evaluation}{chapter.7}{}}
+\newlabel{ch:experiments@cref}{{[chapter][7][]7}{[1][47][]47}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Experimental Setup}{47}{section.7.1}\protected@file@percent }
+\newlabel{sec:exp_setup}{{7.1}{47}{Experimental Setup}{section.7.1}{}}
+\newlabel{sec:exp_setup@cref}{{[section][1][7]7.1}{[1][47][]47}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Map Quality}{47}{section.7.2}\protected@file@percent }
+\newlabel{sec:exp_maps}{{7.2}{47}{Map Quality}{section.7.2}{}}
+\newlabel{sec:exp_maps@cref}{{[section][2][7]7.2}{[1][47][]47}}
+\@writefile{toc}{\contentsline {paragraph}{Method.}{47}{section*.59}\protected@file@percent }
+\citation{yagfarov2018map}
+\citation{zi2021metric}
+\@writefile{toc}{\contentsline {paragraph}{Results.}{48}{section*.60}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Map quality of the three saved maps after rigid alignment to the ground truth. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}}{48}{table.caption.61}\protected@file@percent }
+\newlabel{tab:exp_maps}{{7.1}{48}{Map quality of the three saved maps after rigid alignment to the ground truth. P and R: precision and recall of occupied cells with 0.1\,m tolerance}{table.caption.61}{}}
+\newlabel{tab:exp_maps@cref}{{[table][1][7]7.1}{[1][48][]48}}
+\@writefile{toc}{\contentsline {paragraph}{Interpretation.}{48}{section*.63}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}}{49}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:map_eval}{{7.1}{49}{Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell}{figure.caption.62}{}}
+\newlabel{fig:map_eval@cref}{{[figure][1][7]7.1}{[1][48][]49}}
+\citation{kuhnhenne2026}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Localization Accuracy}{50}{section.7.3}\protected@file@percent }
+\newlabel{sec:exp_localization}{{7.3}{50}{Localization Accuracy}{section.7.3}{}}
+\newlabel{sec:exp_localization@cref}{{[section][3][7]7.3}{[1][50][]50}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Localization error against ground truth (template).}}{50}{table.caption.64}\protected@file@percent }
+\newlabel{tab:exp_loc}{{7.2}{50}{Localization error against ground truth (template)}{table.caption.64}{}}
+\newlabel{tab:exp_loc@cref}{{[table][2][7]7.2}{[1][50][]50}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.4}Navigation}{50}{section.7.4}\protected@file@percent }
+\newlabel{sec:exp_navigation}{{7.4}{50}{Navigation}{section.7.4}{}}
+\newlabel{sec:exp_navigation@cref}{{[section][4][7]7.4}{[1][50][]50}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.5}Holonomic versus Differential Navigation}{50}{section.7.5}\protected@file@percent }
+\newlabel{sec:exp_holonomic}{{7.5}{50}{Holonomic versus Differential Navigation}{section.7.5}{}}
+\newlabel{sec:exp_holonomic@cref}{{[section][5][7]7.5}{[1][50][]50}}
+\citation{kuhnhenne2026}
+\citation{kuhnhenne2026}
+\citation{kuhnhenne2026}
 \bibstyle{ieeetr}
 \bibdata{references}
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Camera-Only Navigation}{44}{section.6.3}\protected@file@percent }
-\newlabel{sec:nav_camera_only}{{6.3}{44}{Camera-Only Navigation}{section.6.3}{}}
-\newlabel{sec:nav_camera_only@cref}{{[section][3][6]6.3}{[1][44][]44}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Visualization}{44}{section.6.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Navigation results per configuration (template).}}{51}{table.caption.65}\protected@file@percent }
+\newlabel{tab:exp_nav}{{7.3}{51}{Navigation results per configuration (template)}{table.caption.65}{}}
+\newlabel{tab:exp_nav@cref}{{[table][3][7]7.3}{[1][50][]51}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.6}Discussion: Simulation and the Real Robot}{51}{section.7.6}\protected@file@percent }
+\newlabel{sec:exp_sim2real}{{7.6}{51}{Discussion: Simulation and the Real Robot}{section.7.6}{}}
+\newlabel{sec:exp_sim2real@cref}{{[section][6][7]7.6}{[1][51][]51}}
 \bibcite{yahboom_m3pro}{1}
 \bibcite{kuhnhenne2026}{2}
 \bibcite{tao2019digital}{3}
@@ -463,4 +516,4 @@
 \bibcite{tminiplus}{41}
 \bibcite{orbbec_dabai}{42}
 \bibcite{yahboom_study}{43}
-\gdef \@abspage@last{58}
+\gdef \@abspage@last{65}
