@@ -1,0 +1,6 @@
+label,leg,goal_x,goal_y,result,time,recoveries,path_length,final_error
+rtabmap_camera_lidar,1,4.2,5.0,succeeded,47.4,1,7.49,0.427
+rtabmap_camera_lidar,2,5.0,-3.2,succeeded,57.2,0,10.62,0.482
+rtabmap_camera_lidar,3,-5.0,-5.0,succeeded,68.9,1,12.75,0.693
+rtabmap_camera_lidar,4,-4.2,4.6,succeeded,55.8,0,10.37,0.902
+rtabmap_camera_lidar,5,0.0,0.0,succeeded,49.2,1,7.20,0.630
