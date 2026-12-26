@@ -18,3 +18,4 @@
 \contentsline {table}{\numberline {7.1}{\ignorespaces Map quality after rigid alignment to the reference grid. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}}{49}{table.caption.60}%
 \contentsline {table}{\numberline {7.2}{\ignorespaces Localization error against ground truth along the evaluation route. Corrected: after removing the rigid offset of the respective map (Section~\ref {sec:exp_maps}).}}{49}{table.caption.62}%
 \contentsline {table}{\numberline {7.3}{\ignorespaces Navigation along the evaluation route (five goals, about 45\,m).}}{52}{table.caption.68}%
+\addvspace {10\p@ }

@@ -93,3 +93,7 @@
 \contentsline {paragraph}{RTAB-Map camera only.}{51}{section*.67}%
 \contentsline {section}{\numberline {7.4}Navigation}{51}{section.7.4}%
 \contentsline {section}{\numberline {7.5}Discussion}{52}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Conclusion and Future Work}{54}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{54}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Limitations}{55}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Future Work}{55}{section.8.3}%

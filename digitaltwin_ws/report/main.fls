@@ -616,6 +616,11 @@ INPUT ./figures/exp_trajectories.png
 INPUT ./figures/exp_trajectories.png
 INPUT ./figures/exp_trajectories.png
 INPUT ./figures/exp_trajectories.png
+INPUT ./chapters/08_conclusion.tex
+INPUT ./chapters/08_conclusion.tex
+INPUT ./chapters/08_conclusion.tex
+INPUT ./chapters/08_conclusion.tex
+INPUT chapters/08_conclusion.tex
 INPUT ./main.bbl
 INPUT ./main.bbl
 INPUT main.bbl

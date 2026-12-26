@@ -41,3 +41,4 @@
 \contentsline {figure}{\numberline {7.2}{\ignorespaces Reference grid (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}}{50}{figure.caption.61}%
 \contentsline {figure}{\numberline {7.3}{\ignorespaces Measured position error (top) and heading error (bottom) of the three configurations over the distance travelled along the evaluation route.}}{51}{figure.caption.63}%
 \contentsline {figure}{\numberline {7.4}{\ignorespaces Estimated (solid) and true (dashed) path of each configuration along the evaluation route, drawn on the slam\_toolbox map for orientation.}}{52}{figure.caption.64}%
+\addvspace {10\p@ }

@@ -2,41 +2,28 @@
 \label{ch:conclusion}
 
 \section{Summary}
-This thesis presented a digital twin of the Yahboom ROSMASTER M3~Pro built with ROS~2 and Gazebo. The twin reproduces the robot's dual LiDAR, RGB-D camera, IMU and wheel odometry and publishes them under the topic names and frames of the physical robot, so that the same software stack runs in simulation and on hardware (RQ1). On this twin, three mapping pipelines and three localization and navigation configurations were implemented, ranging from LiDAR-only to fully camera-based navigation without LiDAR.
+\label{sec:summary}
+This thesis designed and implemented a ROS~2 and Gazebo digital twin of the Yahboom ROSMASTER M3~Pro and used it to develop and compare LiDAR-based and camera-based mapping, localization and navigation pipelines against simulation ground truth.
 
-Several effects that limit these pipelines in simulation were identified and addressed (RQ3):
-\begin{itemize}
-  \item Wheel odometry overestimated rotation by 3.3\,\% in place and by 21\,\% along an arc. The resulting heading error distorted RTAB-Map maps; fusing wheel velocity with the IMU yaw rate in an EKF removed the distortion.
-  \item LiDAR hits on the robot's own body appeared as trails in RTAB-Map grids and were removed with a minimum range of 0.35\,m.
-  \item In the low-texture maze, visual odometry lost track repeatedly, and camera-only loop closures matched different places with similar floor patterns. Camera-only mapping became reliable with EKF odometry and stricter loop-closure verification.
-\end{itemize}
+The twin reproduces the robot's two LiDARs at their real mounting positions, its RGB-D camera, its IMU and its wheel odometry, and publishes them under the topic names and coordinate frames of the physical robot. Its software can therefore run unchanged in simulation and on the hardware, and the robot's own start-up software could be run against the simulation. Building the twin required correcting the manufacturer's robot model, reproducing the base motion, migrating the twin from Gazebo Classic to Gazebo Harmonic, and correcting the orientation of the simulated camera. Every pipeline is started by a single script, and the twin provides the true pose of the robot and a reference map of the world for evaluation. The twin was also used outside this thesis: Kuhnhenne developed and evaluated an acoustic patrol application on it before running it on the physical robot \cite{kuhnhenne2026}, and the audio tools developed in this thesis work with both the simulated and the real microphone array.
 
-For RQ2, the map evaluation against ground truth shows that all three mappers reproduce the maze with accuracies of 0.92--0.94. slam\_toolbox places walls most precisely (ADNN$_{occ}$ 0.12\,m). Camera-only RTAB-Map reaches a similar wall distance error (0.12\,m) and the highest coverage, while the camera + LiDAR map is the least precise (0.22\,m), mainly because of one region rotated by 9.5$^\circ$ and thicker, noisier walls.
+On the twin, three mapping pipelines were implemented: LiDAR mapping with slam\_toolbox, and RTAB-Map with camera and LiDAR or with the camera alone. Several problems had to be solved along the way. The wheel odometry of the four-wheel base miscounts every turn; on a test drive of 6\,m, its heading error reached 26$^\circ$, which distorted the first RTAB-Map maps. An EKF that takes the heading rate from the IMU reduced the heading error to within 2$^\circ$ and made the maps consistent. LiDAR hits on the robot's own body, visual odometry that lost track in the low-texture maze, and false loop closures between places with similar floor patterns were removed with a minimum range for the grid, EKF odometry and stricter loop-closure verification.
 
-\todo{Complete RQ2 with the localization and navigation results: which localization method is most accurate, and which navigation configuration succeeds most often.}
+Three localization and navigation configurations were built on these maps with Nav2: AMCL with LiDAR, and RTAB-Map localization with camera and LiDAR or with the camera alone, the latter detecting obstacles with the depth camera. The evaluation against ground truth gave three main results. First, all three maps reproduce the maze, with accuracies between 0.92 and 0.94; slam\_toolbox places walls most precisely, while the camera + LiDAR map is the least precise because of one region rotated by 9.5$^\circ$. Second, the localization error is dominated by the map: after removing the offset of each map, AMCL and camera-only localization were accurate to about 0.1\,m, whereas the camera + LiDAR configuration was off by up to 0.8\,m in the distorted region of its map. Third, all three configurations reached all five goals of a 45\,m evaluation route without manual intervention, with the map quality again visible in the remaining distance to the goals and in the recoveries.
+
+In this world, camera-only navigation on a consistent map was therefore as accurate as LiDAR-based navigation. LiDAR remains the more robust choice: it sees all around the robot, and its maps need no special care to stay consistent.
 
 \section{Limitations}
 \label{sec:limitations}
-\begin{itemize}
-  \item \textbf{No hardware validation.} All results were obtained in simulation. Comparisons with the physical robot rely on the experiments of another thesis \cite{kuhnhenne2026}.
-  \item \textbf{Idealized sensors and motion.} Simulated sensors have no realistic noise model, the simulated IMU orientation does not drift, and the mecanum rollers are not modelled.
-  \item \textbf{Low-texture world.} Most visual features come from the repeating checkerboard floor, which limits all camera-based components.
-  \item \textbf{Non-holonomic base in Gazebo Harmonic.} The current twin drives the base with a differential-drive plugin that ignores lateral velocity, so it does not reproduce the mecanum base's sideways motion (Section~\ref{sec:twin_motion_harmonic}).
-  \item \textbf{Residual drift.} The full-fusion map retains a rotation of 9.5$^\circ$ in one region that no loop closure corrected.
-  \item \textbf{Camera field of view.} In camera-only navigation, obstacles beside and behind the robot are not detected.
-  \item \textbf{Simulation speed.} The simulation runs at about 0.3$\times$ real time on the development laptop.
-  \item \textbf{Database size.} A full-fusion database is about 1.3\,GB, because a node with full RGB-D images is stored every 5\,cm.
-\end{itemize}
+All results were obtained in simulation, and each navigation configuration drove the evaluation route once. The simulated sensors are idealized: the LiDARs and the IMU have only Gaussian noise, and the camera images contain no noise, motion blur or changes in lighting. On the other hand, the maze offers less visual texture than most real environments. Camera-based results in particular can therefore not be transferred directly to the physical robot. The base of the current twin moves like a differential-drive robot, because Gazebo Harmonic's differential-drive system ignores lateral velocity, so the sideways motion of the mecanum base was not part of the evaluation. The camera + LiDAR map retains one rotated region, and in camera-only navigation, obstacles beside and behind the robot are not detected. Finally, the simulation runs at only about 0.3 times real time on the computer used.
+
 
 \section{Future Work}
-\begin{itemize}
-  \item Restore holonomic motion in Gazebo Harmonic (e.g.\ with the \ros{MecanumDrive} or \ros{VelocityControl} system) and compare holonomic and differential navigation.
-  \item Validate the pipelines on the physical robot and compare simulated and real errors directly.
-  \item Add textured walls and visual landmarks to the simulated world to improve visual odometry and loop closure.
-  \item Correct the residual drift by revisiting poorly closed regions or by adding LiDAR ICP odometry seeded by the EKF.
-  \item Increase \ros{RGBD/LinearUpdate} to 0.1\,m, which would roughly halve the database size.
-  \item Re-integrate the robotic arm and add manipulation with MoveIt~2.
-  \item Add further interfaces such as voice control, and sensors such as a thermal camera.
-\end{itemize}
+\label{sec:future}
+The most direct extension is to restore holonomic motion in Gazebo Harmonic, for example with its mecanum-drive system, and to compare holonomic and differential navigation in the same world. Together with the omnidirectional motion model in AMCL and lateral sampling in the controller, this would let the twin reproduce the full motion of the physical robot.
 
-The twin has already been used beyond this thesis: Kuhnhenne \cite{kuhnhenne2026} developed and evaluated an acoustic patrol application on it before running it on the physical robot. This shows that the twin can serve as a shared development platform for the M3~Pro.
+The second step is a validation on the physical robot. Because the twin and the robot share the same topics, frames and pipeline scripts, the experiments of Chapter~\ref{ch:experiments} could be repeated on the hardware with an external reference, such as a motion-capture system, and compared directly with the simulated results. This would show how closely the twin predicts the behaviour of the real robot, and where its sensor models need to be refined.
+
+In simulation, the evaluation can be extended with repeated runs and additional routes, to state the differences between the configurations with statistical confidence, and with a test of global localization from an unknown start pose. A world with textured walls and typical factory objects, such as shelves and machines, would make the camera-based results more representative. The remaining map distortion could be addressed by revisiting poorly closed regions during mapping, and the limited field of view in camera-only navigation by combining the camera with a low-cost range sensor.
+
+Finally, the robotic arm, which is part of the robot model but was not used in this thesis, could be controlled with \ros{ros2\_control} and MoveIt~2. Combined with the navigation pipelines, this would turn the twin into a complete platform for developing mobile manipulation tasks, such as machine tending on a factory floor, before they are run on the physical robot.
