@@ -1,6 +1,0 @@
-label,leg,goal_x,goal_y,result,time,recoveries,path_length,final_error
-rtabmap_camera_only,1,4.2,5.0,succeeded,38.4,0,6.68,0.036
-rtabmap_camera_only,2,5.0,-3.2,succeeded,53.7,0,9.95,0.285
-rtabmap_camera_only,3,-5.0,-5.0,succeeded,56.4,0,10.47,0.504
-rtabmap_camera_only,4,-4.2,4.6,succeeded,54.4,0,9.95,0.404
-rtabmap_camera_only,5,0.0,0.0,succeeded,33.5,0,6.34,0.309

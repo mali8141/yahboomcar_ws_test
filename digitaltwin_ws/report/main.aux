@@ -426,7 +426,6 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Local costmap in camera-only navigation, built from the depth point cloud. The LiDAR scans, which are not used in this configuration, are drawn as red points for comparison: they show the walls on both sides of the robot, whereas the costmap contains only the short piece of wall that the camera sees.}}{45}{figure.caption.58}\protected@file@percent }
 \newlabel{fig:nav_cam_costmap}{{6.3}{45}{Local costmap in camera-only navigation, built from the depth point cloud. The LiDAR scans, which are not used in this configuration, are drawn as red points for comparison: they show the walls on both sides of the robot, whereas the costmap contains only the short piece of wall that the camera sees}{figure.caption.58}{}}
 \newlabel{fig:nav_cam_costmap@cref}{{[figure][3][6]6.3}{[1][45][]45}}
-\citation{kuhnhenne2026}
 \@writefile{toc}{\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{47}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
@@ -435,44 +434,47 @@
 \@writefile{toc}{\contentsline {section}{\numberline {7.1}Experimental Setup}{47}{section.7.1}\protected@file@percent }
 \newlabel{sec:exp_setup}{{7.1}{47}{Experimental Setup}{section.7.1}{}}
 \newlabel{sec:exp_setup@cref}{{[section][1][7]7.1}{[1][47][]47}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.2}Map Quality}{47}{section.7.2}\protected@file@percent }
-\newlabel{sec:exp_maps}{{7.2}{47}{Map Quality}{section.7.2}{}}
-\newlabel{sec:exp_maps@cref}{{[section][2][7]7.2}{[1][47][]47}}
-\@writefile{toc}{\contentsline {paragraph}{Method.}{47}{section*.59}\protected@file@percent }
 \citation{yagfarov2018map}
 \citation{zi2021metric}
-\@writefile{toc}{\contentsline {paragraph}{Results.}{48}{section*.60}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Map quality of the three saved maps after rigid alignment to the ground truth. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}}{48}{table.caption.61}\protected@file@percent }
-\newlabel{tab:exp_maps}{{7.1}{48}{Map quality of the three saved maps after rigid alignment to the ground truth. P and R: precision and recall of occupied cells with 0.1\,m tolerance}{table.caption.61}{}}
-\newlabel{tab:exp_maps@cref}{{[table][1][7]7.1}{[1][48][]48}}
-\@writefile{toc}{\contentsline {paragraph}{Interpretation.}{48}{section*.63}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}}{49}{figure.caption.62}\protected@file@percent }
-\newlabel{fig:map_eval}{{7.1}{49}{Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell}{figure.caption.62}{}}
-\newlabel{fig:map_eval@cref}{{[figure][1][7]7.1}{[1][48][]49}}
-\citation{kuhnhenne2026}
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Localization Accuracy}{50}{section.7.3}\protected@file@percent }
-\newlabel{sec:exp_localization}{{7.3}{50}{Localization Accuracy}{section.7.3}{}}
-\newlabel{sec:exp_localization@cref}{{[section][3][7]7.3}{[1][50][]50}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Localization error against ground truth (template).}}{50}{table.caption.64}\protected@file@percent }
-\newlabel{tab:exp_loc}{{7.2}{50}{Localization error against ground truth (template)}{table.caption.64}{}}
-\newlabel{tab:exp_loc@cref}{{[table][2][7]7.2}{[1][50][]50}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.4}Navigation}{50}{section.7.4}\protected@file@percent }
-\newlabel{sec:exp_navigation}{{7.4}{50}{Navigation}{section.7.4}{}}
-\newlabel{sec:exp_navigation@cref}{{[section][4][7]7.4}{[1][50][]50}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.5}Holonomic versus Differential Navigation}{50}{section.7.5}\protected@file@percent }
-\newlabel{sec:exp_holonomic}{{7.5}{50}{Holonomic versus Differential Navigation}{section.7.5}{}}
-\newlabel{sec:exp_holonomic@cref}{{[section][5][7]7.5}{[1][50][]50}}
-\citation{kuhnhenne2026}
-\citation{kuhnhenne2026}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Evaluation route on the reference grid of the maze: start and end at the spawn pose, waypoints 1--4, and the true path driven in the AMCL run.}}{48}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:exp_route}{{7.1}{48}{Evaluation route on the reference grid of the maze: start and end at the spawn pose, waypoints 1--4, and the true path driven in the AMCL run}{figure.caption.59}{}}
+\newlabel{fig:exp_route@cref}{{[figure][1][7]7.1}{[1][48][]48}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Map Quality}{48}{section.7.2}\protected@file@percent }
+\newlabel{sec:exp_maps}{{7.2}{48}{Map Quality}{section.7.2}{}}
+\newlabel{sec:exp_maps@cref}{{[section][2][7]7.2}{[1][48][]48}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Map quality after rigid alignment to the reference grid. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}}{49}{table.caption.60}\protected@file@percent }
+\newlabel{tab:exp_maps}{{7.1}{49}{Map quality after rigid alignment to the reference grid. P and R: precision and recall of occupied cells with 0.1\,m tolerance}{table.caption.60}{}}
+\newlabel{tab:exp_maps@cref}{{[table][1][7]7.1}{[1][48][]49}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Localization Accuracy}{49}{section.7.3}\protected@file@percent }
+\newlabel{sec:exp_localization}{{7.3}{49}{Localization Accuracy}{section.7.3}{}}
+\newlabel{sec:exp_localization@cref}{{[section][3][7]7.3}{[1][49][]49}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Localization error against ground truth along the evaluation route. Corrected: after removing the rigid offset of the respective map (Section~\ref {sec:exp_maps}).}}{49}{table.caption.62}\protected@file@percent }
+\newlabel{tab:exp_loc}{{7.2}{49}{Localization error against ground truth along the evaluation route. Corrected: after removing the rigid offset of the respective map (Section~\ref {sec:exp_maps})}{table.caption.62}{}}
+\newlabel{tab:exp_loc@cref}{{[table][2][7]7.2}{[1][49][]49}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.2}{\ignorespaces Reference grid (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}}{50}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:map_eval}{{7.2}{50}{Reference grid (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell}{figure.caption.61}{}}
+\newlabel{fig:map_eval@cref}{{[figure][2][7]7.2}{[1][48][]50}}
+\@writefile{toc}{\contentsline {paragraph}{AMCL.}{50}{section*.65}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{RTAB-Map camera + LiDAR.}{50}{section*.66}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.3}{\ignorespaces Measured position error (top) and heading error (bottom) of the three configurations over the distance travelled along the evaluation route.}}{51}{figure.caption.63}\protected@file@percent }
+\newlabel{fig:exp_loc_error}{{7.3}{51}{Measured position error (top) and heading error (bottom) of the three configurations over the distance travelled along the evaluation route}{figure.caption.63}{}}
+\newlabel{fig:exp_loc_error@cref}{{[figure][3][7]7.3}{[1][49][]51}}
+\@writefile{toc}{\contentsline {paragraph}{RTAB-Map camera only.}{51}{section*.67}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.4}Navigation}{51}{section.7.4}\protected@file@percent }
+\newlabel{sec:exp_navigation}{{7.4}{51}{Navigation}{section.7.4}{}}
+\newlabel{sec:exp_navigation@cref}{{[section][4][7]7.4}{[1][51][]51}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7.4}{\ignorespaces Estimated (solid) and true (dashed) path of each configuration along the evaluation route, drawn on the slam\_toolbox map for orientation.}}{52}{figure.caption.64}\protected@file@percent }
+\newlabel{fig:exp_trajectories}{{7.4}{52}{Estimated (solid) and true (dashed) path of each configuration along the evaluation route, drawn on the slam\_toolbox map for orientation}{figure.caption.64}{}}
+\newlabel{fig:exp_trajectories@cref}{{[figure][4][7]7.4}{[1][49][]52}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Navigation along the evaluation route (five goals, about 45\,m).}}{52}{table.caption.68}\protected@file@percent }
+\newlabel{tab:exp_nav}{{7.3}{52}{Navigation along the evaluation route (five goals, about 45\,m)}{table.caption.68}{}}
+\newlabel{tab:exp_nav@cref}{{[table][3][7]7.3}{[1][51][]52}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.5}Discussion}{52}{section.7.5}\protected@file@percent }
+\newlabel{sec:exp_discussion}{{7.5}{52}{Discussion}{section.7.5}{}}
+\newlabel{sec:exp_discussion@cref}{{[section][5][7]7.5}{[1][52][]52}}
 \citation{kuhnhenne2026}
 \bibstyle{ieeetr}
 \bibdata{references}
-\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Navigation results per configuration (template).}}{51}{table.caption.65}\protected@file@percent }
-\newlabel{tab:exp_nav}{{7.3}{51}{Navigation results per configuration (template)}{table.caption.65}{}}
-\newlabel{tab:exp_nav@cref}{{[table][3][7]7.3}{[1][50][]51}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.6}Discussion: Simulation and the Real Robot}{51}{section.7.6}\protected@file@percent }
-\newlabel{sec:exp_sim2real}{{7.6}{51}{Discussion: Simulation and the Real Robot}{section.7.6}{}}
-\newlabel{sec:exp_sim2real@cref}{{[section][6][7]7.6}{[1][51][]51}}
 \bibcite{yahboom_m3pro}{1}
 \bibcite{kuhnhenne2026}{2}
 \bibcite{tao2019digital}{3}
@@ -516,4 +518,4 @@
 \bibcite{tminiplus}{41}
 \bibcite{orbbec_dabai}{42}
 \bibcite{yahboom_study}{43}
-\gdef \@abspage@last{65}
+\gdef \@abspage@last{67}

@@ -1,0 +1,9 @@
+Localization error against ground truth
+AMCL (LiDAR)                 mean 0.193  median 0.207  std 0.113  max 0.418  RMSE 0.223 m   mean|yaw| 1.36 deg   (1272 samples, 45.1 m, 254 s)
+RTAB-Map camera + LiDAR      mean 0.571  median 0.576  std 0.234  max 0.997  RMSE 0.617 m   mean|yaw| 2.07 deg   (1406 samples, 48.0 m, 281 s)
+RTAB-Map camera only         mean 0.294  median 0.316  std 0.143  max 0.507  RMSE 0.327 m   mean|yaw| 1.64 deg   (1201 samples, 43.2 m, 240 s)
+
+Navigation along the route
+AMCL (LiDAR)                 reached 5/5  time 247 s  path 45.1 m  recoveries 0  final error 0.216 m
+RTAB-Map camera + LiDAR      reached 5/5  time 278 s  path 48.4 m  recoveries 3  final error 0.627 m
+RTAB-Map camera only         reached 5/5  time 236 s  path 43.4 m  recoveries 0  final error 0.308 m

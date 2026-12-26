@@ -1,45 +1,39 @@
 \chapter{Experiments and Evaluation}
 \label{ch:experiments}
 
-This chapter describes how the pipelines of Chapters~\ref{ch:mapping} and~\ref{ch:navigation} are evaluated against the ground truth of the digital twin. The metrics follow Section~\ref{sec:metrics} and are the same as those used by Kuhnhenne \cite{kuhnhenne2026}, so that results on the same robot can be compared.
-
-The map evaluation (Section~\ref{sec:exp_maps}) was carried out on the three saved maps. The localization and navigation experiments (Sections~\ref{sec:exp_localization} and~\ref{sec:exp_navigation}) have not been run yet; their tables are templates.
-
-\todo{Run the localization and navigation experiments and fill \cref{tab:exp_loc,tab:exp_nav}, with one paragraph of interpretation under each.}
+This chapter evaluates the mapping, localization and navigation pipelines of Chapters~\ref{ch:mapping} and~\ref{ch:navigation}. Because every experiment runs in the digital twin, the true pose of the robot and the true layout of the world are known exactly, so that each pipeline can be compared against ground truth rather than judged by eye. The metrics follow Section~\ref{sec:metrics}.
 
 \section{Experimental Setup}
 \label{sec:exp_setup}
-\begin{itemize}
-  \item \textbf{Environment.} The maze world of Chapter~\ref{ch:twin}, simulated at about 0.3$\times$ real time with \ros{use\_sim\_time:=true} (Section~\ref{sec:sim_speed}).
-  \item \textbf{Hardware and software.} Lenovo LOQ laptop with an NVIDIA GeForce RTX~5050, Ubuntu~24.04, ROS~2 Jazzy and Gazebo Harmonic. \todoinline{add CPU and RAM}
-  \item \textbf{Ground truth.} The true robot pose from Gazebo (\ros{/ground\_truth/M3Pro/odom}) and a ground-truth occupancy grid generated from the world file (Section~\ref{sec:exp_maps}).
-  \item \textbf{Localization logger.} \ros{localization\_error\_logger.py}, started with \texttt{--eval}, compares the estimated pose (\ros{map}$\rightarrow$\ros{base\_footprint}) with the ground truth and writes the error to a CSV file. Because it works with any method that publishes \ros{map}$\rightarrow$\ros{odom}, the same tool is used for all three localization methods.
-  \item \textbf{Routes.} \todoinline{Define fixed waypoint routes (e.g.\ 4 routes) used for every method, and add a figure of them.}
-\end{itemize}
+All experiments use the maze world of Section~\ref{sec:twin_world} and were run on a laptop with an NVIDIA GeForce RTX~5050 graphics card, which Gazebo uses to render the LiDAR and camera data, under Ubuntu~24.04, ROS~2 Jazzy and Gazebo Harmonic. % TODO: add CPU and RAM, e.g. "with an Intel Core i7-... processor, 16\,GB of RAM and ..."
+On this computer, the simulation runs at about 0.3 times real time (Section~\ref{sec:sim_speed}); all times in this chapter are given in simulation time.
+
+Two sources of ground truth are used. For the maps, a reference occupancy grid is generated from the world file by rasterizing every box of the world at 5\,cm. For localization and navigation, the true pose of the robot is taken from Gazebo on \ros{/ground\_truth/M3Pro/odom}. The robot is always spawned at the world origin, and all maps were built from there, so that map frame and world frame coincide.
+
+Three tools were written for the evaluation. The script \ros{eval\_maps.py} compares saved maps with the reference grid. The node \ros{localization\_error\_logger.py} records the estimated pose, given by the transform \ros{map}$\rightarrow$\ros{base\_footprint}, and the true pose five times per second and writes both to a CSV file. Since every localization method publishes this transform, the same node is used for all three configurations; the navigation scripts start it with the option \texttt{--eval}. The node \ros{run\_waypoints.py} sends a fixed sequence of goals to Nav2 and records for every leg whether the goal was reached, the time, the number of recoveries, the distance driven and the true distance to the goal at the end.
+
+All navigation configurations drive the same route (\cref{fig:exp_route}): a loop of about 45\,m from the spawn pose through four waypoints in different parts of the maze and back to the start. The waypoints were chosen automatically from the reference grid so that each lies at least 0.8\,m from the nearest obstacle and in free space in all three maps. The route includes long straight corridors, narrow passages and turns in both directions. Each configuration drove the route once.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\linewidth]{exp_route}
+\caption{Evaluation route on the reference grid of the maze: start and end at the spawn pose, waypoints 1--4, and the true path driven in the AMCL run.}
+\label{fig:exp_route}
+\end{figure}
 
 \section{Map Quality}
 \label{sec:exp_maps}
-\paragraph{Method.} The three saved maps were compared with a ground-truth grid generated from \ros{maze\_visualFeatures.world}. Every box of the world is rasterized at 5\,cm in the world frame. The landmark pillars are included, because both the camera and the rendering-based LiDAR see them. Only the \emph{surface} cells of obstacles (obstacle cells next to free space) count as occupied; the inside of the 1\,m thick blocks is excluded, because no range sensor can observe it. All other cells inside the border are free.
+The three saved maps of Chapter~\ref{ch:mapping} were compared with the reference grid. Only the surface cells of obstacles, those next to free space, count as occupied, because no range sensor can observe the inside of the 1\,m thick blocks. The landmark pillars are included, because both the camera and the LiDARs see them. Each map is first aligned to the reference by a rigid 2D ICP on its occupied cells, as is common for map comparison \cite{yagfarov2018map,zi2021metric}; this separates a constant offset of the whole map from errors in its shape. The alignment found offsets $(x, y, \psi)$ of $(0.19\,\mathrm{m}, -0.08\,\mathrm{m}, -0.4^\circ)$ for slam\_toolbox, $(-0.04\,\mathrm{m}, 0.15\,\mathrm{m}, -0.5^\circ)$ for RTAB-Map camera + LiDAR and $(-0.09\,\mathrm{m}, 0.33\,\mathrm{m}, -1.6^\circ)$ for RTAB-Map camera only.
 
-The robot is spawned at the world origin, so map and world frames should coincide. Each map is nevertheless first aligned to the ground truth by a rigid 2D ICP on its occupied cells, as is common for map comparison \cite{yagfarov2018map,zi2021metric}. This separates a constant frame offset from errors in the map's shape. The alignment found offsets $(x, y, \psi)$ of $(0.19\,\mathrm{m}, -0.08\,\mathrm{m}, -0.4^\circ)$ for slam\_toolbox, $(-0.04\,\mathrm{m}, 0.15\,\mathrm{m}, -0.5^\circ)$ for RTAB-Map camera + LiDAR and $(-0.09\,\mathrm{m}, 0.33\,\mathrm{m}, -1.6^\circ)$ for RTAB-Map camera only. Unknown map cells (grey value 205) are treated as unknown, independent of the threshold in the map's YAML file (see Section~\ref{sec:nav_amcl}). The metrics follow Section~\ref{sec:metrics}:
-\begin{itemize}
-  \item \emph{Accuracy}: share of cells, known in both grids, that carry the same label.
-  \item \emph{Coverage}: share of the true free space that the map labels as known.
-  \item \emph{Occupied precision and recall}: share of mapped obstacle cells within 0.1\,m of a true surface, and share of true surface cells in the observed area within 0.1\,m of a mapped obstacle. A tolerance of two cells is used, because walls in SLAM maps are usually two to three cells thick.
-  \item \emph{ADNN}: average distance from each mapped occupied (free) cell to the nearest true occupied (free) cell.
-\end{itemize}
-
-The evaluation is implemented in the script \ros{eval\_maps.py}, which takes the world file and any number of saved map YAML files and writes the metrics and overlay images, so that it can be rerun on new maps.
-
-\paragraph{Results.} \Cref{tab:exp_maps} lists the results and \cref{fig:map_eval} shows the maps over the ground truth.
+Accuracy is the share of cells known in both grids that carry the same label, and coverage the share of the true free space that the map labels as known. Occupied precision and recall measure the share of mapped obstacle cells that lie within 0.1\,m of a true obstacle surface, and the share of true surface cells that lie within 0.1\,m of a mapped obstacle; the tolerance of two cells allows for walls that SLAM draws two to three cells thick. ADNN is the average distance from each mapped occupied or free cell to the nearest true cell of the same kind. \Cref{tab:exp_maps} lists the results, and \cref{fig:map_eval} shows the aligned maps over the reference.
 
 \begin{table}[ht]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Map quality of the three saved maps after rigid alignment to the ground truth. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}
+\caption{Map quality after rigid alignment to the reference grid. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}
 \label{tab:exp_maps}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Mapper & Acc.\ $\uparrow$ & Cov.\ $\uparrow$ & Occ.\ P $\uparrow$ & Occ.\ R $\uparrow$ & ADNN$_{occ}$ [m] $\downarrow$ & ADNN$_{free}$ [m] $\downarrow$ \\
+Mapping pipeline & Acc.\ $\uparrow$ & Cov.\ $\uparrow$ & Occ.\ P $\uparrow$ & Occ.\ R $\uparrow$ & ADNN$_{occ}$ [m] $\downarrow$ & ADNN$_{free}$ [m] $\downarrow$ \\
 \midrule
 slam\_toolbox (LiDAR) & 0.944 & 0.922 & 0.54 & 0.70 & 0.117 & 0.004 \\
 RTAB-Map camera + LiDAR & 0.916 & 0.910 & 0.38 & 0.66 & 0.215 & 0.026 \\
@@ -48,72 +42,87 @@ RTAB-Map camera only & 0.931 & 0.953 & 0.48 & 0.79 & 0.121 & 0.004 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[p]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=0.93\linewidth]{map_eval}
-\caption{Ground truth (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}
+\caption{Reference grid (a) and the three saved maps after rigid alignment (b--d). Blue: true obstacle surfaces; black: mapped obstacles; green: mapped obstacle in exactly the true cell.}
 \label{fig:map_eval}
 \end{figure}
 
-\paragraph{Interpretation.} All three maps reproduce the maze layout, with accuracies between 0.92 and 0.94. The differences lie in the obstacle cells.
+All three maps reproduce the layout of the maze, with accuracies between 0.92 and 0.94; the differences lie in the obstacle cells. slam\_toolbox places walls most precisely, with an occupied precision of 0.54 and an ADNN$_{occ}$ of 0.12\,m, and its shape is consistent across the whole maze. Its coverage of 0.92 is limited by areas that the scans did not reach. RTAB-Map camera + LiDAR has the lowest precision (0.38) and the largest ADNN$_{occ}$ (0.22\,m). The main reason is the top-left room, which is rotated by 9.5$^\circ$ against the rest of the map (Section~\ref{sec:rangemin}) and alone accounts for 16\,\% of the total obstacle distance error; outside it, the walls are also drawn thicker and with more scattered cells than in the other maps. RTAB-Map camera only reaches the highest coverage (0.95) and recall (0.79), and its ADNN$_{occ}$ of 0.12\,m is close to slam\_toolbox. It shows no rotated region, which confirms the strict loop-closure settings of Section~\ref{sec:map_camera}. Its lower precision comes from short spurious marks near walls, caused by the depth image.
 
-\begin{itemize}
-  \item \textbf{slam\_toolbox} places walls most precisely (occupied precision 0.54, ADNN$_{occ}$ 0.12\,m). Its map is offset from the world frame by about 0.2\,m, but its shape is consistent; the top-left room, for example, deviates by only 0.4$^\circ$ from the rest of the map. Its coverage (0.92) is limited by areas that were not driven through, which appear as unknown patches in the centre of the map.
-  \item \textbf{RTAB-Map camera + LiDAR} has the lowest occupied precision (0.38) and the largest ADNN$_{occ}$ (0.22\,m). Two effects contribute. The top-left room is rotated by 9.5$^\circ$ against the rest of the map (\cref{fig:map_eval}c), the residual heading drift described in Section~\ref{sec:map_fusion}; this room accounts for 16\,\% of the total obstacle distance error. Outside it, the map is still less precise than the other two (precision 0.41, ADNN$_{occ}$ 0.20\,m), because its walls are drawn thicker and with more scattered cells.
-  \item \textbf{RTAB-Map camera only} reaches the highest coverage (0.95) and occupied recall (0.79), and its ADNN$_{occ}$ (0.12\,m) is close to slam\_toolbox. It shows no large rotated region; the strict loop-closure settings (Section~\ref{sec:map_camera}) kept the map consistent. Its lower precision (0.48) comes from short spurious marks near walls and from walls drawn slightly thicker than the true surface.
-\end{itemize}
-
-Two caveats apply. First, the maps were built in separate runs with different, manually driven routes, so coverage depends on the route as well as on the method. Second, the RTAB-Map maps contain the landmark pillars, which the robot can drive through; for navigation they are harmless extra obstacles. A fair comparison of coverage requires mapping all three pipelines on the same route, for example with the waypoint routes used for navigation.
+Two limitations apply to this comparison. The maps were built in separate runs on different, manually driven routes, so coverage depends on the route as well as on the method. In addition, the RTAB-Map maps contain the landmark pillars, which the robot could drive through; for navigation, they only act as small additional obstacles.
 
 \section{Localization Accuracy}
 \label{sec:exp_localization}
-The three localization methods are run on identical navigation goals, and the logger records the error against ground truth (\cref{tab:exp_loc}). The re-localization test with \texttt{--unknown-start} checks whether RTAB-Map recognizes its position without an initial pose.
+During each navigation run, the error between the estimated and the true pose was logged over the whole route. \Cref{tab:exp_loc} summarizes the position and heading errors, and \cref{fig:exp_loc_error,fig:exp_trajectories} show their course along the route.
+
+The measured error contains two parts: the error of the localization itself, and the error of the map against which the robot is localized. A localization method that matches the robot perfectly to its map still reports the map's own offset as an error. To separate the two, the error was computed a second time after transforming each estimate with the rigid offset of its map found in Section~\ref{sec:exp_maps}. This corrected error describes how well each method localizes relative to its map.
 
 \begin{table}[ht]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Localization error against ground truth (template).}
+\caption{Localization error against ground truth along the evaluation route. Corrected: after removing the rigid offset of the respective map (Section~\ref{sec:exp_maps}).}
 \label{tab:exp_loc}
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}lccccc|ccc@{}}
 \toprule
-Method & Mean [m] & Median [m] & Std [m] & Max [m] & RMSE [m] & $\overline{|\Delta\psi|}$ [$^\circ$] \\
+ & \multicolumn{5}{c|}{Measured} & \multicolumn{3}{c}{Corrected} \\
+Configuration & Mean & Median & Max & RMSE & $\overline{|\Delta\psi|}$ & Mean & Max & RMSE \\
+ & [m] & [m] & [m] & [m] & [$^\circ$] & [m] & [m] & [m] \\
 \midrule
-AMCL (LiDAR) & -- & -- & -- & -- & -- & -- \\
-RTAB-Map camera + LiDAR & -- & -- & -- & -- & -- & -- \\
-RTAB-Map camera only & -- & -- & -- & -- & -- & -- \\
+AMCL (LiDAR) & 0.19 & 0.21 & 0.42 & 0.22 & 1.4 & 0.12 & 0.23 & 0.14 \\
+RTAB-Map camera + LiDAR & 0.57 & 0.58 & 1.00 & 0.62 & 2.1 & 0.44 & 0.83 & 0.48 \\
+RTAB-Map camera only & 0.29 & 0.32 & 0.51 & 0.33 & 1.6 & 0.09 & 0.34 & 0.14 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{exp_loc_error}
+\caption{Measured position error (top) and heading error (bottom) of the three configurations over the distance travelled along the evaluation route.}
+\label{fig:exp_loc_error}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{exp_trajectories}
+\caption{Estimated (solid) and true (dashed) path of each configuration along the evaluation route, drawn on the slam\_toolbox map for orientation.}
+\label{fig:exp_trajectories}
+\end{figure}
+
+\paragraph{AMCL.} AMCL has the lowest measured error, with a mean of 0.19\,m and a maximum of 0.42\,m. Most of it is the offset of the slam\_toolbox map: the rigid transformation that best fits the estimated path onto the true path is $(0.16\,\mathrm{m}, -0.08\,\mathrm{m}, -0.5^\circ)$, almost the same as the map offset of $(0.19\,\mathrm{m}, -0.08\,\mathrm{m}, -0.4^\circ)$ found independently from the map alone. After correction, the mean error is 0.12\,m. The heading error stays within a few degrees, with a few short peaks of up to 8$^\circ$. AMCL thus localizes reliably on its map, even though it uses the uncorrected wheel odometry (Section~\ref{sec:ekf}), because the scan matching corrects the heading continuously.
+
+\paragraph{RTAB-Map camera + LiDAR.} This configuration has the largest error, with a mean of 0.57\,m and a maximum of 1.00\,m, and its error grows along the route (\cref{fig:exp_loc_error}). Correcting for the map offset reduces the mean only to 0.44\,m, because the map is not just offset but distorted. On the part of the route in the top-left area of the maze, where the map contains the rotated room, the corrected error averages 0.71\,m, compared with 0.36\,m elsewhere. RTAB-Map matches the robot correctly to its map there, but the map itself is wrong. Between visual matches, the pose follows the EKF odometry, and the error changes in steps whenever a new match corrects it; near the end of the route, a match close to the start reduces it from 1.0\,m to 0.65\,m.
+
+\paragraph{RTAB-Map camera only.} The camera-only configuration has a measured mean error of 0.29\,m, but after correction only 0.09\,m, the lowest of the three. Its map is shifted by about 0.3\,m but not distorted, so the estimate follows the true path closely with a constant offset (\cref{fig:exp_trajectories}). Its heading error is also the most stable. This result is notable because the camera is the only sensor that observes the environment: in this world, with landmark pillars and strict loop-closure verification, camera-only localization on a consistent map is as accurate as LiDAR-based localization.
+
+Overall, the comparison shows that the quality of the map, rather than the sensor used for localization, dominates the localization error. All three methods localize the robot to about 0.1\,m on a consistent map, and a distortion in the map translates directly into a localization error in that region.
 
 \section{Navigation}
 \label{sec:exp_navigation}
-Each navigation configuration drives every route (\cref{tab:exp_nav}). A run counts as successful if the robot reaches all waypoints without collision and without manual intervention.
+\Cref{tab:exp_nav} summarizes the navigation along the evaluation route. The final error is the true distance between the robot and each goal when Nav2 reported the goal as reached; it combines the goal tolerance of 0.15\,m with the localization error at that moment.
 
 \begin{table}[ht]
-\centering\small\setlength{\tabcolsep}{4pt}
-\caption{Navigation results per configuration (template).}
+\centering\small
+\caption{Navigation along the evaluation route (five goals, about 45\,m).}
 \label{tab:exp_nav}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}lccccc@{}}
 \toprule
-Configuration & Success / total & Mean time [s] & Mean path length [m] & Collisions \\
+Configuration & Goals reached & Time [s] & Path [m] & Recoveries & Final error [m] \\
 \midrule
-AMCL (LiDAR) & -- & -- & -- & -- \\
-RTAB-Map camera + LiDAR & -- & -- & -- & -- \\
-RTAB-Map camera only & -- & -- & -- & -- \\
+AMCL (LiDAR) & 5/5 & 247 & 45.1 & 0 & 0.22 \\
+RTAB-Map camera + LiDAR & 5/5 & 278 & 48.4 & 3 & 0.63 \\
+RTAB-Map camera only & 5/5 & 236 & 43.4 & 0 & 0.31 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Holonomic versus Differential Navigation}
-\label{sec:exp_holonomic}
-The current Harmonic twin cannot move sideways (Section~\ref{sec:twin_motion_harmonic}), so this experiment cannot be run in its present state.
+All three configurations reached all five goals without manual intervention. The average speed of about 0.18\,m/s is close to the limit of 0.22\,m/s set in the controller (Section~\ref{sec:nav_common}), so the robot spent little time stopping or turning in place. AMCL and the camera-only configuration completed the route without any recovery behaviour. The camera + LiDAR configuration needed three recoveries, on legs 1, 3 and 5, and took the longest, 278\,s over 48.4\,m. A likely cause is its larger localization error: where the robot is off by more than half a metre, the obstacles in the live scan no longer coincide with the walls of the static map, the planned path can run close to real walls, and the controller stops until Nav2 clears the costmap and replans. The final errors follow the localization errors of \cref{tab:exp_loc}: in every configuration, Nav2 reaches the goal as it is represented in the map, and the robot ends up as far from the true goal as its localization is off.
 
-\todo{If holonomic motion is restored: run the same routes with $v_y$ enabled (\ros{OmniMotionModel}, $v_y \neq 0$) and disabled ($v_y = 0$, the current configuration and that of \cite{kuhnhenne2026}), and compare time, path length and success in narrow passages. Otherwise delete this section.}
+The camera-only configuration reached its goals even though its costmap only contains obstacles in front of the robot (Section~\ref{sec:nav_camera_only}). The waypoints lie in open areas and the route follows wide corridors; in narrow passages or with obstacles that appear beside the robot, the limited field of view would be expected to cause more problems.
 
-\section{Discussion: Simulation and the Real Robot}
-\label{sec:exp_sim2real}
-The physical robot was not available for this thesis, so the pipelines could not be validated on hardware. Kuhnhenne's experiments with the physical M3~Pro \cite{kuhnhenne2026} give some indication of how the simulated results transfer:
-\begin{itemize}
-  \item \textbf{Visual texture.} RTAB-Map with visual odometry failed in the simulated maze, both in this work (Section~\ref{sec:map_camera}) and in \cite{kuhnhenne2026}, but produced a map on the real robot in a feature-rich laboratory, although with large localization deviations that made the map hard to use. Low texture is therefore a property of the simulated world rather than of the method, and a more textured world would make the twin more representative.
-  \item \textbf{LiDAR versus camera obstacles.} On the real robot, LiDAR-only mapping missed obstacles above the scan plane, such as an overhanging box and table tops, while RTAB-Map with fused sensors mapped them \cite{kuhnhenne2026}. This agrees with the motivation for the depth-based obstacle layers in Chapter~\ref{ch:navigation}.
-  \item \textbf{Simulation idealizations.} The simulated sensors have no realistic noise, the IMU orientation does not drift, and wheel slip follows the physics engine rather than real floor contact. Absolute error values in the twin are therefore likely to be lower than on hardware; the relative ranking of methods is the more transferable result.
-\end{itemize}
+\section{Discussion}
+\label{sec:exp_discussion}
+The experiments show that the digital twin supports the complete chain from mapping to autonomous navigation with all three sensor configurations, and that its ground truth makes the pipelines measurable. Three findings stand out. First, LiDAR mapping with slam\_toolbox produced the most precise map, and RTAB-Map with camera and LiDAR the least precise, mainly because of a single region in which uncorrected heading drift rotated the map. Second, the localization error is dominated by the map: on a consistent map, all three methods localize the robot to about 0.1\,m, and camera-only localization is as accurate as AMCL. Third, all configurations navigated the evaluation route successfully, with the map quality again visible in the final errors and the recoveries.
+
+These results have to be read with their limitations in mind. Each configuration drove the route once, so the numbers show the behaviour of one run rather than a statistical mean; repeated runs would be needed to state differences with confidence. The maps were built on manually driven routes. The simulated sensors are idealized: the LiDARs and the IMU have only Gaussian noise, the camera images have no noise, motion blur or exposure changes, and the floor offers ideal contact. The camera-based results in particular cannot be transferred directly to the physical robot. Real images contain noise and changing light, but a real environment also offers more texture than the plain maze; Kuhnhenne observed that visual-only mapping failed in this simulation but worked on the physical robot in a laboratory \cite{kuhnhenne2026}. Finally, the base moves as a differential-drive robot rather than with its mecanum wheels (Section~\ref{sec:twin_motion_harmonic}), so lateral motion was not part of the evaluation.

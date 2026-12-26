@@ -1,9 +1,9 @@
-PWD /home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2
+PWD /home/pawan/yahboomcar_ws_test/digitaltwin_ws/report
 INPUT /etc/texmf/web2c/texmf.cnf
 INPUT /usr/share/texmf/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT /home/pawan/yahboomcar_ws_test/digitaltwin_ws/report2/main.tex
+INPUT /home/pawan/yahboomcar_ws_test/digitaltwin_ws/report/main.tex
 OUTPUT main.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/report.cls
@@ -588,6 +588,10 @@ INPUT ./chapters/07_experiments.tex
 INPUT ./chapters/07_experiments.tex
 INPUT ./chapters/07_experiments.tex
 INPUT chapters/07_experiments.tex
+INPUT ./figures/exp_route.png
+INPUT ./figures/exp_route.png
+INPUT ./figures/exp_route.png
+INPUT ./figures/exp_route.png
 INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmr10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmr7.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm
@@ -604,6 +608,14 @@ INPUT ./figures/map_eval.png
 INPUT ./figures/map_eval.png
 INPUT ./figures/map_eval.png
 INPUT ./figures/map_eval.png
+INPUT ./figures/exp_loc_error.png
+INPUT ./figures/exp_loc_error.png
+INPUT ./figures/exp_loc_error.png
+INPUT ./figures/exp_loc_error.png
+INPUT ./figures/exp_trajectories.png
+INPUT ./figures/exp_trajectories.png
+INPUT ./figures/exp_trajectories.png
+INPUT ./figures/exp_trajectories.png
 INPUT ./main.bbl
 INPUT ./main.bbl
 INPUT main.bbl

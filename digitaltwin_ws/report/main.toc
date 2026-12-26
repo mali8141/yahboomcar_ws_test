@@ -86,11 +86,10 @@
 \contentsline {section}{\numberline {6.4}Camera-Only Navigation}{44}{section.6.4}%
 \contentsline {chapter}{\numberline {7}Experiments and Evaluation}{47}{chapter.7}%
 \contentsline {section}{\numberline {7.1}Experimental Setup}{47}{section.7.1}%
-\contentsline {section}{\numberline {7.2}Map Quality}{47}{section.7.2}%
-\contentsline {paragraph}{Method.}{47}{section*.59}%
-\contentsline {paragraph}{Results.}{48}{section*.60}%
-\contentsline {paragraph}{Interpretation.}{48}{section*.63}%
-\contentsline {section}{\numberline {7.3}Localization Accuracy}{50}{section.7.3}%
-\contentsline {section}{\numberline {7.4}Navigation}{50}{section.7.4}%
-\contentsline {section}{\numberline {7.5}Holonomic versus Differential Navigation}{50}{section.7.5}%
-\contentsline {section}{\numberline {7.6}Discussion: Simulation and the Real Robot}{51}{section.7.6}%
+\contentsline {section}{\numberline {7.2}Map Quality}{48}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Localization Accuracy}{49}{section.7.3}%
+\contentsline {paragraph}{AMCL.}{50}{section*.65}%
+\contentsline {paragraph}{RTAB-Map camera + LiDAR.}{50}{section*.66}%
+\contentsline {paragraph}{RTAB-Map camera only.}{51}{section*.67}%
+\contentsline {section}{\numberline {7.4}Navigation}{51}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Discussion}{52}{section.7.5}%
