@@ -5,7 +5,7 @@ This chapter evaluates the mapping, localization and navigation pipelines of Cha
 
 \section{Experimental Setup}
 \label{sec:exp_setup}
-All experiments use the maze world of Section~\ref{sec:twin_world} and were run on a laptop with an NVIDIA GeForce RTX~5050 graphics card, which Gazebo uses to render the LiDAR and camera data, under Ubuntu~24.04, ROS~2 Jazzy and Gazebo Harmonic. % TODO: add CPU and RAM, e.g. "with an Intel Core i7-... processor, 16\,GB of RAM and ..."
+All experiments use the maze world of Section~\ref{sec:twin_world} and were run on a laptop with an NVIDIA GeForce RTX~5050 graphics card, which Gazebo uses to render the LiDAR and camera data, under Ubuntu~24.04, ROS~2 Jazzy and Gazebo Harmonic.
 On this computer, the simulation runs at about 0.3 times real time (Section~\ref{sec:sim_speed}); all times in this chapter are given in simulation time.
 
 Two sources of ground truth are used. For the maps, a reference occupancy grid is generated from the world file by rasterizing every box of the world at 5\,cm. For localization and navigation, the true pose of the robot is taken from Gazebo on \ros{/ground\_truth/M3Pro/odom}. The robot is always spawned at the world origin, and all maps were built from there, so that map frame and world frame coincide.
