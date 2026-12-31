@@ -1,0 +1,23 @@
+[0.635s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/yahboom_M3Pro_description build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log --install-scripts $base/lib/yahboom_M3Pro_description --single-version-externally-managed install_data
+[0.856s] running egg_info
+[0.869s] writing ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/PKG-INFO
+[0.870s] writing dependency_links to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/dependency_links.txt
+[0.870s] writing entry points to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/entry_points.txt
+[0.870s] writing requirements to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/requires.txt
+[0.870s] writing top-level names to ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/top_level.txt
+[0.902s] reading manifest file '../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/SOURCES.txt'
+[0.902s] writing manifest file '../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info/SOURCES.txt'
+[0.903s] running build
+[0.903s] running build_py
+[0.903s] running install
+[0.908s] running install_lib
+[0.922s] running install_data
+[0.922s] running install_egg_info
+[0.938s] removing '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description-0.0.0-py3.12.egg-info' (and everything under it)
+[0.938s] Copying ../../build/yahboom_M3Pro_description/yahboom_M3Pro_description.egg-info to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages/yahboom_M3Pro_description-0.0.0-py3.12.egg-info
+[0.939s] running install_scripts
+[1.049s] Installing battery_simulator script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.049s] Installing ground_truth_publisher script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.049s] Installing odom_to_tf script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/yahboom_M3Pro_description
+[1.049s] writing list of installed files to '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log'
+[1.088s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/yahboom_M3Pro_description build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/install.log --install-scripts $base/lib/yahboom_M3Pro_description --single-version-externally-managed install_data

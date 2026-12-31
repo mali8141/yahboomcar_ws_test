@@ -1,0 +1,34 @@
+[0.554s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/sim_audio': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/sim_audio build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/install.log --install-scripts $base/lib/sim_audio --single-version-externally-managed install_data
+[0.739s] running egg_info
+[0.752s] writing ../../build/sim_audio/sim_audio.egg-info/PKG-INFO
+[0.752s] writing dependency_links to ../../build/sim_audio/sim_audio.egg-info/dependency_links.txt
+[0.752s] writing entry points to ../../build/sim_audio/sim_audio.egg-info/entry_points.txt
+[0.752s] writing requirements to ../../build/sim_audio/sim_audio.egg-info/requires.txt
+[0.753s] writing top-level names to ../../build/sim_audio/sim_audio.egg-info/top_level.txt
+[0.777s] reading manifest file '../../build/sim_audio/sim_audio.egg-info/SOURCES.txt'
+[0.778s] writing manifest file '../../build/sim_audio/sim_audio.egg-info/SOURCES.txt'
+[0.778s] running build
+[0.778s] running build_py
+[0.778s] copying sim_audio/acoustic_waterfall.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build/lib/sim_audio
+[0.778s] running install
+[0.782s] running install_lib
+[0.795s] copying /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build/lib/sim_audio/acoustic_waterfall.py -> /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio
+[0.795s] byte-compiling /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio/acoustic_waterfall.py to acoustic_waterfall.cpython-312.pyc
+[0.796s]   File "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio/acoustic_waterfall.py", line 3
+[0.796s]     pawan@pawan-LOQ-15IRX10:~/yahboomcar_ws_test/digitaltwin_ws$ ros2 run sim_audio acoustic_waterfall ~/bags/drive_s1_s2 \
+[0.796s]                      ^
+[0.796s] SyntaxError: invalid decimal literal
+[0.796s] 
+[0.796s] running install_data
+[0.796s] running install_egg_info
+[0.809s] removing '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio-0.1.0-py3.12.egg-info' (and everything under it)
+[0.809s] Copying ../../build/sim_audio/sim_audio.egg-info to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages/sim_audio-0.1.0-py3.12.egg-info
+[0.810s] running install_scripts
+[0.896s] Installing acoustic_waterfall script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] Installing audio_field_builder script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] Installing audio_speaker script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] Installing fft_monitor script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] Installing sim_audio_publisher script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] Installing view_audio_field script to /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/sim_audio
+[0.896s] writing list of installed files to '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/install.log'
+[0.914s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/sim_audio' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/sim_audio build --build-base /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build install --record /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/install.log --install-scripts $base/lib/sim_audio --single-version-externally-managed install_data

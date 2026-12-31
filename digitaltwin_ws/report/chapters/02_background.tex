@@ -30,6 +30,7 @@ Each transform in the tree must be published by exactly one node. \Cref{fig:tf_t
 
 \begin{figure}[ht]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[
   fr/.style={draw, rounded corners=2pt, font=\ttfamily\footnotesize, inner sep=3pt, fill=white},
   lbl/.style={font=\footnotesize\itshape, text=black!65, align=left},
@@ -50,7 +51,7 @@ Each transform in the tree must be published by exactly one node. \Cref{fig:tf_t
   \node[lbl, anchor=west] at (0.9,-0.65) {SLAM, AMCL or RTAB-Map localization};
   \node[lbl, anchor=west] at (0.9,-1.95) {odometry: Gazebo or EKF};
   \node[lbl, anchor=west] at (1.5,-3.25) {\ros{robot\_state\_publisher} (from the URDF)};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{Main part of the TF tree of the digital twin. The labels name the node that publishes each transform; all transforms below \ros{base\_footprint} are fixed or joint transforms from the robot description. The arm consists of five links and a gripper.}
 \label{fig:tf_tree}
 \end{figure}
@@ -128,9 +129,11 @@ With wheel radius $r$ and half the wheelbase and track width $l_x$ and $l_y$, th
 \end{equation}
 Inverting this relation gives the forward kinematics, which wheel odometry uses to estimate the twist from measured wheel speeds:
 \begin{equation}
-v_x = \frac{r}{4}\sum_{i=1}^{4}\omega_i, \qquad
-v_y = \frac{r}{4}\left(-\omega_1+\omega_2+\omega_3-\omega_4\right), \qquad
-\omega_z = \frac{r}{4(l_x+l_y)}\left(-\omega_1+\omega_2-\omega_3+\omega_4\right).
+\begin{aligned}
+v_x &= \frac{r}{4}\sum_{i=1}^{4}\omega_i, \\
+v_y &= \frac{r}{4}\left(-\omega_1+\omega_2+\omega_3-\omega_4\right), \\
+\omega_z &= \frac{r}{4(l_x+l_y)}\left(-\omega_1+\omega_2-\omega_3+\omega_4\right).
+\end{aligned}
 \label{eq:mecanum_fk}
 \end{equation}
 

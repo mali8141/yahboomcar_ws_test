@@ -1,0 +1,1 @@
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation/ament_cmake_environment_hooks/local_setup.bash

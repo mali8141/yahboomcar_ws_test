@@ -1,0 +1,36 @@
+[0.028s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/M3Pro_navigation -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation
+[0.342s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.343s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.343s] -- Configuring done (0.3s)
+[0.343s] -- Generating done (0.0s)
+[0.343s] -- Build files have been written to: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation
+[0.345s] WARNING: Package name "M3Pro_navigation" does not follow the naming conventions. It should start with a lower case letter and only contain lower case letters, digits, underscores, and dashes.
+[0.360s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/M3Pro_navigation -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation
+[0.360s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation -- -j20 -l20
+[0.380s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation -- -j20 -l20
+[0.387s] Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation
+[0.395s] -- Install configuration: ""
+[0.396s] -- Execute custom install script
+[0.396s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/.ipynb_checkpoints/base_bringup.launch-checkpoint.py
+[0.396s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/.ipynb_checkpoints/carto_nav.launch-checkpoint.py
+[0.396s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/.ipynb_checkpoints/cartographer_localization_launch-checkpoint.py
+[0.396s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/.ipynb_checkpoints/localization_imu_odom.launch-checkpoint.py
+[0.397s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/localization_bringup_launch.py
+[0.397s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/launch/mapping_bringup_launch.py
+[0.397s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/param/yahboom_M3Pro.yaml
+[0.397s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/ament_index/resource_index/package_run_dependencies/M3Pro_navigation
+[0.397s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/ament_index/resource_index/parent_prefix_path/M3Pro_navigation
+[0.398s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/environment/ament_prefix_path.sh
+[0.398s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/environment/ament_prefix_path.dsv
+[0.398s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/environment/path.sh
+[0.398s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/environment/path.dsv
+[0.398s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/local_setup.bash
+[0.399s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/local_setup.sh
+[0.399s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/local_setup.zsh
+[0.399s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/local_setup.dsv
+[0.399s] -- Symlinking: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.dsv
+[0.409s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/ament_index/resource_index/packages/M3Pro_navigation
+[0.409s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/cmake/M3Pro_navigationConfig.cmake
+[0.409s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/cmake/M3Pro_navigationConfig-version.cmake
+[0.409s] -- Up-to-date symlink: /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.xml
+[0.411s] Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation

@@ -1,0 +1,101 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{List of Figures}{5}{chapter*.3}%
+\contentsline {chapter}{List of Tables}{8}{chapter*.4}%
+\contentsline {chapter}{List of Abbreviations}{9}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Introduction}{11}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation}{11}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{11}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Relation to Other Work on the Same Robot}{11}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Thesis Structure}{12}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Background}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}ROS 2}{13}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Coordinate Frames and TF}{13}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Robot Description}{14}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Robot Simulation with Gazebo}{15}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Kinematics of a Mecanum-Wheeled Base}{16}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Range, Depth and Inertial Sensing}{17}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}2D LiDAR}{17}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}RGB-D Camera}{17}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Inertial Measurement Unit}{18}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Odometry and Sensor Fusion}{19}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Wheel Odometry}{19}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Extended Kalman Filter}{19}{subsection.2.5.2}%
+\contentsline {section}{\numberline {2.6}Simultaneous Localization and Mapping}{20}{section.2.6}%
+\contentsline {subsection}{\numberline {2.6.1}Occupancy-Grid Maps}{20}{subsection.2.6.1}%
+\contentsline {subsection}{\numberline {2.6.2}Graph-Based SLAM}{20}{subsection.2.6.2}%
+\contentsline {subsection}{\numberline {2.6.3}Scan Matching and ICP}{21}{subsection.2.6.3}%
+\contentsline {subsection}{\numberline {2.6.4}slam\_toolbox}{22}{subsection.2.6.4}%
+\contentsline {subsection}{\numberline {2.6.5}RTAB-Map}{22}{subsection.2.6.5}%
+\contentsline {paragraph}{Odometry.}{22}{section*.14}%
+\contentsline {paragraph}{Loop-closure detection.}{23}{section*.15}%
+\contentsline {paragraph}{Verification and registration.}{23}{section*.16}%
+\contentsline {paragraph}{Memory management.}{23}{section*.17}%
+\contentsline {paragraph}{Outputs and localization mode.}{23}{section*.18}%
+\contentsline {section}{\numberline {2.7}Adaptive Monte Carlo Localization}{24}{section.2.7}%
+\contentsline {paragraph}{Motion models.}{24}{section*.20}%
+\contentsline {paragraph}{Adaptive sample size.}{24}{section*.21}%
+\contentsline {section}{\numberline {2.8}Autonomous Navigation with Nav2}{25}{section.2.8}%
+\contentsline {subsection}{\numberline {2.8.1}Costmaps}{26}{subsection.2.8.1}%
+\contentsline {subsection}{\numberline {2.8.2}Global Planning}{26}{subsection.2.8.2}%
+\contentsline {subsection}{\numberline {2.8.3}Local Control with DWB}{27}{subsection.2.8.3}%
+\contentsline {section}{\numberline {2.9}Evaluation Metrics}{28}{section.2.9}%
+\contentsline {paragraph}{Odometry and localization error.}{28}{section*.26}%
+\contentsline {paragraph}{Map quality.}{28}{section*.27}%
+\contentsline {chapter}{\numberline {3}Robot Platform}{29}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Base Platform}{29}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Drive and Onboard Computer}{29}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Sensors}{30}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Robotic Arm}{31}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Software Interface}{32}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Configuration Used in This Thesis}{32}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Design and Implementation of the Digital Twin}{34}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Design Goals and Architecture}{34}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Robot Model}{35}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Base Motion}{36}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Physical Wheel Simulation}{36}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Kinematic Planar Motion}{36}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Differential Drive in Gazebo Harmonic}{36}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}Migration to ROS 2 Jazzy and Gazebo Harmonic}{37}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Sensor Simulation}{37}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}LiDARs}{37}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}RGB-D Camera}{38}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}IMU, Odometry and Ground Truth}{38}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}Simulation World}{39}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Running the Twin}{39}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}Simulation Start-Up}{39}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}Pipeline Scripts}{40}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}Simulation Speed}{40}{subsection.4.7.3}%
+\contentsline {section}{\numberline {4.8}Audio Monitoring Tools}{41}{section.4.8}%
+\contentsline {paragraph}{Playback.}{41}{section*.39}%
+\contentsline {paragraph}{Live frequency analysis.}{41}{section*.40}%
+\contentsline {paragraph}{Offline analysis.}{41}{section*.42}%
+\contentsline {chapter}{\numberline {5}Mapping Pipelines}{44}{chapter.5}%
+\contentsline {section}{\numberline {5.1}LiDAR Mapping with slam\_toolbox}{44}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Camera and LiDAR Mapping with RTAB-Map}{45}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Adapting the Physical Robot's Configuration}{45}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Heading Error of the Wheel Odometry}{45}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}LiDAR Hits on the Robot Body}{47}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Camera-Only Mapping}{47}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Visual Odometry}{48}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}False Loop Closures}{48}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.4}Resulting Maps}{50}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Localization and Navigation}{51}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Common Navigation Configuration}{51}{section.6.1}%
+\contentsline {section}{\numberline {6.2}AMCL Localization with LiDAR}{52}{section.6.2}%
+\contentsline {paragraph}{Map loading.}{52}{section*.55}%
+\contentsline {section}{\numberline {6.3}RTAB-Map Localization}{52}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Camera-Only Navigation}{53}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Experiments and Evaluation}{56}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Experimental Setup}{56}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Map Quality}{57}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Localization Accuracy}{59}{section.7.3}%
+\contentsline {paragraph}{AMCL.}{60}{section*.65}%
+\contentsline {paragraph}{RTAB-Map camera + LiDAR.}{60}{section*.66}%
+\contentsline {paragraph}{RTAB-Map camera only.}{60}{section*.67}%
+\contentsline {section}{\numberline {7.4}Navigation}{61}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Discussion}{61}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Conclusion and Future Work}{63}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Summary}{63}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Limitations}{64}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Future Work}{64}{section.8.3}%
+\contentsline {chapter}{\numberline {9}References}{66}{chapter.9}%

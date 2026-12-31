@@ -31,6 +31,7 @@ Accuracy is the share of cells known in both grids that carry the same label, an
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Map quality after rigid alignment to the reference grid. P and R: precision and recall of occupied cells with 0.1\,m tolerance.}
 \label{tab:exp_maps}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Mapping pipeline & Acc.\ $\uparrow$ & Cov.\ $\uparrow$ & Occ.\ P $\uparrow$ & Occ.\ R $\uparrow$ & ADNN$_{occ}$ [m] $\downarrow$ & ADNN$_{free}$ [m] $\downarrow$ \\
@@ -39,7 +40,7 @@ slam\_toolbox (LiDAR) & 0.944 & 0.922 & 0.54 & 0.70 & 0.117 & 0.004 \\
 RTAB-Map camera + LiDAR & 0.916 & 0.910 & 0.38 & 0.66 & 0.215 & 0.026 \\
 RTAB-Map camera only & 0.931 & 0.953 & 0.48 & 0.79 & 0.121 & 0.004 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[ht]
@@ -63,6 +64,7 @@ The measured error contains two parts: the error of the localization itself, and
 \centering\small\setlength{\tabcolsep}{4pt}
 \caption{Localization error against ground truth along the evaluation route. Corrected: after removing the rigid offset of the respective map (Section~\ref{sec:exp_maps}).}
 \label{tab:exp_loc}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc|ccc@{}}
 \toprule
  & \multicolumn{5}{c|}{Measured} & \multicolumn{3}{c}{Corrected} \\
@@ -73,7 +75,7 @@ AMCL (LiDAR) & 0.19 & 0.21 & 0.42 & 0.22 & 1.4 & 0.12 & 0.23 & 0.14 \\
 RTAB-Map camera + LiDAR & 0.57 & 0.58 & 1.00 & 0.62 & 2.1 & 0.44 & 0.83 & 0.48 \\
 RTAB-Map camera only & 0.29 & 0.32 & 0.51 & 0.33 & 1.6 & 0.09 & 0.34 & 0.14 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[ht]
@@ -106,6 +108,7 @@ Overall, the comparison shows that the quality of the map, rather than the senso
 \centering\small
 \caption{Navigation along the evaluation route (five goals, about 45\,m).}
 \label{tab:exp_nav}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Configuration & Goals reached & Time [s] & Path [m] & Recoveries & Final error [m] \\
@@ -114,7 +117,7 @@ AMCL (LiDAR) & 5/5 & 247 & 45.1 & 0 & 0.22 \\
 RTAB-Map camera + LiDAR & 5/5 & 278 & 48.4 & 3 & 0.63 \\
 RTAB-Map camera only & 5/5 & 236 & 43.4 & 0 & 0.31 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 All three configurations reached all five goals without manual intervention. The average speed of about 0.18\,m/s is close to the limit of 0.22\,m/s set in the controller (Section~\ref{sec:nav_common}), so the robot spent little time stopping or turning in place. AMCL and the camera-only configuration completed the route without any recovery behaviour. The camera + LiDAR configuration needed three recoveries, on legs 1, 3 and 5, and took the longest, 278\,s over 48.4\,m. A likely cause is its larger localization error: where the robot is off by more than half a metre, the obstacles in the live scan no longer coincide with the walls of the static map, the planned path can run close to real walls, and the controller stops until Nav2 clears the costmap and replans. The final errors follow the localization errors of \cref{tab:exp_loc}: in every configuration, Nav2 reaches the goal as it is represented in the map, and the robot ends up as far from the true goal as its localization is off.

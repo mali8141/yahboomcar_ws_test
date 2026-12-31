@@ -1,113 +1,213 @@
-\documentclass[11pt,a4paper,oneside]{report}
-
+\documentclass[12pt, a4paper]{report}
+% ---------------- Page layout (from the thesis template) ----------------
+\usepackage[width=150mm, top=25mm, bottom=25mm, bindingoffset=6mm]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[english]{babel}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage{natbib}
 \usepackage{graphicx}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\graphicspath{{figures/}}
+\usepackage[nottoc,numbib]{tocbibind}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
 \usepackage{tabularx}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{subcaption}
-\usepackage{float}
 \usepackage{listings}
+\usepackage{xcolor}
+\usepackage[nohyperlinks]{acronym}
+\usepackage{amsmath,amssymb}
+\usepackage[longtable]{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+% ---------------- Additional packages used by the chapters ----------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
 \usepackage{enumitem}
-\usepackage{setspace}
 \usepackage{hyphenat}
 \usepackage{tikz}
 \usetikzlibrary{calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=black,
+    citecolor=black,
+}
 \usepackage[nameinlink]{cleveref}
-
-\onehalfspacing
-\setcounter{tocdepth}{2}
 \emergencystretch=3em
-\setlength{\parskip}{0.4em}
-\setlength{\parindent}{0pt}
-\graphicspath{{figures/}}
-
-% Visible to-do markers: search for "TODO" before submission
-\newcommand{\todo}[1]{\par\noindent\fcolorbox{orange}{orange!10}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{TODO:} #1}}\par}
-% Placeholder for a screenshot from the simulation: \simshot{width}{height}{what to show}
-\newcommand{\simshot}[3]{\begin{figure}[ht]\centering
-  \fcolorbox{gray}{gray!12}{\parbox[c][#2][c]{\dimexpr#1-2\fboxsep-2\fboxrule}{\centering\small\textbf{Screenshot placeholder}\\[3pt]#3}}\end{figure}}
-\newcommand{\todoinline}[1]{{\color{orange!80!black}\textbf{[TODO:} #1\textbf{]}}}
 
 % ROS names (topics, packages, files) in monospace
 \newcommand{\ros}[1]{\texttt{#1}}
 
-\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
-        backgroundcolor=\color{gray!5},xleftmargin=2pt,xrightmargin=2pt}
+% Code listings (style from the thesis template)
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
 
 \begin{document}
 
 % ---------------- Title page ----------------
 \begin{titlepage}
-\centering
-{\large Master Thesis\par}
-\vspace{1.5cm}
-{\LARGE\bfseries Design and Implementation of a ROS~2 Based Digital Twin for LiDAR and Vision Based Autonomous Navigation of Mobile Manipulators on Factory Floors\par}
-\vspace{1.5cm}
-{\Large Pawan Mali\par}
-\vspace{0.4cm}
-{Matriculation number: 1706086\par}
-\vspace{1.2cm}
-for the degree\\
-Master of Science (M.Sc.) in Mechatronics\\
-University of Siegen\par
-\vfill
-\begin{tabular}{ll}
-First supervisor:  & Utkarsh Raj \\
-Second supervisor: & Prof. Dr.-Ing. Roman Obermaisser \\
-Submission:        & {21.01.2027} \\
-\end{tabular}
+    \begin{figure}[t]
+        \includegraphics[width=.35\textwidth]{logos/embedded.jpg}
+        \hfill
+        \includegraphics[width=.16\textwidth]{logos/fk4lg.png}
+        \hfill
+        \includegraphics[width=.35\textwidth]{logos/unisiegen.jpg}
+    \end{figure}
+    \begin{center}
+        \vspace*{1cm}
+        \LARGE Thesis at the chair for Embedded Systems \\
+        \vspace{0.5cm}
+        University of Siegen\\
+        \vspace*{2cm}
+        \Large
+        \textbf{Design and Implementation of a ROS~2 Based Digital Twin for LiDAR and Vision Based Autonomous Navigation of Mobile Manipulators on Factory Floors}\\
+        \vspace{1.5cm}
+        \large by\\
+        \vspace{1cm}
+        \textbf{Pawan Mali \\
+        \vspace{0.5cm}
+        Matriculation No: 1706086\\}
+        \vspace*{1.5cm}
+        January 2027
+    \end{center}
+    \vspace{1.5cm}
+    \par Supervisor 1 : Utkarsh Raj\\
+    \vspace{0.05cm}
+    \par Supervisor 2 : Prof. Dr.-Ing. Roman Obermaisser
 \end{titlepage}
 
-\pagenumbering{roman}
+% ---------------- Declaration ----------------
+\newpage
+\begin{titlepage}
+    \begin{center}
+        \textbf{\Huge Declaration}
+    \end{center}
+    \vspace{1cm}
 
-\chapter*{Declaration of Authorship}
-\addcontentsline{toc}{chapter}{Declaration of Authorship}
-I hereby confirm that I prepared this thesis independently and used no sources or tools other than those specified. All passages taken from other works in wording or meaning, including translations, are clearly identified and cite their source. This also applies to sources from the World Wide Web, generative artificial intelligence, other electronic data collections, tables, sketches, drawings and pictorial representations. The electronic and printed versions have identical content.
+    I hereby confirm that I prepared this thesis independently and used no sources or tools other than those specified. All passages taken from other works in wording or meaning, including translations, are clearly identified and cite their source. This also applies to sources from the World Wide Web, generative artificial intelligence, other electronic data collections, tables, sketches, drawings and pictorial representations. The electronic and printed versions have identical content.
 
-\vspace{2cm}
-Siegen, \rule{4cm}{0.4pt} \hfill \rule{5cm}{0.4pt}\\
-\phantom{Siegen, }(Date) \hfill (Signature)\phantom{xxxxxxxxx}
+    \vspace{1.5cm}
+    \begin{flushleft}
+        \hfill ..............................\\
+        \vspace{0.5cm}
+        \hfill Pawan Mali\\
+        \vspace{0.5cm}
+        \hfill Matr.-nr.: 1706086\\
+        \vspace{0.5cm}
+        \hfill January 2027
+    \end{flushleft}
+\end{titlepage}
 
+% ---------------- Abstract ----------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+    \LARGE
+    \textbf{Design and Implementation of a ROS~2 Based Digital Twin for LiDAR and Vision Based Autonomous Navigation of Mobile Manipulators on Factory Floors}\\
+    \vspace*{0.5cm}
+    \large
+    \vspace*{0.5cm}
+    by\\
+    \vspace*{0.5cm}
+    Pawan Mali \\
+    \vspace*{0.5cm}
+    Matriculation No: 1706086\\
+    \vspace*{0.9cm}
+    \textbf{Abstract}
+\end{center}
 
-\chapter*{Abstract}
-\addcontentsline{toc}{chapter}{Abstract}
 Testing navigation software on a physical mobile robot is slow, risky and depends on the availability of the hardware. This thesis presents a digital twin of the Yahboom ROSMASTER M3~Pro, a mobile manipulator with a mecanum-wheel base, built with ROS~2 Jazzy and Gazebo Harmonic. The twin reproduces the robot's two 2D LiDARs, its RGB-D camera, its IMU and its wheel odometry, and publishes them under the same topic names and coordinate frames as the physical robot, so that the same software can run in simulation and on the hardware.
 
 On this twin, three mapping pipelines were implemented: LiDAR mapping with slam\_toolbox, and RTAB-Map with camera and LiDAR or with the camera as the only sensor that observes the environment. A comparison with the ground truth of the simulation showed that the wheel odometry of the four-wheel base miscounts every turn, accumulating a heading error of 26$^\circ$ over a 6\,m drive. An Extended Kalman Filter that takes the heading rate from the IMU kept the error within 2$^\circ$ and removed the resulting map distortion. Camera-only mapping in the low-texture maze additionally required EKF odometry and stricter loop-closure verification. Three localization and navigation configurations were built on these maps with Nav2: AMCL with LiDAR, and RTAB-Map localization with camera and LiDAR or with the camera alone.
 
 Evaluated against a reference map of the simulation world, all three maps reached accuracies of 0.92 to 0.94; slam\_toolbox placed walls most precisely, while the camera and LiDAR map contained one region rotated by 9.5$^\circ$. Along a 45\,m evaluation route, all three navigation configurations reached all five goals. The localization error was dominated by the quality of the map: after removing the offset of each map, AMCL and camera-only localization were accurate to about 0.1\,m, whereas the camera and LiDAR configuration was off by up to 0.8\,m in the distorted region of its map. The twin thus allows navigation pipelines to be developed and compared quantitatively before they are run on the physical robot.
 
+\newpage
 \tableofcontents
+\clearpage
 \listoffigures
+\clearpage
 \listoftables
+\clearpage
 
-\cleardoublepage
-\pagenumbering{arabic}
+% ---------------- List of Abbreviations ----------------
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{acronym}[RTAB-Map]
+\acro{ADNN}{Average Distance to the Nearest Neighbour}
+\acro{AMCL}{Adaptive Monte Carlo Localization}
+\acro{BRIEF}{Binary Robust Independent Elementary Features}
+\acro{BT}{Behaviour Tree}
+\acro{CAD}{Computer-Aided Design}
+\acro{CSV}{Comma-Separated Values}
+\acro{DDS}{Data Distribution Service}
+\acro{DWB}{Dynamic Window Approach controller (Nav2)}
+\acro{EKF}{Extended Kalman Filter}
+\acro{FFT}{Fast Fourier Transform}
+\acro{FOV}{Field of View}
+\acro{GFTT}{Good Features to Track}
+\acro{GPU}{Graphics Processing Unit}
+\acro{ICP}{Iterative Closest Point}
+\acro{IMU}{Inertial Measurement Unit}
+\acro{KLD}{Kullback--Leibler Divergence}
+\acro{LiDAR}{Light Detection and Ranging}
+\acro{Nav2}{ROS~2 Navigation Stack}
+\acro{ORB}{Oriented FAST and Rotated BRIEF}
+\acro{PGM}{Portable Graymap}
+\acro{RANSAC}{Random Sample Consensus}
+\acro{RGB-D}{Colour and Depth (Red, Green, Blue, Depth)}
+\acro{RMSE}{Root Mean Square Error}
+\acro{ROS}{Robot Operating System}
+\acro{RTAB-Map}{Real-Time Appearance-Based Mapping}
+\acro{SDF}{Simulation Description Format}
+\acro{SLAM}{Simultaneous Localization and Mapping}
+\acro{TF}{Transform library of ROS}
+\acro{URDF}{Unified Robot Description Format}
+\acro{USB}{Universal Serial Bus}
+\acro{XML}{Extensible Markup Language}
+\acro{YAML}{YAML Ain't Markup Language}
+\end{acronym}
 
+% ---------------- Chapters ----------------
 \input{chapters/01_introduction}
 \input{chapters/02_background}
-% Further chapters are added step by step:
 \input{chapters/03_robot}
 \input{chapters/04_digital_twin}
 \input{chapters/05_mapping}
 \input{chapters/06_navigation}
 \input{chapters/07_experiments}
 \input{chapters/08_conclusion}
-% \appendix
-% \input{chapters/A_development}
 
-\bibliographystyle{ieeetr}
+% ---------------- References ----------------
+\renewcommand{\bibname}{References}
+\bibliographystyle{plain}
 \bibliography{references}
 
 \end{document}

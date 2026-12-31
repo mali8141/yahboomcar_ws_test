@@ -1,0 +1,573 @@
+[0.088s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--symlink-install']
+[0.088s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=True, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=20, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0x76e59f69a3c0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x76e59f69a0c0>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x76e59f69a0c0>>, mixin_verb=('build',))
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.117s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.117s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws'
+[0.117s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.118s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['ignore', 'ignore_ament_install']
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'ignore'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'ignore_ament_install'
+[0.141s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['colcon_pkg']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'colcon_pkg'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['colcon_meta']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'colcon_meta'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['ros']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'ros'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['cmake', 'python']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'cmake'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'python'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extensions ['python_setup_py']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc) by extension 'python_setup_py'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['ignore', 'ignore_ament_install']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'ignore'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'ignore_ament_install'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['colcon_pkg']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'colcon_pkg'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['colcon_meta']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'colcon_meta'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['ros']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'ros'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['cmake', 'python']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'cmake'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'python'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extensions ['python_setup_py']
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(Doc/Img) by extension 'python_setup_py'
+[0.142s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore_ament_install'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_pkg']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_pkg'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_meta']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_meta'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ros']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ros'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['cmake', 'python']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'cmake'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['python_setup_py']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python_setup_py'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.143s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extensions ['ignore', 'ignore_ament_install']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extension 'ignore'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extension 'ignore_ament_install'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extensions ['colcon_pkg']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extension 'colcon_pkg'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extensions ['colcon_meta']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extension 'colcon_meta'
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extensions ['ros']
+[0.144s] Level 1:colcon.colcon_core.package_identification:_identify(src/M3Pro_navigation) by extension 'ros'
+[0.146s] DEBUG:colcon.colcon_core.package_identification:Package 'src/M3Pro_navigation' with type 'ros.ament_cmake' and name 'M3Pro_navigation'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['ignore', 'ignore_ament_install']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'ignore'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'ignore_ament_install'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['colcon_pkg']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'colcon_pkg'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['colcon_meta']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'colcon_meta'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['ros']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'ros'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['cmake', 'python']
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'cmake'
+[0.146s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'python'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extensions ['python_setup_py']
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar) by extension 'python_setup_py'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extensions ['ignore', 'ignore_ament_install']
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extension 'ignore'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extension 'ignore_ament_install'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extensions ['colcon_pkg']
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extension 'colcon_pkg'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extensions ['colcon_meta']
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extension 'colcon_meta'
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extensions ['ros']
+[0.147s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/ira_laser_tools) by extension 'ros'
+[0.148s] DEBUG:colcon.colcon_core.package_identification:Package 'src/lidar/ira_laser_tools' with type 'ros.ament_cmake' and name 'ira_laser_tools'
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extensions ['ignore', 'ignore_ament_install']
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extension 'ignore'
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extension 'ignore_ament_install'
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extensions ['colcon_pkg']
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extension 'colcon_pkg'
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extensions ['colcon_meta']
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extension 'colcon_meta'
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extensions ['ros']
+[0.148s] Level 1:colcon.colcon_core.package_identification:_identify(src/lidar/yahboom_laser_filter) by extension 'ros'
+[0.149s] DEBUG:colcon.colcon_core.package_identification:Package 'src/lidar/yahboom_laser_filter' with type 'ros.ament_cmake' and name 'yahboom_laser_filter'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extensions ['ignore', 'ignore_ament_install']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extension 'ignore'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extension 'ignore_ament_install'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extensions ['colcon_pkg']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extension 'colcon_pkg'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extensions ['colcon_meta']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extension 'colcon_meta'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extensions ['ros']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/sim_audio) by extension 'ros'
+[0.149s] DEBUG:colcon.colcon_core.package_identification:Package 'src/sim_audio' with type 'ros.ament_python' and name 'sim_audio'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['ignore', 'ignore_ament_install']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'ignore'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'ignore_ament_install'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['colcon_pkg']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'colcon_pkg'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['colcon_meta']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'colcon_meta'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['ros']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'ros'
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['cmake', 'python']
+[0.149s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'cmake'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'python'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extensions ['python_setup_py']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam) by extension 'python_setup_py'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extensions ['ignore', 'ignore_ament_install']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extension 'ignore'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extension 'ignore_ament_install'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extensions ['colcon_pkg']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extension 'colcon_pkg'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extensions ['colcon_meta']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extension 'colcon_meta'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extensions ['ros']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/saved_maps) by extension 'ros'
+[0.150s] DEBUG:colcon.colcon_core.package_identification:Package 'src/slam/saved_maps' with type 'ros.ament_cmake' and name 'saved_maps'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extensions ['ignore', 'ignore_ament_install']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extension 'ignore'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extension 'ignore_ament_install'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extensions ['colcon_pkg']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extension 'colcon_pkg'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extensions ['colcon_meta']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extension 'colcon_meta'
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extensions ['ros']
+[0.150s] Level 1:colcon.colcon_core.package_identification:_identify(src/slam/slam_engine) by extension 'ros'
+[0.151s] DEBUG:colcon.colcon_core.package_identification:Package 'src/slam/slam_engine' with type 'ros.ament_cmake' and name 'slam_engine'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extensions ['ignore', 'ignore_ament_install']
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extension 'ignore'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extension 'ignore_ament_install'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extensions ['colcon_pkg']
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extension 'colcon_pkg'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extensions ['colcon_meta']
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extension 'colcon_meta'
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extensions ['ros']
+[0.151s] Level 1:colcon.colcon_core.package_identification:_identify(src/yahboom_M3Pro_description) by extension 'ros'
+[0.151s] DEBUG:colcon.colcon_core.package_identification:Package 'src/yahboom_M3Pro_description' with type 'ros.ament_python' and name 'yahboom_M3Pro_description'
+[0.151s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.151s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.151s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.151s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.151s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.168s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.168s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.170s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 7 installed packages in /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install
+[0.171s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 423 installed packages in /opt/ros/jazzy
+[0.172s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_args' from command line to 'None'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_target' from command line to 'None'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_clean_cache' from command line to 'False'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_clean_first' from command line to 'False'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'cmake_force_configure' from command line to 'False'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'ament_cmake_args' from command line to 'None'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'catkin_cmake_args' from command line to 'None'
+[0.235s] Level 5:colcon.colcon_core.verb:set package 'M3Pro_navigation' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.235s] DEBUG:colcon.colcon_core.verb:Building package 'M3Pro_navigation' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/M3Pro_navigation', 'symlink_install': True, 'test_result_base': None}
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_target' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_clean_cache' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_clean_first' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'cmake_force_configure' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'ament_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'catkin_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'ira_laser_tools' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.236s] DEBUG:colcon.colcon_core.verb:Building package 'ira_laser_tools' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/ira_laser_tools', 'symlink_install': True, 'test_result_base': None}
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_target' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_clean_cache' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_clean_first' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'cmake_force_configure' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'ament_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'catkin_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'saved_maps' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.236s] DEBUG:colcon.colcon_core.verb:Building package 'saved_maps' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps', 'symlink_install': True, 'test_result_base': None}
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_target' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_clean_cache' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_clean_first' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'cmake_force_configure' from command line to 'False'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'ament_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'catkin_cmake_args' from command line to 'None'
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'sim_audio' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.236s] DEBUG:colcon.colcon_core.verb:Building package 'sim_audio' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/sim_audio', 'symlink_install': True, 'test_result_base': None}
+[0.236s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_target' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_clean_cache' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_clean_first' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'cmake_force_configure' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'ament_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'catkin_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'slam_engine' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.237s] DEBUG:colcon.colcon_core.verb:Building package 'slam_engine' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/slam_engine', 'symlink_install': True, 'test_result_base': None}
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_target' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_M3Pro_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.237s] DEBUG:colcon.colcon_core.verb:Building package 'yahboom_M3Pro_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description', 'symlink_install': True, 'test_result_base': None}
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_target' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_clean_cache' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_clean_first' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'cmake_force_configure' from command line to 'False'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'ament_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'catkin_cmake_args' from command line to 'None'
+[0.237s] Level 5:colcon.colcon_core.verb:set package 'yahboom_laser_filter' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.237s] DEBUG:colcon.colcon_core.verb:Building package 'yahboom_laser_filter' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter', 'merge_install': False, 'path': '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/yahboom_laser_filter', 'symlink_install': True, 'test_result_base': None}
+[0.237s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.238s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.238s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/M3Pro_navigation' with build type 'ament_cmake'
+[0.239s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/M3Pro_navigation'
+[0.241s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.242s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.242s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.246s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/ira_laser_tools' with build type 'ament_cmake'
+[0.247s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/ira_laser_tools'
+[0.247s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.247s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.252s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps' with build type 'ament_cmake'
+[0.252s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/saved_maps'
+[0.252s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.252s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.255s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/sim_audio' with build type 'ament_python'
+[0.255s] Level 1:colcon.colcon_core.shell:create_environment_hook('sim_audio', 'ament_prefix_path')
+[0.255s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/ament_prefix_path.ps1'
+[0.256s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/ament_prefix_path.dsv'
+[0.256s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/ament_prefix_path.sh'
+[0.257s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.257s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.259s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/slam_engine' with build type 'ament_cmake'
+[0.259s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/slam/slam_engine'
+[0.259s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.259s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.262s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description' with build type 'ament_python'
+[0.262s] Level 1:colcon.colcon_core.shell:create_environment_hook('yahboom_M3Pro_description', 'ament_prefix_path')
+[0.263s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/ament_prefix_path.ps1'
+[0.263s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/ament_prefix_path.dsv'
+[0.264s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/ament_prefix_path.sh'
+[0.264s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.264s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.267s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/yahboom_laser_filter' with build type 'ament_cmake'
+[0.267s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/yahboom_laser_filter'
+[0.267s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.268s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.275s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation -- -j20 -l20
+[0.278s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools -- -j20 -l20
+[0.280s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps -- -j20 -l20
+[0.478s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/sim_audio'
+[0.479s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.479s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.484s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine -- -j20 -l20
+[0.661s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description'
+[0.661s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.661s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.669s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation -- -j20 -l20
+[0.682s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation
+[0.682s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools -- -j20 -l20
+[0.684s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools
+[0.684s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine -- -j20 -l20
+[0.686s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine
+[0.687s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps -- -j20 -l20
+[0.688s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps
+[0.692s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter -- -j20 -l20
+[0.716s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ira_laser_tools)
+[0.722s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools
+[0.725s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools' for CMake module files
+[0.726s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools' for CMake config files
+[0.727s] Level 1:colcon.colcon_core.shell:create_environment_hook('ira_laser_tools', 'cmake_prefix_path')
+[0.727s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.ps1'
+[0.728s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.dsv'
+[0.728s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.sh'
+[0.729s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib'
+[0.729s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/bin'
+[0.729s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib/pkgconfig/ira_laser_tools.pc'
+[0.729s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib/python3.12/site-packages'
+[0.729s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/bin'
+[0.730s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.ps1'
+[0.731s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.dsv'
+[0.731s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.sh'
+[0.731s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.bash'
+[0.732s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.zsh'
+[0.732s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/colcon-core/packages/ira_laser_tools)
+[0.732s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(ira_laser_tools)
+[0.733s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools' for CMake module files
+[0.733s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools' for CMake config files
+[0.733s] Level 1:colcon.colcon_core.shell:create_environment_hook('ira_laser_tools', 'cmake_prefix_path')
+[0.733s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.ps1'
+[0.733s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.dsv'
+[0.734s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/hook/cmake_prefix_path.sh'
+[0.734s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib'
+[0.734s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/bin'
+[0.734s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib/pkgconfig/ira_laser_tools.pc'
+[0.734s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/lib/python3.12/site-packages'
+[0.735s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/bin'
+[0.735s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.ps1'
+[0.735s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.dsv'
+[0.736s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.sh'
+[0.736s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.bash'
+[0.736s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/ira_laser_tools/package.zsh'
+[0.736s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/ira_laser_tools/share/colcon-core/packages/ira_laser_tools)
+[0.737s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(slam_engine)
+[0.737s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine' for CMake module files
+[0.737s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/slam_engine
+[0.738s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine' for CMake config files
+[0.738s] Level 1:colcon.colcon_core.shell:create_environment_hook('slam_engine', 'cmake_prefix_path')
+[0.738s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.ps1'
+[0.738s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.dsv'
+[0.738s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.sh'
+[0.739s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/bin'
+[0.739s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/lib/pkgconfig/slam_engine.pc'
+[0.739s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/lib/python3.12/site-packages'
+[0.739s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/bin'
+[0.739s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.ps1'
+[0.740s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.dsv'
+[0.740s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.sh'
+[0.740s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.bash'
+[0.740s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.zsh'
+[0.741s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/colcon-core/packages/slam_engine)
+[0.741s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(slam_engine)
+[0.741s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine' for CMake module files
+[0.741s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine' for CMake config files
+[0.742s] Level 1:colcon.colcon_core.shell:create_environment_hook('slam_engine', 'cmake_prefix_path')
+[0.742s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.ps1'
+[0.742s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.dsv'
+[0.742s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/hook/cmake_prefix_path.sh'
+[0.743s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/bin'
+[0.743s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/lib/pkgconfig/slam_engine.pc'
+[0.743s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/lib/python3.12/site-packages'
+[0.743s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/bin'
+[0.743s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.ps1'
+[0.744s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.dsv'
+[0.744s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.sh'
+[0.744s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.bash'
+[0.744s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/slam_engine/package.zsh'
+[0.745s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/slam_engine/share/colcon-core/packages/slam_engine)
+[0.745s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(M3Pro_navigation)
+[0.745s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation' for CMake module files
+[0.746s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/M3Pro_navigation
+[0.746s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation' for CMake config files
+[0.746s] Level 1:colcon.colcon_core.shell:create_environment_hook('M3Pro_navigation', 'cmake_prefix_path')
+[0.746s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.ps1'
+[0.746s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.dsv'
+[0.747s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.sh'
+[0.747s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/bin'
+[0.747s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/lib/pkgconfig/M3Pro_navigation.pc'
+[0.747s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/lib/python3.12/site-packages'
+[0.747s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/bin'
+[0.747s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.ps1'
+[0.748s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.dsv'
+[0.748s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.sh'
+[0.748s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.bash'
+[0.749s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.zsh'
+[0.749s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/colcon-core/packages/M3Pro_navigation)
+[0.749s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(M3Pro_navigation)
+[0.749s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation' for CMake module files
+[0.749s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation' for CMake config files
+[0.750s] Level 1:colcon.colcon_core.shell:create_environment_hook('M3Pro_navigation', 'cmake_prefix_path')
+[0.750s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.ps1'
+[0.750s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.dsv'
+[0.750s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/hook/cmake_prefix_path.sh'
+[0.750s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/bin'
+[0.750s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/lib/pkgconfig/M3Pro_navigation.pc'
+[0.751s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/lib/python3.12/site-packages'
+[0.751s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/bin'
+[0.751s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.ps1'
+[0.751s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.dsv'
+[0.752s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.sh'
+[0.752s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.bash'
+[0.752s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/M3Pro_navigation/package.zsh'
+[0.752s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/M3Pro_navigation/share/colcon-core/packages/M3Pro_navigation)
+[0.753s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(saved_maps)
+[0.753s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps' for CMake module files
+[0.754s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/saved_maps
+[0.754s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps' for CMake config files
+[0.754s] Level 1:colcon.colcon_core.shell:create_environment_hook('saved_maps', 'cmake_prefix_path')
+[0.755s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.ps1'
+[0.755s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.dsv'
+[0.755s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.sh'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/bin'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/lib/pkgconfig/saved_maps.pc'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/lib/python3.12/site-packages'
+[0.756s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/bin'
+[0.757s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.ps1'
+[0.757s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.dsv'
+[0.758s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.sh'
+[0.758s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.bash'
+[0.759s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.zsh'
+[0.759s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/colcon-core/packages/saved_maps)
+[0.760s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(saved_maps)
+[0.760s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps' for CMake module files
+[0.760s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps' for CMake config files
+[0.760s] Level 1:colcon.colcon_core.shell:create_environment_hook('saved_maps', 'cmake_prefix_path')
+[0.761s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.ps1'
+[0.761s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.dsv'
+[0.761s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/hook/cmake_prefix_path.sh'
+[0.762s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/bin'
+[0.762s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/lib/pkgconfig/saved_maps.pc'
+[0.762s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/lib/python3.12/site-packages'
+[0.763s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/bin'
+[0.763s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.ps1'
+[0.763s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.dsv'
+[0.764s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.sh'
+[0.764s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.bash'
+[0.764s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/package.zsh'
+[0.765s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/colcon-core/packages/saved_maps)
+[0.770s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter -- -j20 -l20
+[0.771s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter
+[0.795s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(yahboom_laser_filter)
+[0.796s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter' for CMake module files
+[0.796s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_laser_filter
+[0.797s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter' for CMake config files
+[0.797s] Level 1:colcon.colcon_core.shell:create_environment_hook('yahboom_laser_filter', 'cmake_prefix_path')
+[0.797s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.ps1'
+[0.798s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.dsv'
+[0.798s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.sh'
+[0.798s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib'
+[0.798s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/bin'
+[0.798s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib/pkgconfig/yahboom_laser_filter.pc'
+[0.798s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib/python3.12/site-packages'
+[0.799s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/bin'
+[0.799s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.ps1'
+[0.799s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.dsv'
+[0.799s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.sh'
+[0.800s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.bash'
+[0.800s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.zsh'
+[0.800s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/colcon-core/packages/yahboom_laser_filter)
+[0.801s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(yahboom_laser_filter)
+[0.801s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter' for CMake module files
+[0.801s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter' for CMake config files
+[0.802s] Level 1:colcon.colcon_core.shell:create_environment_hook('yahboom_laser_filter', 'cmake_prefix_path')
+[0.802s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.ps1'
+[0.802s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.dsv'
+[0.803s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/hook/cmake_prefix_path.sh'
+[0.803s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib'
+[0.804s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/bin'
+[0.804s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib/pkgconfig/yahboom_laser_filter.pc'
+[0.804s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/lib/python3.12/site-packages'
+[0.804s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/bin'
+[0.804s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.ps1'
+[0.805s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.dsv'
+[0.805s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.sh'
+[0.805s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.bash'
+[0.806s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/yahboom_laser_filter/package.zsh'
+[0.806s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_laser_filter/share/colcon-core/packages/yahboom_laser_filter)
+[1.157s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: bdist_dumb, editable_wheel, bdist_wheel, setopt, dist_info, symlink_data, build_py, extract_messages, egg_info, install, saveopts, register, compile_catalog, build, update_catalog, bdist, build_ext, bdist_egg, easy_install, sdist, bdist_rpm, test, rotate, build_clib, install_scripts, install_headers, alias, clean, check, upload_docs, install_lib, build_scripts, init_catalog, install_data, upload, install_egg_info, develop
+[1.220s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools commands: bdist_dumb, editable_wheel, bdist_wheel, setopt, dist_info, symlink_data, build_py, extract_messages, egg_info, install, saveopts, register, compile_catalog, build, update_catalog, bdist, build_ext, bdist_egg, easy_install, sdist, bdist_rpm, test, rotate, build_clib, install_scripts, install_headers, alias, clean, check, upload_docs, install_lib, build_scripts, init_catalog, install_data, upload, install_egg_info, develop
+[1.440s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --quiet, --uninstall, --install-layout, --build-directory, --multi-version, --upgrade, --exclude-scripts, --version, --always-copy, --find-links, --record, --user, --zip-ok, --allow-hosts, --optimize, --force-installation-into-system-dir, --script-dir, --local-snapshots-ok, --site-dirs, --prefix, --index-url, --no-user-cfg, --verbose, --no-find-links, --no-deps, --always-unzip, --install-dir, --editable, --egg-path, --help, --dry-run
+[1.442s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build --no-deps symlink_data
+[1.514s] DEBUG:colcon.colcon_core.task.python.build:Available setuptools 'develop' options: --quiet, --uninstall, --install-layout, --build-directory, --multi-version, --upgrade, --exclude-scripts, --version, --always-copy, --find-links, --record, --user, --zip-ok, --allow-hosts, --optimize, --force-installation-into-system-dir, --script-dir, --local-snapshots-ok, --site-dirs, --prefix, --index-url, --no-user-cfg, --verbose, --no-find-links, --no-deps, --always-unzip, --install-dir, --editable, --egg-path, --help, --dry-run
+[1.515s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build --no-deps symlink_data
+[1.930s] Level 1:colcon.colcon_core.shell:create_environment_hook('sim_audio', 'pythonpath_develop')
+[1.930s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/share/sim_audio/hook/pythonpath_develop.ps1'
+[1.931s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/build --no-deps symlink_data
+[1.931s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/share/sim_audio/hook/pythonpath_develop.dsv'
+[1.931s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/sim_audio/share/sim_audio/hook/pythonpath_develop.sh'
+[1.932s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio' for CMake module files
+[1.932s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio' for CMake config files
+[1.932s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib'
+[1.932s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/bin'
+[1.932s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/pkgconfig/sim_audio.pc'
+[1.933s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/lib/python3.12/site-packages'
+[1.933s] Level 1:colcon.colcon_core.shell:create_environment_hook('sim_audio', 'pythonpath')
+[1.933s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/pythonpath.ps1'
+[1.933s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/pythonpath.dsv'
+[1.933s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/hook/pythonpath.sh'
+[1.934s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/bin'
+[1.934s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(sim_audio)
+[1.934s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/package.ps1'
+[1.935s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/package.dsv'
+[1.935s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/package.sh'
+[1.935s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/package.bash'
+[1.935s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/sim_audio/package.zsh'
+[1.936s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/sim_audio/share/colcon-core/packages/sim_audio)
+[2.048s] Level 1:colcon.colcon_core.shell:create_environment_hook('yahboom_M3Pro_description', 'pythonpath_develop')
+[2.048s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath_develop.ps1'
+[2.049s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/build --no-deps symlink_data
+[2.049s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath_develop.dsv'
+[2.049s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath_develop.sh'
+[2.050s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description' for CMake module files
+[2.050s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description' for CMake config files
+[2.051s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib'
+[2.051s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/bin'
+[2.051s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/pkgconfig/yahboom_M3Pro_description.pc'
+[2.051s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/lib/python3.12/site-packages'
+[2.051s] Level 1:colcon.colcon_core.shell:create_environment_hook('yahboom_M3Pro_description', 'pythonpath')
+[2.051s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath.ps1'
+[2.051s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath.dsv'
+[2.051s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/hook/pythonpath.sh'
+[2.052s] Level 1:colcon.colcon_core.environment:checking '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/bin'
+[2.052s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(yahboom_M3Pro_description)
+[2.052s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/package.ps1'
+[2.053s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/package.dsv'
+[2.053s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/package.sh'
+[2.053s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/package.bash'
+[2.053s] INFO:colcon.colcon_core.shell:Creating package script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/yahboom_M3Pro_description/package.zsh'
+[2.054s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/yahboom_M3Pro_description/share/colcon-core/packages/yahboom_M3Pro_description)
+[2.054s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[2.054s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[2.054s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[2.054s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[2.060s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[2.060s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[2.060s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[2.079s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[2.080s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/local_setup.ps1'
+[2.081s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/_local_setup_util_ps1.py'
+[2.082s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/setup.ps1'
+[2.082s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/local_setup.sh'
+[2.083s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/_local_setup_util_sh.py'
+[2.083s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/setup.sh'
+[2.084s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/local_setup.bash'
+[2.084s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/setup.bash'
+[2.085s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/local_setup.zsh'
+[2.085s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/setup.zsh'
