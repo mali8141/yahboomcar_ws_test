@@ -1,1 +1,0 @@
-/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/ament_cmake_environment_hooks/local_setup.zsh

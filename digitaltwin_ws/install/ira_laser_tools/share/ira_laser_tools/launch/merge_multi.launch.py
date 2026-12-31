@@ -1,1 +1,0 @@
-/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/lidar/ira_laser_tools/launch/merge_multi.launch.py

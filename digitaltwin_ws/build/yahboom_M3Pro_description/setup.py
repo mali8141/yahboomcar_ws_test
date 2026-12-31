@@ -1,1 +1,0 @@
-/home/pawan/yahboomcar_ws_test/digitaltwin_ws/src/yahboom_M3Pro_description/setup.py
