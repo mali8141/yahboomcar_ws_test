@@ -15,7 +15,7 @@ simulation problems that had to be fixed on the way.
 | `pipelines/mapping_rtabmap_camera_only.sh` | Mapping without LiDAR: RGB-D camera + EKF odometry (default) or visual odometry; `--explore` for autonomous exploration |
 | `pipelines/navigation_rtabmap_camera_lidar.sh` | Localization + Nav2 on a saved RTAB-Map database, camera + LiDAR |
 | `pipelines/navigation_rtabmap_camera_only.sh` | Localization + Nav2 on a saved RTAB-Map database, camera only (no LiDAR anywhere) |
-| `config/ekf_sim.yaml` | `robot_localization` EKF: wheel speed (`/odom_raw`) + IMU gyro (`/imu/data_raw`) → `/odom` |
+| `src/M3Pro_navigation/param/ekf_sim.yaml` | `robot_localization` EKF: wheel speed (`/odom_raw`) + IMU gyro (`/imu/data_raw`) → `/odom` |
 | `tools/frontier_explorer.py` | Autonomous frontier exploration, started by `mapping_rtabmap_camera_only.sh --explore` |
 | `tools/odom_vs_groundtruth.py` | Diagnostic: compares an odometry topic with Gazebo ground truth |
 | `tools/localization_error_logger.py` | Localization error vs. ground truth → CSV (`--eval`) |
@@ -75,7 +75,7 @@ Differences from the real-robot scripts, and why:
 
 | Real robot (`realworld_ws`) | Digital twin | Reason |
 |---|---|---|
-| `/odom` from the bringup EKF, `/imu/data` from `imu_filter_madgwick` | `/odom` from `config/ekf_sim.yaml`; IMU read raw from `/imu/data_raw` | Neither node runs in `digitaltwin_ws`; Gazebo's IMU already reports orientation |
+| `/odom` from the bringup EKF, `/imu/data` from `imu_filter_madgwick` | `/odom` from `src/M3Pro_navigation/param/ekf_sim.yaml`; IMU read raw from `/imu/data_raw` | Neither node runs in `digitaltwin_ws`; Gazebo's IMU already reports orientation |
 | `Reg/Strategy 3` | `Reg/Strategy 2` (visual + ICP) | RTAB-Map only accepts 0 (visual), 1 (ICP), 2 (visual + ICP) |
 | `visual_odometry:=true` **and** `icp_odometry:=true` in full fusion | Both off; odometry comes from the EKF | `rtabmap.launch.py` would start its own odometry node, competing with the EKF for `/odom` and `odom → base_footprint` |
 | Visual only: `frame_id:=base_link` | `frame_id:=base_footprint` | `base_link` already has `base_footprint` as parent in the URDF |
@@ -99,7 +99,7 @@ every turn is counted wrong. Measured with `tools/odom_vs_groundtruth.py`:
 | Straight, first 1.5 m | 1.57 m | 1.54 m | 2 % |
 | Position error after one turn + 1.5 m straight | | | 0.32 m (= 1.5 m × sin 12°) |
 
-Fix: a `robot_localization` EKF (`config/ekf_sim.yaml`) takes **forward and
+Fix: a `robot_localization` EKF (`src/M3Pro_navigation/param/ekf_sim.yaml`) takes **forward and
 sideways speed from the wheels** and **rotation rate from the IMU gyro**.
 Only the gyro *rate* is used, not the IMU's absolute yaw: Gazebo's IMU
 orientation never drifts, which would make the result unrealistically good
@@ -174,7 +174,7 @@ programs. Keep this in mind when renaming scripts.
 ```
 Gazebo (bridge_tf:=false)
    ├─ /odom_raw (wheels) ─┐
-   ├─ /imu/data_raw ──────┼──► EKF (config/ekf_sim.yaml) ──► /odom, TF odom→base_footprint
+   ├─ /imu/data_raw ──────┼──► EKF (src/M3Pro_navigation/param/ekf_sim.yaml) ──► /odom, TF odom→base_footprint
    ├─ /scan0, /scan1 ──► merger ──► /scan ──────────────────────────────┐
    ├─ /camera/color/image_raw ──────────────────────────────────────────┤
    ├─ /camera/depth/image_raw ──────────────────────────────────────────┤
@@ -362,7 +362,7 @@ source install/setup.bash
 ```bash
 ros2 launch yahboom_M3Pro_description gazebo_display.launch.py bridge_tf:=false   # T1
 ros2 run robot_localization ekf_node --ros-args -r __node:=ekf_filter_node \
-    --params-file config/ekf_sim.yaml -r odometry/filtered:=/odom                  # T2
+    --params-file src/M3Pro_navigation/param/ekf_sim.yaml -r odometry/filtered:=/odom                  # T2
 python3 tools/odom_vs_groundtruth.py --ros-args -p use_sim_time:=true -p odom_topic:=/odom  # T3
 ros2 run teleop_twist_keyboard teleop_twist_keyboard                               # T4
 ```

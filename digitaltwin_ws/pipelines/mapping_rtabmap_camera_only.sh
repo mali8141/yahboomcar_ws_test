@@ -6,7 +6,7 @@
 # sensor. The 2D grid is projected from the depth image (Grid/Sensor 1).
 #
 # Two odometry modes (--odom):
-#   ekf (default)  wheel speed + IMU gyro -> EKF (config/ekf_sim.yaml)
+#   ekf (default)  wheel speed + IMU gyro -> EKF (src/M3Pro_navigation/param/ekf_sim.yaml)
 #                  -> /odom and TF odom -> base_footprint.
 #                  Same sensors as navigation_rtabmap_camera_only.sh
 #                  (camera + wheels/IMU, no LiDAR), so map and navigation match.
@@ -123,7 +123,7 @@ else
 fi
 DB_PATH="$MAP_DIR/$MAP_NAME.db"
 GRID_PREFIX="$MAP_DIR/$MAP_NAME"
-EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
+EKF_PARAMS="$DIGITALTWIN_WS/src/M3Pro_navigation/param/ekf_sim.yaml"
 EXPLORER="$DIGITALTWIN_WS/frontier_explorer.py"
 OBSTACLE_CLOUD="/camera/obstacle_cloud"
 STAMP="$(date +%s)"

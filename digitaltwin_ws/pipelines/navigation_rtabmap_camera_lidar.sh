@@ -9,7 +9,7 @@
 #   RTAB-Map publishes:  map -> odom  (TF)   and   /map  (2D grid from the .db)
 #   Nav2 consumes both exactly as it did with AMCL + map_server.
 #
-# Odometry: EKF (wheel speed + IMU gyro -> /odom, config/ekf_sim.yaml), the same
+# Odometry: EKF (wheel speed + IMU gyro -> /odom, src/M3Pro_navigation/param/ekf_sim.yaml), the same
 # odometry the map was built with in run_rtab_full_fusion_pipeline.sh.
 #
 # Usage:
@@ -87,7 +87,7 @@ NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/para
 # Nav2 params points the global costmap's static layer there, so the shared
 # yahboom_M3Pro.yaml (used by the AMCL pipeline) stays untouched.
 NAV2_PARAMS="/tmp/nav2_params_rtabmap_$(date +%s).yaml"
-EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
+EKF_PARAMS="$DIGITALTWIN_WS/src/M3Pro_navigation/param/ekf_sim.yaml"
 RTAB_LOG="/tmp/rtabmap_localization_$(date +%s).log"
 NAV2_LOG="/tmp/nav2_visual_$(date +%s).log"
 EVAL_CSV="/tmp/loc_error_rtabmap_camera_lidar_$(date +%Y%m%d_%H%M%S).csv"

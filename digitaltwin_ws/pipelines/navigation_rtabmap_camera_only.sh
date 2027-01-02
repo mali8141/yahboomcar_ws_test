@@ -91,7 +91,7 @@ NAV2_PARAMS_SRC="$(ros2 pkg prefix M3Pro_navigation)/share/M3Pro_navigation/para
 # Nav2 params are written to a temporary copy, so the shared yahboom_M3Pro.yaml
 # (used by the AMCL pipeline) is never modified.
 NAV2_PARAMS="/tmp/nav2_params_${MODE}_$(date +%s).yaml"
-EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
+EKF_PARAMS="$DIGITALTWIN_WS/src/M3Pro_navigation/param/ekf_sim.yaml"
 OBSTACLE_CLOUD="/camera/obstacle_cloud"
 RTAB_LOG="/tmp/rtabmap_localization_${MODE}_$(date +%s).log"
 NAV2_LOG="/tmp/nav2_visual_${MODE}_$(date +%s).log"

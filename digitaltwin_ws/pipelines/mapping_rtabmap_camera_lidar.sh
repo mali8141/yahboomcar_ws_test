@@ -10,7 +10,7 @@
 #   IMU               /imu/data_raw (Gazebo IMU, includes orientation) -> gravity constraint
 #
 # Differences from the real-robot script, and why:
-#   - Like the real robot, /odom comes from an EKF (config/ekf_sim.yaml). Gazebo's
+#   - Like the real robot, /odom comes from an EKF (src/M3Pro_navigation/param/ekf_sim.yaml). Gazebo's
 #     raw wheel odometry miscounts turns (4 wheels skid when turning), so the EKF
 #     takes the rotation rate from the IMU gyro instead. Gazebo's own odom TF is
 #     disabled (bridge_tf:=false) so the EKF is the only odom->base_footprint source.
@@ -70,7 +70,7 @@ MAP_DIR="$DIGITALTWIN_WS/src/slam/saved_maps/rtabmap_camera_lidar"
 DB_PATH="$MAP_DIR/maze.db"
 GRID_PREFIX="$MAP_DIR/maze"
 RTAB_LOG="/tmp/rtab_full_fusion_$(date +%s).log"
-EKF_PARAMS="$DIGITALTWIN_WS/config/ekf_sim.yaml"
+EKF_PARAMS="$DIGITALTWIN_WS/src/M3Pro_navigation/param/ekf_sim.yaml"
 
 #############################
 #### Pre-flight checks   ####
