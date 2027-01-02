@@ -108,7 +108,7 @@ fi
 echo -e "${YELLOW}Cleaning up any leftover processes from a previous run...${NC}"
 pkill -9 -f "gz sim" 2>/dev/null || true
 pkill -9 -f "laserscan_multi_merger" 2>/dev/null || true
-pkill -9 -f "rtabmap" 2>/dev/null || true
+pkill -9 -f "rtabmap_(slam|odom|util|viz|launch)" 2>/dev/null || true
 pkill -9 -f "rviz2" 2>/dev/null || true
 pkill -9 -f "ros_gz" 2>/dev/null || true
 pkill -9 -f "robot_state_publisher" 2>/dev/null || true
@@ -153,7 +153,7 @@ cleanup() {
     pkill -9 -f "rviz2" 2>/dev/null || true
     pkill -9 -f "ros_gz" 2>/dev/null || true
     pkill -9 -f "robot_state_publisher" 2>/dev/null || true
-    pkill -9 -f "rtabmap" 2>/dev/null || true
+    pkill -9 -f "rtabmap_(slam|odom|util|viz|launch)" 2>/dev/null || true
     pkill -9 -f "ekf_node" 2>/dev/null || true
 
     wait 2>/dev/null || true
