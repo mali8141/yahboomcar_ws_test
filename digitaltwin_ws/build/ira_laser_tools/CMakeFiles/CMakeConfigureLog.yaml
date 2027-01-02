@@ -1378,3 +1378,217 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:27 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr"
+      binary: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5afff/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_5afff.dir/build.make CMakeFiles/cmTC_5afff.dir/build
+        gmake[1]: Entering directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr'
+        Building C object CMakeFiles/cmTC_5afff.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_5afff.dir/test_mpi.c.o -c /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr/test_mpi.c
+        Linking C executable cmTC_5afff
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5afff.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_5afff.dir/test_mpi.c.o -o cmTC_5afff  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[1]: Leaving directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-sbx8lr'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:27 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9"
+      binary: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ba8e6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ba8e6.dir/build.make CMakeFiles/cmTC_ba8e6.dir/build
+        gmake[1]: Entering directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9'
+        Building C object CMakeFiles/cmTC_ba8e6.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_ba8e6.dir/test_mpi.c.o -c /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9/test_mpi.c
+        Linking C executable cmTC_ba8e6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ba8e6.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_ba8e6.dir/test_mpi.c.o -o cmTC_ba8e6  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[1]: Leaving directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-FKinB9'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:570 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:27 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5"
+      binary: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_9cd4d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_9cd4d.dir/build.make CMakeFiles/cmTC_9cd4d.dir/build
+        gmake[1]: Entering directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5'
+        Building C object CMakeFiles/cmTC_9cd4d.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_9cd4d.dir/test_mpi.c.o -c /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5/test_mpi.c
+        Linking C executable cmTC_9cd4d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_9cd4d.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_9cd4d.dir/test_mpi.c.o -o cmTC_9cd4d  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[1]: Leaving directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-qHnWG5'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:27 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep"
+      binary: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_583c7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_583c7.dir/build.make CMakeFiles/cmTC_583c7.dir/build
+        gmake[1]: Entering directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep'
+        Building C object CMakeFiles/cmTC_583c7.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_583c7.dir/test_mpi.c.o -c /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep/test_mpi.c
+        Linking C executable cmTC_583c7
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_583c7.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_583c7.dir/test_mpi.c.o -o cmTC_583c7  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[1]: Leaving directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-1gnnep'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:27 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA"
+      binary: "/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7e3bb/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7e3bb.dir/build.make CMakeFiles/cmTC_7e3bb.dir/build
+        gmake[1]: Entering directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA'
+        Building C object CMakeFiles/cmTC_7e3bb.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -std=gnu99 -o CMakeFiles/cmTC_7e3bb.dir/test_mpi.c.o -c /home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA/test_mpi.c
+        Linking C executable cmTC_7e3bb
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7e3bb.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_7e3bb.dir/test_mpi.c.o -o cmTC_7e3bb  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[1]: Leaving directory '/home/pawan/yahboomcar_ws_test/digitaltwin_ws/build/ira_laser_tools/CMakeFiles/CMakeScratch/TryCompile-36MaPA'
+        
+      exitCode: 0
+...

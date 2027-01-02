@@ -1,6 +1,6 @@
 /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.pgm
 /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/slamtoolbox_lidar/map_maze.yaml
-/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.db
+/home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.db.bak_20270102_160740
 /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.pgm
 /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_lidar/maze.yaml
 /home/pawan/yahboomcar_ws_test/digitaltwin_ws/install/saved_maps/share/saved_maps/rtabmap_camera_only/maze.db
